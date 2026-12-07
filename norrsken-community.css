@@ -405,3 +405,33 @@ html:not(.js-track) .nx-sched{display:block}
 .nx-hero .nx-micro-row{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
 .nx-hero .nx-micro-row .nx-micro{margin:0}
 @media (max-width:767px){.nx-pick{grid-template-columns:1fr}.nx-hero{padding-top:100px}}
+
+/* Phase 3: compact testimonials */
+.jo-person>.nx-q{grid-column:1/-1;border-top:1px solid var(--stone-line);padding:16px 24px 18px;background:var(--warm)}
+.nx-q-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.nx-q-mark{width:18px;height:18px;fill:var(--turq);flex:none}
+.nx-q-l{margin:0;flex:1;font-size:12.5px;font-weight:650;letter-spacing:.04em;text-transform:none;color:var(--charcoal)}
+.nx-q-list{list-style:none;margin:0;padding:0;display:grid}
+.nx-q-s{display:block;margin:0}
+.nx-q-s+.nx-q-s{margin-top:14px}
+.nx-q-js .nx-q-s{grid-area:1/1;margin-top:0}
+.nx-q-js .nx-q-s[hidden]{display:block;visibility:hidden}
+.nx-q-t{margin:0}
+.nx-q-t p{margin:0;font-size:15.5px;line-height:1.55;color:var(--navy)}
+.nx-q-a{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--charcoal)}
+.nx-q-n{font-weight:650;color:var(--navy)}
+.nx-q-d{white-space:normal}
+.nx-q-c{display:flex;align-items:center;gap:2px}
+.nx-q-c[hidden]{display:none}
+.nx-q-i{font-size:12.5px;color:var(--charcoal);min-width:44px;text-align:center}
+.nx-q-b{width:44px;height:44px;margin:-8px 0;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:var(--turq-deep);border-radius:50%;cursor:pointer}
+.nx-q-b:hover{background:var(--stone)}
+.nx-q-b:focus-visible{outline:3px solid var(--turq);outline-offset:-2px}
+.nx-pq{margin:40px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--turq);max-width:68ch}
+.nx-pq blockquote{margin:0}
+.nx-pq p{margin:0;font-size:16px;line-height:1.55;color:#fff}
+.nx-pq figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:color-mix(in srgb,#fff 80%,transparent)}
+.nx-pq .nx-q-n{color:#fff}
+@media(max-width:700px){.jo-person>.nx-q{padding:14px 18px 16px}.nx-pq{margin-top:32px}}
+@media print{.nx-q-c{display:none!important}.nx-q-s[hidden]{display:block!important;visibility:visible!important}.nx-q-list{display:block}.nx-pq p,.nx-pq figcaption,.nx-pq .nx-q-n{color:#000!important}}
+.jo-person:has(>.nx-q){grid-template-rows:auto 1fr;align-content:stretch}

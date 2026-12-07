@@ -337,3 +337,33 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// Phase 3: manual testimonial carousels (no autoplay, all slides stay in the layout so the height is the longest quote)
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-quotes]').forEach(function (box) {
+    var slides = box.querySelectorAll('.nx-q-s');
+    var ctl = box.querySelector('[data-q-ctl]');
+    var count = box.querySelector('[data-q-count]');
+    var prev = box.querySelector('[data-q-prev]');
+    var next = box.querySelector('[data-q-next]');
+    if (slides.length < 2 || !ctl) return;
+    var i = 0;
+    box.classList.add('nx-q-js');
+    ctl.hidden = false;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        if (k === i) { s.removeAttribute('hidden'); s.removeAttribute('aria-hidden'); }
+        else { s.setAttribute('hidden', ''); s.setAttribute('aria-hidden', 'true'); }
+      });
+      count.textContent = (i + 1) + ' of ' + slides.length;
+    }
+    prev.addEventListener('click', function () { show(i - 1); });
+    next.addEventListener('click', function () { show(i + 1); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { show(i - 1); prev.focus(); }
+      else if (e.key === 'ArrowRight') { show(i + 1); next.focus(); }
+    });
+    show(0);
+  });
+});

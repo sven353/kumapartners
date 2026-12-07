@@ -120,6 +120,7 @@ Unlisted page (noindex) for the Norrsken Barcelona founders offsite at L'Avenc d
 - Future interest: tick box at the top of step 1 switches to a short form `norrsken-future-interest-2027` (name, work email, company required; stage and preferred cohort optional; consent status, timestamp and source stored). No applicant confirmation email; the alert goes through `submission-created.mjs`.
 - Application field names are kept (including `Why should you be in this room`) so alerts keep working; only the visible question changed.
 - Facilitator LinkedIn links: only verified URLs are shown. Check the "No Name Yet" spelling and the experience attributions before adding more to the credibility sentence.
+- Phase 3 (7 Dec 2026): compact testimonials. Three manual LinkedIn recommendation carousels per facilitator sit under each profile card (no autoplay, all slides share one grid cell so the height is the longest quote; without JavaScript all six are listed) and one inline quote (Michel Contini) inside "The quality of the room matters". Quote text is verbatim from the brief, including the authors' punctuation. Recommender LinkedIn profile URLs were not supplied, so the word LinkedIn is plain text. Before keeping them public, verify titles, dates and permission to republish for all seven quotes.
 - No analytics events are added: the site has no analytics layer to reuse. Needs a tool decision before application starts, completions, opt-ins and worksheet clicks can be counted.
 
 ## 7. Deployment

@@ -1,5 +1,10 @@
 # Changelog
 
+## 7 Dec 2026 (Phase 3)
+
+- Selected LinkedIn recommendations under both facilitator profiles (three each, manual previous and next) and one peer quote in the room section. Note that Farid's recommendations date from 2009 to 2013.
+- LinkedIn profile link labels now start with the visible text.
+
 ## 7 Dec 2026 (Phase 2)
 
 Targeted improvements to `/offsite/norrsken-community`.
