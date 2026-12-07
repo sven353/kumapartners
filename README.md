@@ -154,6 +154,11 @@ Section `#facilitators` holds the two leads (`.jo-person`), the shared paragraph
 ### Indexing, schema and application defaults (8 Dec 2026)
 The offsite page is indexable (`index, follow`) and listed in `sitemap.xml`; use a private preview or restore `noindex` in the head to hide it. The JSON-LD block in the head must stay in step with the visible dates, fees and facilitators. The application form preselects the page cohort. The statement next to the facilitators is the existing editorial wording until both facilitators approve a direct quotation.
 
+### International positioning (8 Dec 2026)
+
+Kuma Partners is presented as an international executive advisory brand, not an incorporated entity. Partners carry no city on the homepage, partners page, structured data or llms.txt. Barcelona remains only where it describes the offsite services and The Round. The shared footer tag is "Kuma Partners · International Executive Advisory". Legal and privacy pages still need revision once provider identification and the controller arrangement are confirmed.
+
+
 ## 7. Deployment
 
 Netlify deploys straight from the `main` branch of this repository. There is no CI step and no build command: whatever is on `main` is what ships. The usual flow is to commit locally, then push to `main` once changes have been checked in a browser (both viewport ranges and the DOM tag balance, since there is no linter running on save). After a push, Netlify's edge deploy is typically live within a minute.

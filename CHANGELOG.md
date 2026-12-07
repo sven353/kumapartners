@@ -1,5 +1,14 @@
 # Changelog
 
+## 8 Dec 2026 (International positioning)
+
+- Shared footer tag on the 15 served pages that carry it: "Kuma Partners · International Executive Advisory" (was a list of five cities). Offsite pages and The Round keep their own Barcelona footer tag.
+- Landing page: "Founding Partner" without a city for Sven and Vincent. The design lock was updated for this reason only (index-v2.html).
+- Partners page: Vincent's bio reads "Executive coach and strategic advisor." Career history (London, Hong Kong) is unchanged.
+- Structured data: Person description for Vincent no longer names Lisbon. ProfessionalService description is "An international executive advisory brand working with founders, CEOs, boards and leadership teams worldwide." The Barcelona foundingLocation was removed from the Organization in leadership-friction-scan-v2.html, and its visible city line now reads "Working internationally". The partners page Person description no longer names Lisbon. areaServed stays Worldwide.
+- llms.txt: brand described as international, partners no longer tied to a city. Barcelona stays for offsites, The Round and the venue directory.
+- Not changed: all offsite pages, insights, The Round, Norrsken pages (except the footer tag on the community and worksheet pages), legal-v2.html and privacy-v2.html bodies. Legal and privacy revisions are in a separate draft pending confirmation of the provider identification and controller arrangement. The existing Lisbon and Portugal text in those two pages is a publication blocker.
+
 ## 8 Dec 2026 (Master pre-launch implementation)
 
 - Portraits: new square web files made from the supplied originals (portrait-farid-320, portrait-sven-320 with more shoulders, portrait-luisa-368). 160 px for Farid and Sven and 184 px for Luisa on wide screens, 128 px and 144 px on mobile. Original files untouched. Brightness is matched per portrait in CSS only. Luisa's eye line sits higher in her source photo and cannot be matched without adding picture area, so it was left.
