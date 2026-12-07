@@ -79,10 +79,10 @@
     B.textContent = one.format(weeks) + (Math.abs(weeks - 1) < 0.05 ? ' week' : ' weeks');
     var msg = 'Time potentially at risk: ' + A.textContent + ', equivalent to ' + B.textContent + '.';
     if (r.state === 'ok' && r.v > 0 && hours > 0) {
-      var val = hours * r.v;
+      var val = hours * r.v, feeHours = FEE / r.v;
       showRate(true);
       C.textContent = eur.format(val); D.textContent = eur.format(FEE);
-      M.textContent = compare(val, 'time value') + ' This is an economic comparison, not cash saved.';
+      M.textContent = 'At ' + eur.format(r.v) + ' an hour, the ' + eur.format(FEE) + ' participation fee equals ' + one.format(Math.ceil(feeHours * 10 - 1e-9) / 10) + ' hours of your time' + (feeHours < hours ? ', ' + pctText(feeHours / hours * 100) + ' of the time at risk' : '') + '. This is an opportunity-cost illustration, not cash saved.';
       msg += ' Illustrative value of that time: ' + C.textContent + '. ' + M.textContent;
     } else {
       showRate(false);
@@ -141,6 +141,28 @@
     var open = ib.getAttribute('aria-expanded') === 'true';
     ib.setAttribute('aria-expanded', open ? 'false' : 'true');
     if (box) box.hidden = open;
+  });
+
+  // Cohort selector: independent of the page cohort after the first opening.
+  // It never changes the global cohort, the URL, the programme or the application form.
+  var sels = Array.prototype.slice.call(root.querySelectorAll('input[data-calc-sel]'));
+  var current = null;
+  function pageTrack() {
+    var r = document.querySelector('input[data-hero-track]:checked');
+    return r && r.getAttribute('data-hero-track') === 'experienced' ? 'experienced' : 'first-time';
+  }
+  function showModel(t, speak) {
+    current = t;
+    sels.forEach(function (r) { r.checked = r.value === t; });
+    if (ft) ft.hidden = t !== 'first-time';
+    if (ex) ex.hidden = t !== 'experienced';
+    if (speak) { interacted = true; if (t === 'experienced') calcExp(); else calcFirst(); }
+  }
+  sels.forEach(function (r) { r.addEventListener('change', function () { if (r.checked && r.value !== current) showModel(r.value, true); }); });
+  showModel(pageTrack(), false);
+  var seeded = false;
+  root.addEventListener('toggle', function () {
+    if (root.open && !seeded) { seeded = true; showModel(pageTrack(), false); }
   });
 
   calcFirst(); calcExp();

@@ -1,5 +1,11 @@
 # Changelog
 
+## 8 Dec 2026 (Calculator cohort selector)
+
+- Calculator: two option selector ("First-time founders, Protect your time" and "Experienced founders, Protect your capital") under the intro, replacing the static cohort label. It starts from the page cohort on first opening, then stays independent: it never changes the page cohort, URL, programme or application form. Each model keeps its inputs while switching and while the accordion is collapsed and reopened.
+- First-time model: "Months before changing direction", "Optional hourly value (€)", "Full-time working weeks". With an hourly value it shows the value of the time and the fee in hours of your time (3,000 / hourly value).
+- The forced line break in the editorial statement is removed so it wraps naturally.
+
 ## 7 Dec 2026 (Pre-launch refinements)
 
 - Facilitators: portraits beside left-aligned text on wide screens (152 px, 128 to 144 px at tablet, 120 px stacked on mobile), 22 px names, 16 px body. Shared experience is a full width two column block with a 19 px heading. The same CSS monochrome treatment applies to all three portraits.

@@ -298,26 +298,29 @@
   <details class="nx-calc" data-calc data-fee="3000">
     <summary><svg class="nx-ic nx-calc-ic" aria-hidden="true" focusable="false"><use href="#lu-calculator"/></svg><span class="nx-calc-t"><b>What is the cost of one wrong decision?</b><span>Put your investment into perspective using your own numbers.</span></span></summary>
     <div class="nx-calc-body">
-      <p class="nx-calc-lead">Experience is expensive.<br>It doesn’t all have to be your own.</p>
+      <p class="nx-calc-lead">Experience is expensive. It doesn’t all have to be your own.</p>
       <p class="nx-calc-intro">A wrong hire, an unvalidated product or a decision left unchallenged can cost far more than two days spent examining your assumptions.</p>
-      <div class="nx-calc-p" data-track-only="first-time" data-calc-panel="first-time">
-        <p class="nx-calc-k">First-time founders</p>
+      <fieldset class="nx-calc-sel">
+        <legend>Where are you in your entrepreneurial journey?</legend>
+        <label class="nx-calc-opt"><input type="radio" name="calc-cohort" value="first-time" data-calc-sel><span class="nx-calc-opt-t">First-time founders</span><span class="nx-calc-opt-s">Protect your time</span></label>
+        <label class="nx-calc-opt"><input type="radio" name="calc-cohort" value="experienced" data-calc-sel><span class="nx-calc-opt-t">Experienced founders</span><span class="nx-calc-opt-s">Protect your capital</span></label>
+      </fieldset>
+      <div class="nx-calc-p" data-calc-panel="first-time">
         <h3 class="nx-calc-hd">Protect your time.</h3>
         <div class="nx-calc-grid">
           <div class="nx-calc-f"><label for="ct-hours">Hours invested per week</label><div class="nx-calc-in"><input id="ct-hours" type="number" inputmode="decimal" step="any" min="0" max="168" value="20" data-f="hours" aria-describedby="ct-hours-e" autocomplete="off"><span class="nx-calc-u">hours</span></div><span class="nx-calc-e" id="ct-hours-e"></span></div>
-          <div class="nx-calc-f"><label for="ct-rate">Optional value of your time (€/hour)</label><div class="nx-calc-in"><span class="nx-calc-u nx-calc-pre" aria-hidden="true">€</span><input id="ct-rate" type="number" inputmode="decimal" step="any" min="0" max="10000" value="" placeholder="Not entered" data-f="rate" aria-describedby="ct-rate-e" autocomplete="off"></div><span class="nx-calc-e" id="ct-rate-e"></span></div>
-          <div class="nx-calc-f"><div class="nx-calc-row"><label for="ct-months">Time before correcting the decision</label><output class="nx-calc-val" for="ct-months" data-val="ct-months">3 months</output></div><input type="range" id="ct-months" min="1" max="12" step="1" value="3" data-f="months" data-unit="months" aria-valuetext="3 months"></div>
+          <div class="nx-calc-f"><label for="ct-rate">Optional hourly value (€)</label><div class="nx-calc-in"><span class="nx-calc-u nx-calc-pre" aria-hidden="true">€</span><input id="ct-rate" type="number" inputmode="decimal" step="any" min="0" max="10000" value="" placeholder="Not entered" data-f="rate" aria-describedby="ct-rate-e" autocomplete="off"></div><span class="nx-calc-e" id="ct-rate-e"></span></div>
+          <div class="nx-calc-f"><div class="nx-calc-row"><label for="ct-months">Months before changing direction</label><output class="nx-calc-val" for="ct-months" data-val="ct-months">3 months</output></div><input type="range" id="ct-months" min="1" max="12" step="1" value="3" data-f="months" data-unit="months" aria-valuetext="3 months"></div>
         </div>
         <div class="nx-calc-out" data-out-wrap>
           <div><span class="nx-calc-ol">Time potentially at risk</span><b data-out="a">260 hours</b></div>
-          <div><span class="nx-calc-ol">Equivalent working weeks</span><b data-out="b">6.5 weeks</b></div>
+          <div><span class="nx-calc-ol">Full-time working weeks</span><b data-out="b">6.5 weeks</b></div>
           <div data-out-rate hidden><span class="nx-calc-ol">Illustrative value of that time</span><b data-out="c">€13,000</b></div>
           <div data-out-rate hidden><span class="nx-calc-ol">Participation fee (excl. VAT)</span><b data-out="d">€3,000</b></div>
           <p class="nx-calc-cmp" data-out="cmp">How much time could you save by challenging assumptions earlier?</p>
         </div>
       </div>
-      <div class="nx-calc-p" data-track-only="experienced" data-calc-panel="experienced" hidden>
-        <p class="nx-calc-k">Experienced founders</p>
+      <div class="nx-calc-p" data-calc-panel="experienced" hidden>
         <h3 class="nx-calc-hd">Protect your capital.</h3>
         <div class="nx-calc-grid">
           <div class="nx-calc-f"><div class="nx-calc-row"><label for="ce-basis">Calculation basis</label><button type="button" class="nx-calc-i" aria-expanded="false" aria-controls="ce-info" aria-label="About the calculation basis"><span aria-hidden="true">i</span></button></div><select id="ce-basis" data-f="basis"><option value="burn">Monthly net cash burn</option><option value="opex">Monthly operating expenditure</option></select></div>
