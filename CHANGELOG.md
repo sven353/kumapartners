@@ -1,5 +1,13 @@
 # Changelog
 
+## 7 Dec 2026 (Final refinements)
+
+- Hero: more space around the cohort label; "Start with the free year review" removed.
+- Year review: "Back to the founders offsite" button that keeps the track and saved answers.
+- Subtle tonal section gradients and one-time scroll reveals (new `norrsken-reveal.js`).
+- Facilitators: shared experience paragraph added. FAQ answer on The Round replaced.
+- Footer: NoNameYet strip replaced by an "In collaboration" block with both logos in the dark footer, Norrsken pages only.
+
 ## 7 Dec 2026 (Year review)
 
 - Worksheet rebuilt as the 2027 founder year review: new hero and photo, opening section, journey cards, guided one question at a time review or all questions, decision agenda, print or save as PDF, optional send a copy, closing invitation.

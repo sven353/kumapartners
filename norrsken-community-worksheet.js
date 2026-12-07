@@ -207,10 +207,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ---------- journey selection ----------
   function setStatus(msg) { if (status) status.textContent = msg; }
+  // Return link: keeps the track the visitor chose here, or the one the offsite page handed over.
+  var backLink = document.querySelector('[data-ws-back-offsite]');
+  var picked = '';
+  function knownTrack() {
+    var t = picked, q = '';
+    if (!t) { try { q = new URLSearchParams(window.location.search).get('track') || ''; } catch (e) { q = ''; } t = JOURNEYS[q] ? q : ui.track; }
+    return JOURNEYS[t] ? t : '';
+  }
+  function syncBack() {
+    if (!backLink) return;
+    var t = knownTrack();
+    backLink.setAttribute('href', '/offsite/norrsken-community' + (t ? '?track=' + encodeURIComponent(t) : ''));
+  }
+  syncBack();
   function applyTrack(track, userAction) {
     if (!JOURNEYS[track]) return;
     var changed = ui.track !== track;
     ui.track = track;
+    if (userAction) picked = track;
+    syncBack();
     if (changed) { ui.step = ui.steps[track] || 1; }
     if (!drafts[track]) drafts[track] = load(track);
     radios.forEach(function (r) { r.checked = r.value === track; });

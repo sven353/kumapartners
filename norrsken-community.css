@@ -475,15 +475,7 @@ html:not(.js-track) .nx-sched{display:block}
 .nx-car-dot[aria-current="true"] span{background:var(--turq-deep)}
 .nx-car-dot:focus-visible{outline:3px solid var(--turq);outline-offset:0}
 @media (prefers-reduced-motion:no-preference){.nx-car-track{scroll-behavior:smooth}}
-.nx-partner{background:var(--warm);border-top:1px solid var(--stone-line);padding:28px 0}
-.nx-partner-in{display:flex;align-items:center;gap:clamp(20px,3vw,40px)}
-.nx-partner-logo{flex:none;display:block;width:110px;line-height:0;border-radius:4px}
-.nx-partner-logo img{display:block;width:100%;height:auto;background:var(--navy)}
-.nx-partner-logo:focus-visible{outline:3px solid var(--turq);outline-offset:4px}
-.nx-partner-h{margin:0;font-family:'Inter Tight','Inter',sans-serif;font-size:16px;font-weight:650;color:var(--navy)}
-.nx-partner-tx p{margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--charcoal);max-width:62ch}
-.nx-partner-tx .nx-link{font-size:15px}
-@media (max-width:700px){.nx-partner-in{flex-direction:column;align-items:flex-start;gap:16px}.nx-car-b{width:40px;height:40px;margin-top:-20px}}
+@media (max-width:700px){.nx-car-b{width:40px;height:40px;margin-top:-20px}}
 @media print{.nx-car-b,.nx-car-dots{display:none!important}}
 .nx-car-b .nx-ic{width:22px;height:22px;stroke:#fff;fill:none;color:#fff}
 
@@ -622,3 +614,35 @@ html:not(.js-track) .nx-nav-grid[data-track-only]{display:grid}
   .nxw-print-brk{break-before:page}
   .nxw-print-f{margin-top:24pt;font-size:10pt;color:#555}
 }
+
+/* Final refinements: hero spacing, return button, tonal gradients, reveals, facilitator copy, footer collaboration */
+.nx-main .nx-hero .nx-pick{margin-top:22px}
+.nx-main .nx-hero .nx-pick-l{margin:0 0 14px}
+.nx-main .nx-hero .nx-pick-row{min-height:56px}
+.nx-proof-2{margin-top:12px}
+.nxw-back{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid color-mix(in srgb,#fff 55%,transparent);color:#fff;font-weight:650;font-size:16px;text-decoration:none;background:rgba(13,23,36,.35)}
+.nxw-back:hover{border-color:#fff;background:rgba(13,23,36,.55)}
+.nxw-back:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.nxw-back .nx-ic{width:18px;height:18px;flex:none}
+.nx-main .nx-cta-row{flex-wrap:wrap;gap:12px 16px}
+.nx-main .nx-sec{background:linear-gradient(180deg,var(--warm),color-mix(in srgb,var(--warm) 94%,var(--stone)))}
+.nx-main .nx-sec-stone{background:linear-gradient(180deg,var(--stone),color-mix(in srgb,var(--stone) 80%,var(--stone-line)))}
+.nx-main .nx-navy,.nx-main .nxw-final{background:linear-gradient(180deg,var(--navy),color-mix(in srgb,var(--navy) 88%,var(--turq-deep)))}
+.nx-rv{opacity:0;transform:translateY(10px);transition:opacity .4s ease-out,transform .4s ease-out}
+.nx-rv[data-rv="1"]{transition-delay:70ms}.nx-rv[data-rv="2"]{transition-delay:140ms}.nx-rv[data-rv="3"]{transition-delay:210ms}.nx-rv[data-rv="4"]{transition-delay:280ms}.nx-rv[data-rv="5"]{transition-delay:350ms}
+.nx-rv.nx-rv-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.nx-rv{opacity:1;transform:none;transition:none}}
+@media print{.nx-rv{opacity:1!important;transform:none!important;transition:none!important}.nx-collab{display:none!important}}
+.nx-collab{display:grid;gap:18px;padding:0 0 48px;margin-top:-8px;max-width:760px}
+.nx-collab-l{margin:0;font-size:13px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,#fff 78%,transparent)}
+.nx-collab-logos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px clamp(32px,5vw,64px)}
+.nx-collab-i{margin:0;display:grid;gap:10px;justify-items:start}
+.nx-collab-i a{display:flex;align-items:center;height:54px;line-height:0;border-radius:6px}
+.nx-collab-i a:focus-visible,.nx-collab-a:focus-visible{outline:3px solid var(--turq);outline-offset:4px}
+.nx-collab-kuma img{display:block;width:176px;height:auto}
+.nx-collab-nny img{display:block;width:auto;height:54px;border-radius:6px}
+.nx-collab-i figcaption{font-size:14px;line-height:1.4;color:color-mix(in srgb,#fff 78%,transparent)}
+.nx-collab-p{margin:0;font-size:15px;line-height:1.55;color:color-mix(in srgb,#fff 82%,transparent);max-width:62ch}
+.nx-collab-a{color:#fff;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:600px){.nx-collab-logos{flex-direction:column;gap:20px}}
+.nxw-back .nx-ic{color:#fff;stroke:#fff}

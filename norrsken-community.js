@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
       b.tabIndex = on ? 0 : -1;
     });
     heroRadios.forEach(function (r) { r.checked = r.getAttribute('data-hero-track') === t; });
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-cta="worksheet"]'), function (a) { a.setAttribute('href', '/offsite/norrsken-community/worksheet?track=' + encodeURIComponent(t)); });
     onlys.forEach(function (el) { el.hidden = el.getAttribute('data-track-only') !== t; });
     // topics belong to a cohort; tell the visitor when ticked topics are cleared instead of dropping them silently
     var cleared = 0;
