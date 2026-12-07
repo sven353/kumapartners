@@ -42,7 +42,7 @@
 <symbol id="lu-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol>
 <symbol id="lu-mountain" viewBox="0 0 24 24"> <path d="m8 3 4 8 5-5 5 15H2z" /></symbol>
 <symbol id="lu-bed-double" viewBox="0 0 24 24"> <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /> <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /> <path d="M12 4v6" /> <path d="M2 18h20" /></symbol>
-<symbol id="lu-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="lu-compass" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
+<symbol id="lu-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="lu-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="lu-compass" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
 <symbol id="lu-git-branch" viewBox="0 0 24 24"> <path d="M15 6a9 9 0 0 0-9 9V3" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /></symbol>
 <symbol id="lu-clipboard-check" viewBox="0 0 24 24"> <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
 <symbol id="lu-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
@@ -287,6 +287,49 @@
     <li>If you refer a fellow Norrsken founder from another company who is accepted, you both receive a 10% referral credit.</li>
     <li>An optional extra night on Thursday is at your own expense.</li>
   </ul>
+  <details class="nx-calc" data-calc data-fee="3000" data-fee-early="2700">
+    <summary><svg class="nx-ic nx-calc-ic" aria-hidden="true" focusable="false"><use href="#lu-calculator"/></svg><span class="nx-calc-t"><b>What is the cost of one wrong decision?</b><span>Put your investment into perspective using your own numbers.</span></span></summary>
+    <div class="nx-calc-body">
+      <p class="nx-calc-lead">Experience is expensive. It doesn’t all have to be your own.</p>
+      <p class="nx-calc-intro">A wrong hire, an unvalidated product or a decision left unchallenged can cost far more than two days spent examining your assumptions.</p>
+      <div class="nx-calc-p" data-track-only="first-time" data-calc-panel="first-time">
+      <p class="nx-calc-k">First-time founders</p>
+      <h3 class="nx-calc-hd">Protect your time. How much time could you spend pursuing an idea before discovering it is the wrong one?</h3>
+      <div class="nx-calc-grid">
+        <div class="nx-calc-f"><label for="ct-hours">Hours invested each week</label><div class="nx-calc-in"><input id="ct-hours" type="number" inputmode="decimal" step="any" min="0" max="168" value="20" data-f="hours" aria-describedby="ct-hours-e" autocomplete="off"><span class="nx-calc-u">hours</span></div><span class="nx-calc-e" id="ct-hours-e" role="alert"></span></div>
+        <div class="nx-calc-f"><label for="ct-months">Months before changing direction</label><div class="nx-calc-in"><input id="ct-months" type="number" inputmode="decimal" step="any" min="1" max="12" value="3" data-f="months" aria-describedby="ct-months-e" autocomplete="off"><span class="nx-calc-u">months</span></div><span class="nx-calc-e" id="ct-months-e" role="alert"></span></div>
+        <div class="nx-calc-f"><label for="ct-rate">Value of an hour (optional, illustrative)</label><div class="nx-calc-in"><span class="nx-calc-u nx-calc-pre" aria-hidden="true">€</span><input id="ct-rate" type="number" inputmode="decimal" step="any" min="0" max="10000" value="50" data-f="rate" aria-describedby="ct-rate-e" autocomplete="off"></div><span class="nx-calc-e" id="ct-rate-e" role="alert"></span></div>
+      </div>
+      <div class="nx-calc-out" aria-hidden="false">
+        <div><span class="nx-calc-ol">Potential time at risk</span><b data-out="a">260 hours</b></div>
+        <div><span class="nx-calc-ol">Illustrative value of time</span><b data-out="b">€13,000</b></div>
+      </div>
+      <p class="nx-calc-cmp" data-out="cmp"></p>
+      <p class="nx-calc-note" data-out="note">Example only · Not a forecast or guaranteed return</p>
+      <p class="nx-calc-eg">For example, spending three months building before validating customer demand. Not all time spent experimenting is wasted.</p>
+    </div>
+      <div class="nx-calc-p" data-track-only="experienced" data-calc-panel="experienced" hidden>
+      <p class="nx-calc-k">Experienced founders</p>
+      <h3 class="nx-calc-hd">Protect your capital. How many months of expenditure could one wrong decision cost your business?</h3>
+      <div class="nx-calc-grid">
+        <div class="nx-calc-f"><label for="ce-basis">Basis</label><select id="ce-basis" data-f="basis"><option value="burn">Monthly net cash burn</option><option value="opex">Monthly operating expenditure</option></select></div>
+        <div class="nx-calc-f"><label for="ce-amount"><span data-lbl="amount">Monthly net cash burn / operating expenditure</span></label><div class="nx-calc-in"><span class="nx-calc-u nx-calc-pre" aria-hidden="true">€</span><input id="ce-amount" type="number" inputmode="decimal" step="any" min="0" max="1000000000" value="50000" data-f="amount" aria-describedby="ce-amount-e" autocomplete="off"></div><span class="nx-calc-e" id="ce-amount-e" role="alert"></span></div>
+        <div class="nx-calc-f"><label for="ce-months">Months before correcting the decision</label><div class="nx-calc-in"><input id="ce-months" type="number" inputmode="decimal" step="any" min="1" max="12" value="3" data-f="months" aria-describedby="ce-months-e" autocomplete="off"><span class="nx-calc-u">months</span></div><span class="nx-calc-e" id="ce-months-e" role="alert"></span></div>
+        <div class="nx-calc-f"><label for="ce-share">Share of monthly amount at risk</label><div class="nx-calc-in"><input id="ce-share" type="number" inputmode="decimal" step="any" min="0" max="100" value="20" data-f="share" aria-describedby="ce-share-e ce-share-h" autocomplete="off"><span class="nx-calc-u">%</span></div><span class="nx-calc-h" id="ce-share-h">An assumed exposure, not a probability.</span><span class="nx-calc-e" id="ce-share-e" role="alert"></span></div>
+      </div>
+      <p class="nx-calc-hint" data-out="basisnote"></p>
+      <div class="nx-calc-out">
+        <div><span class="nx-calc-ol">Illustrative cash exposure</span><b data-out="a">€30,000</b></div>
+        <div><span class="nx-calc-ol">Equivalent monthly amount</span><b data-out="b">0.6 months</b></div>
+      </div>
+      <p class="nx-calc-cmp" data-out="cmp"></p>
+      <p class="nx-calc-note" data-out="note">Example only · Not a forecast or guaranteed return</p>
+    </div>
+      <div class="nx-calc-rate" data-calc-rate hidden><label><input type="checkbox" data-calc-early> Compare with the early rate (€2,700 + VAT, payment by 31 December 2026). Standard rate: €3,000 + VAT.</label></div>
+      <p class="nx-calc-small">Illustrative calculation, not a forecast or guaranteed return. Excludes travel, time spent attending and non-recoverable VAT.<span data-calc-time-note> The monetary value of time is not necessarily cash saved.</span></p>
+      <p class="nx-calc-live sr-only" role="status" aria-live="polite" data-calc-live></p>
+    </div>
+  </details>
 </div></section>
 
 <section class="nx-sec" id="apply"><div class="nx-wrap nx-narrow">
@@ -584,5 +627,6 @@
 <script src="/norrsken-community.js"></script>
 <script src="/norrsken-reveal.js" defer></script>
 <script src="/norrsken-share.js" defer></script>
+<script src="/norrsken-calculator.js" defer></script>
 </body>
 </html>

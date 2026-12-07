@@ -16,7 +16,7 @@
     var wrap = s.querySelector(':scope > .nx-wrap') || s;
     var i = 0;
     Array.prototype.forEach.call(wrap.children, function (el) {
-      if (el.hidden || el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.matches('.nx-pick, form')) return;
+      if (el.hidden || el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.matches('.nx-pick, form, .nx-calc')) return;
       el.setAttribute('data-rv', String(Math.min(i, 5)));
       targets.push(el);
       i++;

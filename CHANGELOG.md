@@ -1,5 +1,9 @@
 # Changelog
 
+## 7 Dec 2026 (Decision cost calculator)
+
+- Optional, collapsed "What is the cost of one wrong decision?" calculator in "Your investment", one version per cohort, values in memory only.
+
 ## 7 Dec 2026 (Final conversion refinements)
 
 - Full width text in "Your cohort" and under the facilitators. Facilitator paragraph reworded.
