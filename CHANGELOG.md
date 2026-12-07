@@ -1,5 +1,9 @@
 # Changelog
 
+## 7 Dec 2026 (Phase 5)
+
+- Testimonials separated from the facilitator cards: two borderless columns, circular black and white avatars, no visible dates or LinkedIn references, new one-line note.
+
 ## 7 Dec 2026 (Phase 4)
 
 - Hero spacing, chronological cohort order, LinkedIn icon links and new credentials sentence.

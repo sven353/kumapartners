@@ -486,3 +486,19 @@ html:not(.js-track) .nx-sched{display:block}
 @media (max-width:700px){.nx-partner-in{flex-direction:column;align-items:flex-start;gap:16px}.nx-car-b{width:40px;height:40px;margin-top:-20px}}
 @media print{.nx-car-b,.nx-car-dots{display:none!important}}
 .nx-car-b .nx-ic{width:22px;height:22px;stroke:#fff;fill:none;color:#fff}
+
+/* Phase 5: testimonials as a separate borderless two-column block */
+.nx-says{margin-top:44px;padding-top:32px;border-top:1px solid var(--stone-line)}
+.nx-says-h{margin:0 0 20px;font-family:'Inter Tight','Inter',sans-serif;font-size:clamp(20px,2vw,24px);line-height:1.25;color:var(--navy);font-weight:650;letter-spacing:-.01em}
+.nx-says-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.nx-says .nx-q{background:none;border:0;padding:0;min-width:0}
+.nx-says .nx-q-h{margin-bottom:10px}
+.nx-says .nx-q-l{font-size:13px;font-weight:650;letter-spacing:.04em;color:var(--turq-deep)}
+.nx-says .nx-q-t p{font-size:16px;line-height:1.55}
+.nx-says .nx-q-t p::before{content:"";}
+.nx-says .nx-q-a{display:flex;align-items:center;gap:12px;margin:14px 0 0}
+.nx-q-av{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover;filter:grayscale(1);display:block}
+.nx-q-w{margin:0;display:grid;gap:1px;font-size:13px;line-height:1.35;color:var(--charcoal)}
+.nx-q-r{display:block}
+.nx-says-note{margin:20px 0 0;color:var(--charcoal)}
+@media (max-width:767px){.nx-says{margin-top:36px}.nx-says-grid{grid-template-columns:1fr;gap:32px}}
