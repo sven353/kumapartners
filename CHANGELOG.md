@@ -1,5 +1,11 @@
 # Changelog
 
+## 7 Dec 2026 (Facilitators and testimonials redesign)
+
+- Facilitators: borderless two column layout with circular portraits (132 px, 112 px on mobile), new intro line, role "NoNameYet" capitalised, shared "Experience from both sides of the table." paragraphs at full width.
+- Luisa Abalo Pérez as a featured contributor on a neutral panel: larger portrait, new title, heading and two paragraphs.
+- Testimonials: three independent manual carousels (Farid, Sven, Luisa) as white cards in a three column grid (two on tablet, one on mobile). Luisa's three recommendations (Eugenia Cusí, Miguel Angel Molinero Espadas, Daniel Posternak) are labelled "Translated from Spanish".
+- New assets: luisa-abalo-308, fac-farid-264, fac-sven-264 and three avatars (WebP). luisa-abalo-160.webp and the old .nx-guest styles are now unused.
 ## 7 Dec 2026 (Decision cost calculator)
 
 - Optional, collapsed "What is the cost of one wrong decision?" calculator in "Your investment", one version per cohort, values in memory only.
