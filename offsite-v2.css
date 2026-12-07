@@ -210,6 +210,7 @@ body.menu-open{overflow:hidden}
 .speaker:hover{transform:translateY(-6px)}
 .speaker .photo{aspect-ratio:1/1;border-radius:18px;margin-bottom:14px;background:var(--lav)}
 .speaker .name{padding-inline:12px;font-family:var(--font-display);font-weight:600;font-size:21px;letter-spacing:-0.019em;line-height:1.15}
+.speaker .name a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 .speaker .role{padding-inline:12px;font-size:15px;line-height:1.45;color:var(--muted-d)}
 .pill-link{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:100px;background:var(--card-2);border:1px solid var(--line-d);font-family:var(--font-display);font-weight:600;font-size:16px;letter-spacing:-0.012em;text-decoration:none;transition:background-color .25s,color .25s,transform .25s}
 .pill-link:hover{background:var(--lav);color:var(--ink);transform:translateY(-2px)}
