@@ -1,5 +1,11 @@
 # Changelog
 
+## 7 Dec 2026 (Year review)
+
+- Worksheet rebuilt as the 2027 founder year review: new hero and photo, opening section, journey cards, guided one question at a time review or all questions, decision agenda, print or save as PDF, optional send a copy, closing invitation.
+- Separate versioned local drafts per journey. Form `norrsken-community-worksheet-v1` has a new field schema.
+- Nav button on the worksheet reads "Explore the offsite". Page stays noindex and unlisted.
+
 ## 7 Dec 2026 (Phase 5b)
 
 - New cohort descriptors in the hero, cohort tabs, application and FAQ.
