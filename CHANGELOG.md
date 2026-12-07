@@ -1,5 +1,16 @@
 # Changelog
 
+## 7 Dec 2026 (Phase 2)
+
+Targeted improvements to `/offsite/norrsken-community`.
+
+- Full-bleed Tavertet hero with per-cohort headline, two selectable date rows, venue, price, early deadline, capacity and worksheet link.
+- First-time cohort panel restored, with arrival and departure times for both cohorts. Track, date, agenda, form and CTA stay in sync with the URL, back and forward.
+- 07:30 optional morning reset on both days, subject to venue availability.
+- Investment copy and FAQ rewritten ("Before you decide.", four groups with icons). Worksheet panel and closing strip redesigned; promotional paragraphs removed.
+- Future-interest path with its own Netlify form `norrsken-future-interest-2027`.
+- Acceptance question reworded. Pool photo added as a secondary venue image.
+
 ## 7 Dec 2026
 
 Founders offsite page (`/offsite/norrsken-community`) rebuilt for the two Tavertet cohorts.

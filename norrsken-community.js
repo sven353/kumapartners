@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var onlys = Array.prototype.slice.call(document.querySelectorAll('[data-track-only]'));
   var form = document.getElementById('norrsken-community-form');
   var radios = form ? Array.prototype.slice.call(form.querySelectorAll('input[data-cohort]')) : [];
+  var heroRadios = Array.prototype.slice.call(document.querySelectorAll('input[data-hero-track]'));
   var prioBoxes = form ? Array.prototype.slice.call(form.querySelectorAll('input[data-priority]')) : [];
   var prioField = document.getElementById('field-priorities');
   var prioNotice = form ? form.querySelector('[data-prio-notice]') : null;
@@ -52,6 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
     });
+    heroRadios.forEach(function (r) { r.checked = r.getAttribute('data-hero-track') === t; });
     onlys.forEach(function (el) { el.hidden = el.getAttribute('data-track-only') !== t; });
     // topics belong to a cohort; tell the visitor when ticked topics are cleared instead of dropping them silently
     var cleared = 0;
@@ -81,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
   radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) setTrack(r.getAttribute('data-cohort'), { url: true, noRadio: true }); }); });
+  heroRadios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked && r.getAttribute('data-hero-track') !== current) setTrack(r.getAttribute('data-hero-track'), { url: true }); }); });
   prioBoxes.forEach(function (b) { b.addEventListener('change', function () { syncPriorities(); if (prioNotice) prioNotice.hidden = true; }); });
 
   function trackFromUrl() {
@@ -121,10 +124,64 @@ document.addEventListener('DOMContentLoaded', function () {
       successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
+
+  // Future dates: a voluntary opt-in path with its own form, separate from applications
+  var futureToggle = document.getElementById('future-toggle');
+  var futureForm = document.getElementById('future-form');
+  var futureSuccess = document.getElementById('future-success');
+  var futureErr = futureForm ? futureForm.querySelector('[data-future-step-error]') : null;
+  var futureFail = futureForm ? futureForm.querySelector('[data-future-error]') : null;
+  var futureBtn = futureForm ? futureForm.querySelector('[data-future-submit]') : null;
+  var futureBusy = false;
+  function futureDone() {
+    if (form) form.hidden = true;
+    if (futureForm) futureForm.hidden = true;
+    if (futureSuccess) { futureSuccess.hidden = false; futureSuccess.focus({ preventScroll: true }); futureSuccess.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+  function setFuture(on) {
+    if (!form || !futureForm) return;
+    form.classList.toggle('is-future', on);
+    futureForm.hidden = !on;
+    if (on) {
+      [['jo-name', 'fu-name'], ['jo-email', 'fu-email'], ['jo-company', 'fu-company']].forEach(function (pair) {
+        var a = document.getElementById(pair[0]), b = document.getElementById(pair[1]);
+        if (a && b && !b.value && a.value) b.value = a.value;
+      });
+    }
+  }
+  if (futureForm) {
+    futureForm.hidden = true;
+    futureForm.noValidate = true;
+    if (futureToggle) futureToggle.addEventListener('change', function () { setFuture(futureToggle.checked); if (futureToggle.checked) { var f = document.getElementById('fu-name'); if (f) f.focus({ preventScroll: true }); } });
+    futureForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (futureBusy) return;
+      var bad = [];
+      Array.prototype.forEach.call(futureForm.querySelectorAll('input[required],select[required]'), function (el) {
+        clearErr(el);
+        if (!el.checkValidity()) { setErr(el, msgFor(el)); bad.push(el); }
+      });
+      if (bad.length) {
+        var names = bad.map(label);
+        futureErr.textContent = 'Please check: ' + names.join(', ') + '.'; futureErr.hidden = false; bad[0].focus(); return;
+      }
+      futureErr.hidden = true;
+      futureBusy = true;
+      var t = document.getElementById('future-time'); if (t) t.value = new Date().toISOString();
+      if (futureFail) futureFail.hidden = true;
+      var orig = futureBtn.innerHTML; futureBtn.disabled = true; futureBtn.textContent = 'Sending…';
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(futureForm)).toString() })
+        .then(function (r) { if (!r.ok) throw new Error('Status ' + r.status); futureDone(); })
+        .catch(function () { futureBusy = false; futureBtn.disabled = false; futureBtn.innerHTML = orig; if (futureFail) futureFail.hidden = false; });
+    });
+    futureForm.addEventListener('input', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) clearErr(el); });
+  }
+  if (params.get('future') === '1') { futureDone(); return; }
   if (params.get('submitted') === '1') { showSuccess(); return; }
   if (!(info('first-time').open || info('experienced').open)) {
     if (form) form.hidden = true;
     if (closedPanel) closedPanel.hidden = false;
+    if (futureForm) futureForm.hidden = false;
     return;
   }
   if (!form) return;
@@ -157,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var submitting = false;
 
   function label(el) {
-    var l = el.id && form.querySelector('label[for="' + el.id + '"]');
+    var l = el.id && document.querySelector('label[for="' + el.id + '"]');
     if (l) return l.textContent.trim();
     var g = el.closest('.consent-row'); if (g) return 'Confirmation';
     return el.name || 'This field';
@@ -194,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
       clearErr(el);
       if (!el.checkValidity()) { setErr(el, msgFor(el)); bad.push(el); }
     });
-    if (i === 0) {
+    if (i === 0 && !form.classList.contains('is-future')) {
       var chosen = radios.some(function (r) { return r.checked; });
       var first = radios[0];
       radios.forEach(clearErr);

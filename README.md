@@ -116,7 +116,11 @@ Unlisted page (noindex) for the Norrsken Barcelona founders offsite at L'Avenc d
 - Early-bird: EUR 2,700 + VAT for payment by 31 December 2026 (`earlyUntil` in the config). After that date the early price disappears from the page and the alert shows the standard rate.
 - Admitted founders per cohort go in `norrsken-community-config.js` (`taken`). Leave at 0 until real.
 - Images: `assets/Tavertet.jpeg` and `assets/l-avenc-de-tavertet.jpg` with WebP versions (638 and 500 px wide, low resolution), share image `assets/og-norrsken-community-v2.jpg`. Icons are inline Lucide outlines (ISC licence).
-- No analytics events are added: the site has no analytics layer to reuse.
+- Phase 2 (7 Dec 2026): full-bleed hero (`assets/tavertet-hero-*`, preloaded, navy gradient on the left) with the cohort headline and a two-row date selector (`data-hero-track` radios, synced with the tabs, the form and the URL). Closing strip with `assets/tavertet-close-*`. Pool photo `assets/tavertet-pool-1000.*` in the venue section, with an availability hedge: confirm pool and jacuzzi access with the venue before publishing.
+- Future interest: tick box at the top of step 1 switches to a short form `norrsken-future-interest-2027` (name, work email, company required; stage and preferred cohort optional; consent status, timestamp and source stored). No applicant confirmation email; the alert goes through `submission-created.mjs`.
+- Application field names are kept (including `Why should you be in this room`) so alerts keep working; only the visible question changed.
+- Facilitator LinkedIn links: only verified URLs are shown. Check the "No Name Yet" spelling and the experience attributions before adding more to the credibility sentence.
+- No analytics events are added: the site has no analytics layer to reuse. Needs a tool decision before application starts, completions, opt-ins and worksheet clicks can be counted.
 
 ## 7. Deployment
 

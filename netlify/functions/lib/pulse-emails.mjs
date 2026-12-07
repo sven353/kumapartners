@@ -10,17 +10,19 @@ export const PULSE_FORMS = {
   'impact-pulse-v1': 'Impact Pulse',
   'constellr-debrief-v6': 'constellr debrief',
   'norrsken-offsite-2027': 'Founders offsite application',
+  'norrsken-future-interest-2027': 'Founders offsite future dates',
   'norrsken-community-v1': 'Founders offsite (old January form)',
   'norrsken-community-worksheet-v1': 'Founders worksheet',
   'norrsken-community-call-v1': 'Founders call request'
 };
 
 export const OFFSITE_FORM = 'norrsken-offsite-2027';
+export const FUTURE_FORM = 'norrsken-future-interest-2027';
 export const WORKSHEET_FORM = 'norrsken-community-worksheet-v1';
 export const CALL_FORM = 'norrsken-community-call-v1';
 
 // Never shown in the alert: plumbing and honeypots.
-const HIDDEN = new Set(['form-name', 'bot-field', 'company_tax_id', 'Submission Timestamp', 'Price tier shown', 'Rate shown', 'ip', 'user_agent', 'referrer']);
+const HIDDEN = new Set(['form-name', 'bot-field', 'company_tax_id', 'Submission Timestamp', 'Price tier shown', 'Rate shown', 'Consent timestamp', 'ip', 'user_agent', 'referrer']);
 
 const PUBLISH_WORDS = 'Permission: publish my words';
 const PUBLISH_NAME = 'Permission: use my name and company';
@@ -54,7 +56,10 @@ export function buildPulseAlert(formName, fields, opts = {}) {
     : 'No permission to publish. Keep question 7 private.';
   const isWorksheet = formName === WORKSHEET_FORM;
   const isCall = formName === CALL_FORM;
-  const topLine = isCall
+  const isFuture = formName === FUTURE_FORM;
+  const topLine = isFuture
+    ? 'Future dates interest. Opt-in to hear about new offsite dates only. No application, no admission conversation, no general marketing. Consent recorded: ' + (oneLine(f['Consent timestamp']) || 'time not stated') + '.'
+    : isCall
     ? 'Call request, 30 minutes with Sven or Farid. Reply with a time or your booking link.'
     : isWorksheet
     ? 'Copy sent for information. Match it to the registration by email address.'
@@ -98,7 +103,7 @@ export function buildPulseAlert(formName, fields, opts = {}) {
     '<p style="margin:0 0 4px;color:#64748b;font-size:12px;letter-spacing:.06em;text-transform:uppercase">' + esc(label) + ' received</p>' +
     '<h1 style="margin:0 0 4px;color:#0B1523;font-size:22px">' + esc(company) + '</h1>' +
     (engagement ? '<p style="margin:0 0 16px;color:#17677B;font-size:14px">' + esc(engagement) + '</p>' : '<p style="margin:0 0 12px"></p>') +
-    '<p style="margin:0 0 18px;padding:10px 14px;border-radius:8px;background:' + ((publishWords || isOffsite || isWorksheet || isCall) ? '#ecfdf5' : '#f8fafc') + ';color:#1e293b;font-size:14px">' + esc(topLine) + '</p>' +
+    '<p style="margin:0 0 18px;padding:10px 14px;border-radius:8px;background:' + ((publishWords || isOffsite || isWorksheet || isCall || isFuture) ? '#ecfdf5' : '#f8fafc') + ';color:#1e293b;font-size:14px">' + esc(topLine) + '</p>' +
     '<table role="presentation" style="width:100%;border-collapse:collapse">' + rows.map(tr).join('') + '</table>' +
     (submitted ? '<p style="margin:18px 0 0;color:#94a3b8;font-size:12px">Submitted ' + esc(submitted) + '</p>' : '') +
     '</div></body></html>';
@@ -131,8 +136,8 @@ export function buildOffsiteConfirmation(fields, tier) {
     'We have your application for the founders offsite at L\'Avenc de Tavertet, ' + when + '. Nothing is charged today.',
     '',
     'We review every application within 48 hours. If it is a fit, we write to you to schedule a one-hour 1:1 conversation with Sven and Farid. It works both ways: you get to see whether the room is right for you. Payment is only possible after that conversation, and we send the invoice then.',
-    'Price: EUR 3,000 + VAT, all-inclusive. Early-bird EUR 2,700 + VAT if paid by 31 December 2026.',
-    'A cohort runs only with at least 10 confirmed founders. If a date does not take place, you get back everything you paid.',
+    'Price: EUR 3,000 + VAT, including your private suite for two nights, meals and both days of facilitated work. Early-bird EUR 2,700 + VAT for payment by 31 December 2026.',
+    'Each cohort needs at least 10 confirmed founders. If the organisers cancel the offsite, you receive a full refund of any payment made.',
     '',
     'While you wait, start your year review. Nine private questions about where you are and where you want to go: ' + worksheet,
     '',
@@ -144,7 +149,7 @@ export function buildOffsiteConfirmation(fields, tier) {
     p('Hello ' + esc(first) + ',') +
     p('We have your application for the founders offsite at L\'Avenc de Tavertet, ' + esc(when) + '. Nothing is charged today.') +
     p('We review every application within 48 hours. If it is a fit, we write to you to schedule a one-hour 1:1 conversation with Sven and Farid. It works both ways: you get to see whether the room is right for you. Payment is only possible after that conversation, and we send the invoice then.') +
-    p('Price: EUR 3,000 + VAT, all-inclusive. Early-bird EUR 2,700 + VAT if paid by 31 December 2026.<br>A cohort runs only with at least 10 confirmed founders. If a date does not take place, you get back everything you paid.') +
+    p('Price: EUR 3,000 + VAT, including your private suite for two nights, meals and both days of facilitated work. Early-bird EUR 2,700 + VAT for payment by 31 December 2026.<br>Each cohort needs at least 10 confirmed founders. If the organisers cancel the offsite, you receive a full refund of any payment made.') +
     p('While you wait, start your year review. Nine private questions about where you are and where you want to go: <a href="' + worksheet + '" style="color:#17677B">open the worksheet</a>.') +
     '<p style="margin:0">Sven Mulfinger and Farid Chaouki</p></div></body></html>';
   return { subject, html, text };
