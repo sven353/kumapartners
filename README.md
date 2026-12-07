@@ -94,7 +94,7 @@ Submission is handled by `wireAjaxForm()` in `site.js`, which posts via `fetch()
 
 `robots.txt` explicitly allows `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Applebot-Extended`, and `Google-Extended`, and points to both `sitemap.xml` and `llms.txt`. `llms.txt` gives AI agents a plain-language summary of the firm, its offerings, and its positioning. `index.html` also carries JSON-LD for `ProfessionalService`, `FAQPage`, `Service`, `Offer`, `OfferCatalog`, and `Person`, all rendered directly into the static markup so nothing depends on client-side JavaScript to be readable.
 
-Entity links (25 Oct 2026): `partners.html` and `offsite/partners.html` carry JSON-LD that links Vincent Azé (`https://vincentaze.com/#vincent-aze`, Founding Partner) and Dr. Sven Mulfinger (`https://mulfinger.com/#sven-mulfinger`) to the organisation id `https://www.kuma.partners/#organization`. Use that same www id on every Kuma site, The Round included. `llms.txt` has an Ecosystem and a Disambiguation section. The team cards link to vincentaze.com. WP3 (7 Dec 2026, owner-approved, landing page JSON-LD included): every published page that describes Sven now uses the one Person id `https://mulfinger.com/#sven-mulfinger` (home page founder, partners, offsite, offsite partners, the eight offsite insights, the 14-Day Scan, The Round and the Web Summit page). Sven's Kuma role is Founding Partner everywhere (the 14-Day Scan page said Lead Partner, corrected in its text and data); in The Round he is also Lead Facilitator, recorded as a separate jobTitle. His name on the offsite page ("Who facilitates") and in The Round's sparring card links to https://mulfinger.com/about/. The rollback files (offsite/*, new.html, partners.html, leadership-friction-scan.html and others) were not edited. index-v2.html changed in its JSON-LD only; `design-lock.json` was updated in the same release after a visual check (no visible change).
+Entity links (25 Oct 2026): `partners.html` and `offsite/partners.html` carry JSON-LD that links Vincent Azé (`https://vincentaze.com/#vincent-aze`, Founding Partner) and Dr. Sven Mulfinger (`https://mulfinger.com/#sven-mulfinger`) to the organisation id `https://www.kuma.partners/#organization`. Use that same www id on every Kuma site, The Round included. `llms.txt` has an Ecosystem and a Disambiguation section. The team cards link to vincentaze.com. The landing page JSON-LD still needs the same ids (landing page task, locked).
 
 ## The Round (`round/`)
 
@@ -105,6 +105,18 @@ The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30
 - Forms on this site: `the-round-apply-v2` (candidate review) and `city-partner-conversation`.
 - Member sign in links go to `https://ledger.kuma.partners/`, a separate Netlify project (Identity, Blobs and the ledger function) whose code stays in the private repo `sven353/theround`. Never copy ledger code, functions or ledger data into this public repo.
 - 6 Nov 2026: hero without the four fact boxes (they repeated the "at a glance" cards), new hero photo, soft left blur, phone menu bar fixed. Stray copies uploaded to the top level by mistake (`index.html`, `round.css`, `city-partner.html`, `assets/hero-*-v3.webp`, `assets/images/`) and the old `the-round/` folder were removed. This README was restored after the ledger README had overwritten it on 28 Oct.
+
+## Founders offsite page (`/offsite/norrsken-community`)
+
+Unlisted page (noindex) for the Norrsken Barcelona founders offsite at L'Avenc de Tavertet, rebuilt on 7 Dec 2026 from the implementation brief.
+
+- Files: `norrsken-community-v2.html` (shown at the public address by `_redirects`), `norrsken-community.css` (route scoped, classes start with `nx-` or `jo-`), `norrsken-community.js`, `norrsken-community-config.js`, worksheet at `/offsite/norrsken-community/worksheet`.
+- Two cohorts: first-time (9 to 11 February 2027) and experienced (26 to 28 January 2027). The cohort follows `?track=first-time` or `?track=experienced`; an invalid value falls back to first-time. Hero, dates, themes, programme and topic list switch together. Without JavaScript every variant stays in the HTML.
+- Form `norrsken-offsite-2027` (Netlify Forms, honeypot `bot-field`), three steps in one form. Field names are unchanged from the earlier version except `Cohort`, `Priorities` (hidden, topics joined with a bar) and `Rate shown`. `netlify/functions/submission-created.mjs` and `lib/pulse-emails.mjs` send the alert and the applicant confirmation.
+- Early-bird: EUR 2,700 + VAT for payment by 31 December 2026 (`earlyUntil` in the config). After that date the early price disappears from the page and the alert shows the standard rate.
+- Admitted founders per cohort go in `norrsken-community-config.js` (`taken`). Leave at 0 until real.
+- Images: `assets/Tavertet.jpeg` and `assets/l-avenc-de-tavertet.jpg` with WebP versions (638 and 500 px wide, low resolution), share image `assets/og-norrsken-community-v2.jpg`. Icons are inline Lucide outlines (ISC licence).
+- No analytics events are added: the site has no analytics layer to reuse.
 
 ## 7. Deployment
 

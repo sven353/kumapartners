@@ -1,22 +1,26 @@
-// Founders offsite page (/offsite/norrsken-community): cohort tabs, topic priorities and Netlify Forms AJAX submit.
+// Founders offsite page (/offsite/norrsken-community): cohort selection, three-step application and Netlify Forms AJAX submit.
 document.addEventListener('DOMContentLoaded', function () {
   var cfg = window.JO || { max: 15, closed: false, earlyUntil: '2026-12-31T23:59:59+01:00', tracks: { 'first-time': { taken: 0, closeAt: '' }, 'experienced': { taken: 0, closeAt: '' } } };
   var now = new Date();
   var early = new Date(cfg.earlyUntil);
   var tier = now <= early ? 'early' : 'standard';
-  function daysTo(d) { return Math.max(0, Math.ceil((d - now) / 86400000)); }
-  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
   var root = document.documentElement;
   root.classList.add('js-track');
+  var TRACKS = ['first-time', 'experienced'];
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-track]'));
   var onlys = Array.prototype.slice.call(document.querySelectorAll('[data-track-only]'));
   var form = document.getElementById('norrsken-community-form');
   var radios = form ? Array.prototype.slice.call(form.querySelectorAll('input[data-cohort]')) : [];
   var prioBoxes = form ? Array.prototype.slice.call(form.querySelectorAll('input[data-priority]')) : [];
   var prioField = document.getElementById('field-priorities');
-  var prioError = form ? form.querySelector('[data-priorities-error]') : null;
+  var prioNotice = form ? form.querySelector('[data-prio-notice]') : null;
   var current = 'first-time';
+
+  // Early-bird expiry: remove the early price everywhere once the date has passed
+  if (tier !== 'early') {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-early]'), function (el) { el.parentNode.removeChild(el); });
+  }
 
   function info(t) {
     var c = (cfg.tracks && cfg.tracks[t]) || { taken: 0, closeAt: '' };
@@ -24,19 +28,24 @@ document.addEventListener('DOMContentLoaded', function () {
     return { taken: c.taken || 0, closeAt: closeAt, open: !cfg.closed && c.taken < cfg.max && (!closeAt || now <= closeAt) };
   }
 
+  function groupOf(b) { return b.closest('[data-track-only]'); }
+  function pickedTopics() {
+    return prioBoxes.filter(function (b) { return b.checked && !groupOf(b).hidden; }).map(function (b) { return b.value; });
+  }
   function syncPriorities() {
-    var picked = prioBoxes.filter(function (b) { return b.checked && !b.closest('[data-track-only]').hidden; }).map(function (b) { return b.value; });
+    var picked = pickedTopics();
     if (prioField) prioField.value = picked.join(' | ');
     prioBoxes.forEach(function (b) {
-      var visible = !b.closest('[data-track-only]').hidden;
+      var visible = !groupOf(b).hidden;
       b.disabled = !visible || (!b.checked && picked.length >= 3);
-      var pill = b.closest('.checkbox-pill'); if (pill) pill.style.opacity = (visible && b.disabled) ? '.5' : '';
+      var pill = b.closest('.checkbox-pill'); if (pill) pill.style.opacity = (visible && b.disabled) ? '.55' : '';
     });
-    if (prioError && picked.length) prioError.hidden = true;
     return picked;
   }
 
-  function setTrack(t, focus) {
+  function setTrack(t, opts) {
+    opts = opts || {};
+    var changed = t !== current;
     current = t;
     tabs.forEach(function (b) {
       var on = b.getAttribute('data-track') === t;
@@ -44,53 +53,66 @@ document.addEventListener('DOMContentLoaded', function () {
       b.tabIndex = on ? 0 : -1;
     });
     onlys.forEach(function (el) { el.hidden = el.getAttribute('data-track-only') !== t; });
-    // topics of the other cohort are cleared so they never reach the submission
-    prioBoxes.forEach(function (b) { if (b.closest('[data-track-only]').getAttribute('data-track-only') !== t) b.checked = false; });
-    radios.forEach(function (r) { r.checked = r.getAttribute('data-cohort') === t; });
+    // topics belong to a cohort; tell the visitor when ticked topics are cleared instead of dropping them silently
+    var cleared = 0;
+    prioBoxes.forEach(function (b) { if (groupOf(b).getAttribute('data-track-only') !== t && b.checked) { b.checked = false; cleared++; } });
+    if (prioNotice) {
+      if (cleared && changed) { prioNotice.textContent = 'You changed cohort, so the topics you ticked were cleared. Please choose from the list for this cohort.'; prioNotice.hidden = false; }
+      else if (changed) { prioNotice.hidden = true; }
+    }
+    if (!opts.noRadio) radios.forEach(function (r) { r.checked = r.getAttribute('data-cohort') === t; });
     syncPriorities();
     var panel = document.getElementById('panel-track');
     if (panel) panel.setAttribute('aria-labelledby', 'tab-' + t);
-    if (focus) { var tb = document.getElementById('tab-' + t); if (tb) tb.focus(); }
-    try { var u = new URL(window.location.href); u.searchParams.set('track', t); history.replaceState(null, '', u.toString()); } catch (x) { /* ignore */ }
+    if (opts.focus) { var tb = document.getElementById('tab-' + t); if (tb) tb.focus(); }
+    if (opts.url) {
+      try { var u = new URL(window.location.href); u.searchParams.set('track', t); history.pushState({ track: t }, '', u.toString()); } catch (x) { /* ignore */ }
+    }
   }
 
   tabs.forEach(function (b, i) {
-    b.addEventListener('click', function () { setTrack(b.getAttribute('data-track')); });
+    b.addEventListener('click', function () { var t = b.getAttribute('data-track'); if (t !== current) setTrack(t, { url: true }); });
     b.addEventListener('keydown', function (e) {
       var k = e.key, n = -1;
       if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
       else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i + tabs.length - 1) % tabs.length;
       else if (k === 'Home') n = 0; else if (k === 'End') n = tabs.length - 1;
-      if (n > -1) { e.preventDefault(); setTrack(tabs[n].getAttribute('data-track'), true); }
+      if (n > -1) { e.preventDefault(); setTrack(tabs[n].getAttribute('data-track'), { focus: true, url: true }); }
     });
   });
-  radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) setTrack(r.getAttribute('data-cohort')); }); });
-  prioBoxes.forEach(function (b) { b.addEventListener('change', syncPriorities); });
+  radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) setTrack(r.getAttribute('data-cohort'), { url: true, noRadio: true }); }); });
+  prioBoxes.forEach(function (b) { b.addEventListener('change', function () { syncPriorities(); if (prioNotice) prioNotice.hidden = true; }); });
 
-  var params = new URLSearchParams(window.location.search);
-  var startTrack = params.get('track');
-  setTrack(startTrack === 'experienced' ? 'experienced' : 'first-time');
-  // do not leave a cohort pre-ticked until the visitor chooses one
-  radios.forEach(function (r) { r.checked = false; });
-
-  // Urgency line
-  var urgency = document.querySelector('[data-urgency]');
-  var anyOpen = info('first-time').open || info('experienced').open;
-  var parts = ['Up to ' + cfg.max + ' companies per cohort, a private suite for each.'];
-  ['first-time', 'experienced'].forEach(function (t) {
-    var i = info(t);
-    if (i.taken > 0) parts.push((t === 'first-time' ? 'First-time cohort' : 'Experienced cohort') + ': ' + i.taken + ' of ' + cfg.max + ' places taken.');
-  });
-  if (tier === 'early') {
-    var d = daysTo(early);
-    parts.push('The early-bird rate (€2,700 + VAT) applies if you pay by 31 December 2026, which is ' + (d <= 1 ? 'today.' : 'in ' + plural(d, 'day') + '.') + ' Payment is possible after your one-hour conversation, so apply early.');
-  } else {
-    parts.push('The early-bird rate ended on 31 December 2026. The price is €3,000 + VAT.');
+  function trackFromUrl() {
+    var v = new URLSearchParams(window.location.search).get('track');
+    return TRACKS.indexOf(v) > -1 ? v : 'first-time';
   }
-  if (urgency) urgency.textContent = parts.join(' ');
+  setTrack(trackFromUrl(), {});
+  radios.forEach(function (r) { r.checked = false; }); // the visitor chooses the cohort in the form
+  window.addEventListener('popstate', function () { setTrack(trackFromUrl(), {}); });
+
+  // Programme: expand or collapse every day, and open all days when printing
+  var allBtn = document.querySelector('[data-prog-all]');
+  var scheds = Array.prototype.slice.call(document.querySelectorAll('[data-sched]'));
+  function setAll(open) { scheds.forEach(function (d) { d.open = open; }); if (allBtn) { allBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); allBtn.textContent = open ? 'Hide the detailed programme' : 'View the detailed programme'; } }
+  if (allBtn) allBtn.addEventListener('click', function () { setAll(allBtn.getAttribute('aria-expanded') !== 'true'); });
+  window.addEventListener('beforeprint', function () { scheds.forEach(function (d) { d.open = true; }); });
+  if (window.location.hash === '#programme') setAll(true);
+
+  // Sticky application button on small screens, hidden while the form or hero are in view
+  var sticky = document.querySelector('[data-sticky]');
+  if (sticky && 'IntersectionObserver' in window) {
+    var hideFor = {}; 
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { hideFor[e.target.id] = e.isIntersecting; });
+      sticky.hidden = !!(hideFor.top || hideFor.apply || hideFor.final);
+    }, { threshold: 0.05 });
+    ['top', 'apply', 'final'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
 
   var closedPanel = document.querySelector('[data-jo-closed]');
   var successPanel = document.getElementById('review-success-panel');
+  var params = new URLSearchParams(window.location.search);
   function showSuccess() {
     if (form) form.hidden = true;
     if (successPanel) {
@@ -100,14 +122,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
   if (params.get('submitted') === '1') { showSuccess(); return; }
-  if (!anyOpen) {
+  if (!(info('first-time').open || info('experienced').open)) {
     if (form) form.hidden = true;
     if (closedPanel) closedPanel.hidden = false;
     return;
   }
   if (!form) return;
 
-  // Close a single full cohort
+  // A full or closed cohort cannot be chosen
   radios.forEach(function (r) {
     var i = info(r.getAttribute('data-cohort'));
     if (!i.open) {
@@ -120,25 +142,130 @@ document.addEventListener('DOMContentLoaded', function () {
   var tierField = document.getElementById('field-price-tier');
   var timeField = document.getElementById('field-submission-time');
   var errorEl = form.querySelector('[data-review-error]');
-  var btn = form.querySelector('[data-review-submit]');
+  var stepError = form.querySelector('[data-step-error]');
+  var btnSubmit = form.querySelector('[data-review-submit]');
+  var btnNext = form.querySelector('[data-next]');
+  var btnBack = form.querySelector('[data-back]');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('[data-step]'));
+  var prog = Array.prototype.slice.call(form.querySelectorAll('[data-pstep]'));
   var wsField = document.getElementById('field-worksheet');
   try { var sent = localStorage.getItem('jo-worksheet-sent'); if (wsField && sent) wsField.value = 'Yes, sent ' + sent.slice(0, 10); } catch (x) { /* ignore */ }
   if (tierField) tierField.value = tier === 'early' ? 'Early-bird EUR 2,700 + VAT (pay by 31 December 2026)' : 'Standard EUR 3,000 + VAT';
 
+  form.noValidate = true; // validation is done below, so errors are announced and focused
+  var idx = 0;
+  var submitting = false;
+
+  function label(el) {
+    var l = el.id && form.querySelector('label[for="' + el.id + '"]');
+    if (l) return l.textContent.trim();
+    var g = el.closest('.consent-row'); if (g) return 'Confirmation';
+    return el.name || 'This field';
+  }
+  function clearErr(el) {
+    el.removeAttribute('aria-invalid');
+    var e = el.id && document.getElementById(el.id + '-err');
+    if (e) e.parentNode.removeChild(e);
+    var d = el.getAttribute('aria-describedby');
+    if (d && el.id) { var nd = d.split(' ').filter(function (x) { return x !== el.id + '-err'; }).join(' '); if (nd) el.setAttribute('aria-describedby', nd); else el.removeAttribute('aria-describedby'); }
+  }
+  function setErr(el, msg) {
+    clearErr(el);
+    el.setAttribute('aria-invalid', 'true');
+    if (!el.id) return;
+    var p = document.createElement('span');
+    p.className = 'nx-err'; p.id = el.id + '-err'; p.textContent = msg;
+    var host = el.closest('.consent-row') || el;
+    host.parentNode.insertBefore(p, host.nextSibling);
+    el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + p.id).trim());
+  }
+  function msgFor(el) {
+    if (el.type === 'checkbox') return 'Please confirm to continue.';
+    if (el.type === 'email' && el.value && !el.validity.valid) return 'Enter a valid email address.';
+    if (el.tagName === 'SELECT') return 'Please choose an option.';
+    return 'Please complete this field.';
+  }
+  function validateStep(i) {
+    var bad = [];
+    var st = steps[i];
+    Array.prototype.forEach.call(st.querySelectorAll('input,select,textarea'), function (el) {
+      if (el.type === 'hidden' || el.disabled || el.name === 'bot-field' || el.hasAttribute('data-priority')) return;
+      if (el.type === 'radio') return;
+      clearErr(el);
+      if (!el.checkValidity()) { setErr(el, msgFor(el)); bad.push(el); }
+    });
+    if (i === 0) {
+      var chosen = radios.some(function (r) { return r.checked; });
+      var first = radios[0];
+      radios.forEach(clearErr);
+      var grp = document.getElementById('cohort-group');
+      var old = document.getElementById('cohort-err'); if (old) old.parentNode.removeChild(old);
+      if (!chosen) {
+        var m = document.createElement('span'); m.className = 'nx-err'; m.id = 'cohort-err'; m.textContent = 'Please choose a cohort.';
+        grp.appendChild(m); first.setAttribute('aria-invalid', 'true'); first.setAttribute('aria-describedby', 'cohort-err');
+        bad.unshift(first);
+      }
+    }
+    if (i === 1) {
+      var n = syncPriorities().length;
+      var pg = document.getElementById('priorities-group');
+      var po = document.getElementById('prio-err'); if (po) po.parentNode.removeChild(po);
+      if (n < 1) {
+        var m2 = document.createElement('span'); m2.className = 'nx-err'; m2.id = 'prio-err'; m2.textContent = 'Please tick at least one topic, and no more than three.';
+        pg.appendChild(m2);
+        var firstBox = prioBoxes.filter(function (b) { return !groupOf(b).hidden; })[0];
+        if (firstBox) { firstBox.setAttribute('aria-describedby', 'prio-err'); bad.push(firstBox); }
+      }
+    }
+    if (bad.length) {
+      var names = bad.map(function (el) { return el.type === 'radio' ? 'Cohort' : el.hasAttribute('data-priority') ? 'Topics' : label(el); });
+      var uniq = names.filter(function (x, k) { return names.indexOf(x) === k; });
+      stepError.textContent = 'Please check: ' + uniq.join(', ') + '.';
+      stepError.hidden = false;
+      bad[0].focus();
+      return false;
+    }
+    stepError.hidden = true;
+    return true;
+  }
+  form.addEventListener('input', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true') { if (el.checkValidity()) clearErr(el); } });
+  form.addEventListener('change', function (e) { var el = e.target; if (el.type === 'radio') { var o = document.getElementById('cohort-err'); if (o) o.parentNode.removeChild(o); radios.forEach(function (r) { r.removeAttribute('aria-invalid'); }); } if (el.hasAttribute && el.hasAttribute('data-priority')) { var p = document.getElementById('prio-err'); if (p) p.parentNode.removeChild(p); } });
+
+  function showStep(i, focus) {
+    idx = i;
+    steps.forEach(function (s, k) { s.hidden = k !== i; });
+    prog.forEach(function (p, k) { p.removeAttribute('aria-current'); p.classList.toggle('is-done', k < i); if (k === i) p.setAttribute('aria-current', 'step'); });
+    btnBack.hidden = i === 0;
+    btnNext.hidden = i === steps.length - 1;
+    btnSubmit.hidden = i !== steps.length - 1;
+    stepError.hidden = true;
+    if (focus) {
+      var lg = steps[i].querySelector('.nx-step-h');
+      var top = document.getElementById('apply-h');
+      if (top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (lg) lg.focus({ preventScroll: true });
+    }
+  }
+  showStep(0, false);
+  btnNext.addEventListener('click', function () { if (validateStep(idx)) showStep(idx + 1, true); });
+  btnBack.addEventListener('click', function () { if (idx > 0) showStep(idx - 1, true); });
+  // Enter inside a text field moves on instead of submitting early
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'radio' && idx < steps.length - 1) { e.preventDefault(); btnNext.click(); }
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var picked = syncPriorities();
-    if (picked.length < 1 || picked.length > 3) {
-      if (prioError) prioError.hidden = false;
-      var grp = document.getElementById('priorities-group');
-      if (grp) grp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+    if (submitting) return;
+    for (var k = 0; k < steps.length; k++) {
+      if (!validateStep(k)) { if (k !== idx) { showStep(k, false); validateStep(k); } return; }
     }
+    submitting = true;
     if (timeField) timeField.value = new Date().toISOString();
     if (errorEl) errorEl.hidden = true;
-    var original = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-    // disabled boxes are left out of FormData; the combined field carries the topics
+    var original = btnSubmit.innerHTML;
+    btnSubmit.disabled = true; btnSubmit.textContent = 'Sending…';
+    // disabled topic boxes carry no name, so the combined Priorities field holds the choice
     fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -147,8 +274,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!r.ok) throw new Error('Status ' + r.status);
       showSuccess();
     }).catch(function () {
-      if (btn) { btn.disabled = false; btn.innerHTML = original; }
-      if (errorEl) errorEl.hidden = false;
+      submitting = false;
+      btnSubmit.disabled = false; btnSubmit.innerHTML = original;
+      if (errorEl) { errorEl.hidden = false; errorEl.focus && errorEl.focus(); }
     });
   });
 });
