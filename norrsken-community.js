@@ -92,7 +92,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return TRACKS.indexOf(v) > -1 ? v : 'first-time';
   }
   setTrack(trackFromUrl(), {});
-  radios.forEach(function (r) { r.checked = false; }); // the visitor chooses the cohort in the form
   window.addEventListener('popstate', function () { setTrack(trackFromUrl(), {}); });
 
   // Quotation stays hidden until the owner switches showQuote on in the config file

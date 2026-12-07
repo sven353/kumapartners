@@ -1,5 +1,16 @@
 # Changelog
 
+## 8 Dec 2026 (Master pre-launch implementation)
+
+- Portraits: new square web files made from the supplied originals (portrait-farid-320, portrait-sven-320 with more shoulders, portrait-luisa-368). 160 px for Farid and Sven and 184 px for Luisa on wide screens, 128 px and 144 px on mobile. Original files untouched. Brightness is matched per portrait in CSS only. Luisa's eye line sits higher in her source photo and cannot be matched without adding picture area, so it was left.
+- Hierarchy: navy 22 px bold names, turquoise medium weight titles, 16 px body, consistent underlined links, intro sentence no longer width limited. Luisa's title is turquoise and her headline is stronger.
+- Shared statement: factual left column and an italic right column with a turquoise vertical rule. The proposed joint quotation and the "Farid & Sven" attribution are NOT used, pending approval from both. To adopt it, replace the paragraph text with the approved wording, add an opening quotation mark and a footer attribution.
+- Indexing: robots meta changed from noindex, nofollow, noarchive to index, follow. Page added to sitemap.xml with the clean base URL. Canonical unchanged. JSON-LD added: two Event entities (26 to 28 January and 9 to 11 February 2027) with Kuma Partners, NoNameYet, Sven and Farid as organisers, Luisa as contributor, L'Avenc de Tavertet as place and the standard and early offers.
+- Application: the cohort is now preselected from the page cohort and can still be changed (changing it still updates the page cohort).
+- Final call to action: "Let's start with a conversation." with the approved paragraph, button "Start a conversation" (to the existing application) and "No payment. No obligation." The previous closing note was removed.
+- FAQ: the early rate sentence now disappears after 31 December 2026 like the other early rate mentions.
+- Accessibility: phones keep keyboard focus clear of the fixed Apply bar.
+
 ## 8 Dec 2026 (Calculator cohort selector)
 
 - Calculator: two option selector ("First-time founders, Protect your time" and "Experienced founders, Protect your capital") under the intro, replacing the static cohort label. It starts from the page cohort on first opening, then stays independent: it never changes the page cohort, URL, programme or application form. Each model keeps its inputs while switching and while the accordion is collapsed and reopened.

@@ -151,6 +151,9 @@ Unlisted page (noindex) for the Norrsken Barcelona founders offsite at L'Avenc d
 ### Facilitators and testimonials
 Section `#facilitators` holds the two leads (`.jo-person`), the shared paragraphs (`.nx-shared`), Luisa's panel (`.nx-lu`) and three carousels in `.nx-says-3`. Each carousel is a `[data-quotes]` block driven by the generic carousel code in norrsken-community.js. To add a recommendation, add an `li.nx-q-s` and update the "n of 3" text.
 
+### Indexing, schema and application defaults (8 Dec 2026)
+The offsite page is indexable (`index, follow`) and listed in `sitemap.xml`; use a private preview or restore `noindex` in the head to hide it. The JSON-LD block in the head must stay in step with the visible dates, fees and facilitators. The application form preselects the page cohort. The statement next to the facilitators is the existing editorial wording until both facilitators approve a direct quotation.
+
 ## 7. Deployment
 
 Netlify deploys straight from the `main` branch of this repository. There is no CI step and no build command: whatever is on `main` is what ships. The usual flow is to commit locally, then push to `main` once changes have been checked in a browser (both viewport ranges and the DOM tag balance, since there is no linter running on save). After a push, Netlify's edge deploy is typically live within a minute.

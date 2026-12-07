@@ -884,3 +884,27 @@ html:not(.js-track) .nx-nav-grid[data-track-only]{display:grid}
 .nx-calc-opt:has(input:checked)::before{border-color:var(--turq-deep);background:radial-gradient(circle,var(--turq-deep) 0 4px,#fff 5px)}
 .nx-calc-opt:has(input:focus-visible){outline:3px solid var(--turq-deep);outline-offset:2px}
 @media (max-width:479px){.nx-calc-sel{grid-template-columns:1fr}}
+
+/* Master implementation: portraits, hierarchy, shared statement */
+#facilitators .nx-sub{max-width:none}
+.nx-main .jo-person>img.jo-ph{width:160px;height:160px;object-position:50% 50%}
+.nx-main .jo-ph-sven{filter:grayscale(1) brightness(1.24)}
+.nx-main .jo-ph-farid{filter:grayscale(1) brightness(.9)}
+.nx-lu-img.jo-ph-luisa{width:184px;height:184px;object-position:50% 50%;filter:grayscale(1) contrast(1.08)}
+.nx-main .jo-person-n{color:var(--navy);font-weight:700;font-size:22px}
+.nx-main .jo-person-n a{color:inherit}
+.nx-main .jo-person-n a:not(.nx-li-i),.nx-main .nx-role-a{text-decoration:underline;text-decoration-color:var(--turq);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.nx-main .jo-person-r{color:var(--turq-deep);font-weight:500;font-size:16px}
+.nx-main .jo-person-r a{color:inherit}
+.nx-main .jo-person-b{font-size:16px;line-height:1.65;color:var(--charcoal)}
+.nx-shared{align-items:start}
+.nx-shared-a .nx-shared-h{margin:0 0 10px}
+.nx-shared-b{border-left:3px solid var(--turq);padding-left:clamp(18px,2.4vw,28px)}
+.nx-statement{font-style:italic;font-size:16px;line-height:1.7;color:var(--navy)}
+.nx-lu-r{color:var(--turq-deep);font-weight:500}
+.nx-lu-h{font-size:20px;font-weight:750;color:var(--navy)}
+@media (max-width:1199px){.nx-main .jo-person>img.jo-ph{width:144px;height:144px}.nx-lu-img.jo-ph-luisa{width:168px;height:168px}}
+@media (max-width:1023px){.nx-shared{grid-template-columns:1fr;gap:20px}}
+@media (max-width:599px){.nx-main .jo-person>img.jo-ph{width:128px;height:128px}.nx-lu-img.jo-ph-luisa{width:144px;height:144px}.nx-shared-b{padding-left:16px}}
+/* Keep keyboard focus clear of the fixed Apply bar on phones (WCAG 2.2, 2.4.11) */
+@media (max-width:767px){html:has(.nx-main){scroll-padding-bottom:104px}}
