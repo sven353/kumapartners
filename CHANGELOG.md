@@ -1,5 +1,9 @@
 # Changelog
 
+## 7 Dec 2026 (Phase 4, part 1)
+
+- Hero spacing, chronological cohort order, LinkedIn icon links and new credentials sentence. Venue carousel and NoNameYet strip wait for the image files.
+
 ## 7 Dec 2026 (Phase 3)
 
 - Selected LinkedIn recommendations under both facilitator profiles (three each, manual previous and next) and one peer quote in the room section. Note that Farid's recommendations date from 2009 to 2013.
