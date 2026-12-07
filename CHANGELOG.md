@@ -1,5 +1,10 @@
 # Changelog
 
+## 7 Dec 2026 (FAQ and contributing expert)
+
+- New FAQ "Is this an official Norrsken initiative?".
+- Compact "With the contribution of Luisa Abalo Pérez" block under the facilitators.
+
 ## 7 Dec 2026 (Final refinements)
 
 - Hero: more space around the cohort label; "Start with the free year review" removed.
