@@ -658,3 +658,27 @@ html:not(.js-track) .nx-nav-grid[data-track-only]{display:grid}
 .nx-guest-r{margin:2px 0 0;font-size:14.5px;font-weight:650;color:var(--turq-deep)}
 .nx-guest-b{margin:8px 0 0;font-size:15.5px;line-height:1.6;color:var(--charcoal);max-width:68ch}
 @media (max-width:520px){.nx-guest{flex-direction:column;gap:14px}}
+
+/* Launch readiness: share action, at a glance summary */
+.nx-share{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.nx-share-b{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid color-mix(in srgb,#fff 45%,transparent);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.nx-share-b:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.nx-share-b:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.nx-share-b .nx-ic{width:18px;height:18px;stroke:currentColor;fill:none}
+.nx-share-s{font-size:14.5px;color:color-mix(in srgb,#fff 88%,transparent);max-width:46ch}
+.nx-sum{background:var(--warm);padding:clamp(28px,4vw,44px) 0 0}
+.nx-sum-h{margin:0 0 8px;font-family:'Inter Tight','Inter',sans-serif;font-size:13px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--turq-deep)}
+.nx-sum-p{margin:0;max-width:68ch;font-size:17px;line-height:1.6;color:var(--charcoal)}
+.nx-sum-p a{color:var(--turq-deep);text-underline-offset:3px}
+.nx-sum-dl{display:flex;flex-wrap:wrap;gap:8px 40px;margin:14px 0 0}
+.nx-sum-dl div{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.nx-sum-dl dt{font-weight:650;color:var(--navy)}
+.nx-sum-dl dd{margin:0;color:var(--charcoal)}
+.nx-role-a{color:inherit;text-underline-offset:3px}
+@media print{.nx-share{display:none!important}}
+
+/* Touch targets (44 px) on narrow screens */
+.nx-main .nx-link{display:inline-flex;align-items:center;min-height:44px}
+.nx-main .jo-person-n a:not(.nx-li-i){display:inline-flex;align-items:center;min-height:44px}
+.nx-main .nx-car-b{width:44px;height:44px;margin-top:-22px}
+.nx-car-dot{width:32px;height:44px}

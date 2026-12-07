@@ -1,5 +1,12 @@
 # Changelog
 
+## 7 Dec 2026 (Launch readiness)
+
+- Two share cards (versioned JPEGs) and new social and search metadata for the offsite and worksheet. Canonical added. Noindex kept.
+- "The offsite at a glance" summary, stable H1 context, link to NoNameYet from Farid's role.
+- "Share with a fellow founder" action on both pages.
+- 44 px touch targets for text links and carousel arrows. Sticky Apply bar moved inside the main landmark.
+
 ## 7 Dec 2026 (FAQ and contributing expert)
 
 - New FAQ "Is this an official Norrsken initiative?".
