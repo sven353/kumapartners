@@ -95,6 +95,10 @@ document.addEventListener('DOMContentLoaded', function () {
   radios.forEach(function (r) { r.checked = false; }); // the visitor chooses the cohort in the form
   window.addEventListener('popstate', function () { setTrack(trackFromUrl(), {}); });
 
+  // Quotation stays hidden until the owner switches showQuote on in the config file
+  var quoteEl = document.querySelector('[data-quote]');
+  if (quoteEl && cfg.showQuote === true) quoteEl.hidden = false;
+
   // Programme: expand or collapse every day, and open all days when printing
   var allBtn = document.querySelector('[data-prog-all]');
   var scheds = Array.prototype.slice.call(document.querySelectorAll('[data-sched]'));

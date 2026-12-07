@@ -42,7 +42,7 @@
 <symbol id="lu-calendar-days" viewBox="0 0 24 24"> <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol>
 <symbol id="lu-mountain" viewBox="0 0 24 24"> <path d="m8 3 4 8 5-5 5 15H2z" /></symbol>
 <symbol id="lu-bed-double" viewBox="0 0 24 24"> <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /> <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /> <path d="M12 4v6" /> <path d="M2 18h20" /></symbol>
-<symbol id="lu-compass" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
+<symbol id="lu-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="lu-compass" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
 <symbol id="lu-git-branch" viewBox="0 0 24 24"> <path d="M15 6a9 9 0 0 0-9 9V3" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /></symbol>
 <symbol id="lu-clipboard-check" viewBox="0 0 24 24"> <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
 <symbol id="lu-lock-keyhole" viewBox="0 0 24 24"> <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
@@ -171,7 +171,7 @@
     </article>
   </div>
   <p class="nx-small nx-proof">Sven and Farid have led offsites for CEOs and founders across Europe, independently and through Kuma Partners, NoNameYet and CEO peer organisations such as Vistage and The Round.</p>
-  <p class="nx-small nx-proof nx-proof-2">As entrepreneurs ourselves, we have faced many of the challenges you are navigating today. Having worked with hundreds of companies, we bring the lessons learnt from our own mistakes and those of others to help you challenge your assumptions, avoid unnecessary detours and make better decisions sooner.</p>
+  <p class="nx-small nx-proof nx-proof-2">As entrepreneurs ourselves, we have faced many of the challenges you are navigating today. Having worked with hundreds of companies, we bring the lessons learnt from our own mistakes and those of others to help you see what you might be missing, avoid unnecessary detours and make better decisions sooner.</p>
   <aside class="nx-guest" aria-labelledby="guest-n">
     <img class="nx-guest-img" src="/assets/luisa-abalo-160.webp" alt="Portrait of Luisa Abalo Pérez" width="160" height="160" loading="lazy" decoding="async">
     <div class="nx-guest-tx">
@@ -201,18 +201,22 @@
 <section class="nx-sec nx-sec-stone" id="programme"><div class="nx-wrap">
   <div class="nx-prog-head"><h2 class="nx-h2">From reflection to commitment</h2>
   <button type="button" class="nx-link nx-prog-all" data-prog-all aria-expanded="false">View the detailed programme</button></div>
+  <fieldset class="nx-pick nx-pick-lt nx-prog-pick"><legend class="nx-pick-l">Choose your cohort</legend>
+    <label class="nx-pick-row"><input type="radio" name="prog-cohort" value="experienced" data-hero-track="experienced"><span class="nx-pick-t">Experienced founders</span><span class="nx-pick-d">26 to 28 January 2027</span></label>
+    <label class="nx-pick-row"><input type="radio" name="prog-cohort" value="first-time" data-hero-track="first-time" checked><span class="nx-pick-t">First-time founders</span><span class="nx-pick-d">9 to 11 February 2027</span></label>
+  </fieldset>
   <div class="nx-prog">
     <article class="nx-stage"><svg class="nx-ic nx-ic-lg" aria-hidden="true" focusable="false"><use href="#lu-door-open"/></svg><p class="nx-stage-k">Arrival evening</p><h3>Arrive and meet your peers</h3><p>Settle into your suite, share dinner and agree how the group will work together.</p>
       <details class="nx-sched" data-sched>
         <summary><span>Schedule</span><span class="nx-sched-d"><span data-track-only="first-time">Tuesday 9 February</span><span data-track-only="experienced">Tuesday 26 January</span></span></summary>
         <ol class="jo-steps"><li><span class="jo-step-t">18:00 · Arrival and check-in</span><span class="jo-step-d">Settle into your private room and step out of operational inbox mode.</span></li><li><span class="jo-step-t">20:30 · Welcome dinner and confidentiality pledge</span><span class="jo-step-d">Shared dinner and a formal agreement on room rules: what is shared in Tavertet stays in Tavertet.</span></li></ol>
       </details></article>
-    <article class="nx-stage"><svg class="nx-ic nx-ic-lg" aria-hidden="true" focusable="false"><use href="#lu-messages-square"/></svg><p class="nx-stage-k">Day one</p><h3>Review and challenge</h3><p>Examine the past year, question assumptions and work through the issues holding your business back.</p>
+    <article class="nx-stage"><svg class="nx-ic nx-ic-lg" aria-hidden="true" focusable="false"><use href="#lu-messages-square"/></svg><p class="nx-stage-k">Day one</p><h3>Review and challenge</h3><p><span data-track-only="experienced">Challenge your growth strategy, leadership model and founder dependency.</span><span data-track-only="first-time">Challenge your business assumptions, customer validation and commercial model.</span></p>
       <details class="nx-sched" data-sched>
         <summary><span>Schedule</span><span class="nx-sched-d"><span data-track-only="first-time">Wednesday 10 February</span><span data-track-only="experienced">Wednesday 27 January</span></span></summary>
         <ol class="jo-steps"><li><span class="jo-step-t">07:30 · Morning reset (optional)</span><span class="jo-step-d">Start the day in whichever way suits you: a trail run, yoga or mobility, a swim, time in the jacuzzi, meditation, quiet reflection or simply a little more sleep. The working sessions begin at 09:00. Pool and jacuzzi access is subject to venue availability.</span></li><li><span class="jo-step-t">09:00 · Session 1: 2026 review and necessary endings</span><span class="jo-step-d">An honest audit of the past year: what gave you energy, what drained you and what you must stop doing.</span></li><li><span class="jo-step-t">11:15 · Session 2: peer hot-seats</span><span class="jo-step-d">Structured boardroom challenge around each founder's highest-stakes bottleneck.</span></li><li><span class="jo-step-t">13:30 · Light lunch and midday reset</span><span class="jo-step-d">A light lunch, then a musical and sensory reset led by Farid Chaouki to clear analytical fatigue, plus time on the cliffs.</span></li><li data-track-only="first-time"><span class="jo-step-t">15:30 · Session 3: commercial precision and co-founder architecture</span><span class="jo-step-d">Validating your true first customer, pricing discipline and clear co-founder decision rights.</span></li><li data-track-only="experienced"><span class="jo-step-t">15:30 · Session 3: executive layer governance and capital allocation</span><span class="jo-step-d">Resolving leadership bottlenecks and board dynamics, and deciding where to place major bets in 2027.</span></li><li><span class="jo-step-t">18:30 · Protected operational window</span><span class="jo-step-d">Free time to check urgent messages, call your team or rest.</span></li><li><span class="jo-step-t">21:00 · The long table dinner</span><span class="jo-step-d">Unhurried dinner and peer conversation.</span></li></ol>
       </details></article>
-    <article class="nx-stage"><svg class="nx-ic nx-ic-lg" aria-hidden="true" focusable="false"><use href="#lu-clipboard-check"/></svg><p class="nx-stage-k">Day two</p><h3>Decide and commit</h3><p>Test your priorities with fellow founders and put your commitments for 2027 in writing.</p>
+    <article class="nx-stage"><svg class="nx-ic nx-ic-lg" aria-hidden="true" focusable="false"><use href="#lu-clipboard-check"/></svg><p class="nx-stage-k">Day two</p><h3>Decide and commit</h3><p><span data-track-only="experienced">Define your strategic priorities and the decisions needed to move forward.</span><span data-track-only="first-time">Define your next commercial milestones and validate your immediate priorities.</span></p>
       <details class="nx-sched" data-sched>
         <summary><span>Schedule</span><span class="nx-sched-d"><span data-track-only="first-time">Thursday 11 February</span><span data-track-only="experienced">Thursday 28 January</span></span></summary>
         <ol class="jo-steps"><li><span class="jo-step-t">07:30 · Morning reset (optional)</span><span class="jo-step-d">Start the day in whichever way suits you: a trail run, yoga or mobility, a swim, time in the jacuzzi, meditation, quiet reflection or simply a little more sleep. The working sessions begin at 09:00. Pool and jacuzzi access is subject to venue availability.</span></li><li data-track-only="first-time"><span class="jo-step-t">09:00 · Session 4: building your 2027 growth and AI workflow engine</span><span class="jo-step-d">Repeatable go-to-market systems, runway discipline and practical AI leverage.</span></li><li data-track-only="experienced"><span class="jo-step-t">09:00 · Session 4: scaling without friction and founder leverage</span><span class="jo-step-d">Redesigning your personal operating rhythm and your leadership accountability cadence.</span></li><li><span class="jo-step-t">11:30 · Session 5: hypothesis stress-testing</span><span class="jo-step-d">Peer pressure-testing of your top three strategic decisions for 2027.</span></li><li><span class="jo-step-t">13:30 · Light lunch and afternoon reset</span><span class="jo-step-d">A restorative break and 1:1 sparring check-ins with Sven and Farid.</span></li><li><span class="jo-step-t">15:00 · Session 6: your written 2027 compact</span><span class="jo-step-d">Locking in your priorities for 2027, what you stop doing and concrete accountability dates.</span></li><li><span class="jo-step-t">18:00 · Close and departure</span><span class="jo-step-d">Return to Barcelona, or stay an extra night at your own expense.</span></li></ol>
@@ -225,6 +229,10 @@
     <h2 class="nx-h2">Space to think differently</h2>
     <p>Just 90 minutes from Barcelona, L'Avenc de Tavertet sits above the cliffs of the Sau reservoir. Your own private suite, shared meals and quiet mountain trails provide the setting for two days of focused work.</p>
     <p><a class="nx-link" href="https://www.avenc.com/en/" target="_blank" rel="noopener noreferrer">Explore L'Avenc de Tavertet<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <figure class="nx-quote" data-quote hidden>
+      <blockquote><p>One of the biggest mistakes leaders make is trying to figure everything out on their own, rather than tapping into the collective wisdom of people who have walked that path before.</p></blockquote>
+      <figcaption>Jeff Weiner, Executive Chairman &amp; Former CEO, LinkedIn</figcaption>
+    </figure>
   </div>
   <div class="nx-car" data-car role="group" aria-roledescription="carousel" aria-label="Photographs of L’Avenc de Tavertet">
     <div class="nx-car-frame">
@@ -270,6 +278,7 @@
     <p class="nx-big">€3,000 + VAT</p>
     <p class="nx-big-sub" data-early>€2,700 + VAT for payment by 31 December 2026</p>
     <p>Includes your private suite for two nights, meals and both days of facilitated work.</p>
+    <section class="nx-take" aria-labelledby="take-h"><h3 id="take-h" class="nx-take-h">What you will take home</h3><ul><li><svg class="nx-ic" aria-hidden="true" focusable="false"><use href="#lu-users-round"/></svg><div><h4>A circle of trusted peers</h4><p>Meaningful relationships with founders who understand the challenges you face.</p></div></li><li><svg class="nx-ic" aria-hidden="true" focusable="false"><use href="#lu-compass"/></svg><div><h4>Clarity on what matters</h4><p>A fresh perspective on your business, your blind spots and your priorities for 2027.</p></div></li><li><svg class="nx-ic" aria-hidden="true" focusable="false"><use href="#lu-target"/></svg><div><h4>Decisions you can act on</h4><p>A written commitment and concrete next steps you can put into action as soon as you return.</p></div></li></ul></section>
     <p><strong>No payment is required to apply.</strong> Payment is only requested after your admission conversation.</p>
     <p><a class="btn btn-lav" href="#apply" data-cta="apply"><span class="lbl">Apply for a place</span></a></p>
   </div>
@@ -432,7 +441,17 @@
 
 <section class="nx-sec nx-sec-stone" id="faq"><div class="nx-wrap nx-narrow">
   <h2 class="nx-h2">Before you decide</h2>
-  <p class="nx-sub">Taking two days away from your business is a commitment. Here is what you should know before making it.</p>
+  <div class="nx-decide">
+    <p class="nx-decide-lead">Taking two days away from your business is a commitment.</p>
+    <p>This offsite is not for everyone. And that is intentional.</p>
+    <p>It is designed for founders who are willing to question their own thinking, share their real challenges and contribute as much to the group as they take from it.</p>
+  </div>
+  <ul class="nx-facts-row" aria-label="How the group is formed">
+    <li><b>15</b><span>Maximum founders per cohort</span></li>
+    <li><b>1</b><span>Participant per company</span></li>
+    <li><svg class="nx-ic" aria-hidden="true" focusable="false"><use href="#lu-messages-square"/></svg><span>Admission by personal conversation</span></li>
+  </ul>
+  <p class="nx-decide-close">We select participants carefully because the quality of the conversations depends on the quality of the group.</p>
   <div class="jo-faq">
     <div class="nx-faqg"><h3 class="nx-faqg-h"><svg class="nx-ic nx-ic-lg" aria-hidden="true" focusable="false"><use href="#lu-compass"/></svg><span>The experience</span></h3>
       <details class="jo-q" open><summary>Why should I take two days out of my business?</summary><div class="jo-a"><p>When you are running a company, urgent matters tend to take precedence over important decisions. These two days give you the opportunity to examine your priorities with fellow founders, away from the demands of the business. Consider what another six months of postponing those decisions might cost.</p></div></details>
@@ -481,6 +500,7 @@
     <h2 class="nx-h2" id="final-h"><span data-track-only="first-time">Are you building the business you intended to build, or the one circumstances have led you to build?</span><span data-track-only="experienced">Which decision can your business no longer afford to postpone?</span></h2>
     <p class="nx-final-p">Join a carefully selected group of Norrsken founders for two protected days of strategic thinking in Tavertet.</p>
     <p><a class="btn btn-lav" href="#apply" data-cta="apply"><span class="lbl">Apply for a place</span></a></p>
+    <p class="nx-final-note">We are not simply filling places. We are building two groups of founders who can genuinely help each other move forward.</p>
     <p class="nx-micro">No payment before admission · 15 founders maximum</p>
     <p class="nx-share"><button type="button" class="nx-share-b" data-share data-share-title="Not every mistake needs to be yours | Founder Offsite 2027" data-share-text="Two protected days in Tavertet with fellow Norrsken community founders. An independent initiative by Kuma Partners and NoNameYet." data-share-url="https://www.kuma.partners/offsite/norrsken-community"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><span>Share with a fellow founder</span></button><span class="nx-share-s" data-share-status role="status" aria-live="polite"></span></p>
   </div>

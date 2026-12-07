@@ -1,5 +1,12 @@
 # Changelog
 
+## 7 Dec 2026 (Final conversion refinements)
+
+- Full width text in "Your cohort" and under the facilitators. Facilitator paragraph reworded.
+- Cohort selector and per cohort day summaries in the programme.
+- Quotation block prepared and switched off (`showQuote`).
+- "What you will take home" in the investment section. "Before you decide" introduction, fact row and closing line. Note under the final Apply button.
+
 ## 7 Dec 2026 (Launch readiness)
 
 - Two share cards (versioned JPEGs) and new social and search metadata for the offsite and worksheet. Canonical added. Noindex kept.
