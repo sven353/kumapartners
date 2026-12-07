@@ -131,3 +131,39 @@
 .jo-call-form .review-error{margin:0}
 .jo-call .review-question-label{font-size:16px}
 .btn[data-call-submit]{justify-content:center;height:46px;padding:0 26px;gap:0;font-size:15px}
+
+/* Tavertet cohorts */
+.jo-facts-4{grid-template-columns:repeat(4,1fr)}
+.jo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+.jo-tab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:18px 20px;border-radius:20px;border:1px solid var(--line-l);background:#fff;transition:border-color .15s,background .15s}
+.jo-tab:hover{border-color:var(--lav-deep)}
+.jo-tab:focus-visible{outline:3px solid color-mix(in srgb,var(--lav) 60%,transparent);outline-offset:2px}
+.jo-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink)}
+.jo-tab-t{font-family:'Inter Tight','Inter',sans-serif;font-size:19px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.jo-tab-s{font-size:14px;line-height:1.45;color:var(--muted-l)}
+.jo-tab[aria-selected="true"] .jo-tab-t{color:#fff}
+.jo-tab[aria-selected="true"] .jo-tab-s{color:color-mix(in srgb,#fff 78%,transparent)}
+.jo-track{padding:24px 26px;border-radius:22px;border:1px solid var(--line-l);background:#fff;display:grid;gap:14px}
+.jo-track-dates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.jo-track-dates p,.jo-track-who{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+.jo-track-dates .jo-fact-k{display:block;margin-bottom:4px}
+.jo-track-who{padding-top:14px;border-top:1px solid var(--line-l);color:var(--muted-l)}
+.jo-days-3{grid-template-columns:repeat(3,1fr);align-items:start}
+.js-track [data-track-only][hidden]{display:none!important}
+.jo-venue{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.jo-venue figure{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line-l)}
+.jo-venue img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.jo-venue-p{margin:0 0 12px;font-size:16px;line-height:1.65;color:var(--muted-l);max-width:70ch}
+.jo-venue-p a{color:var(--lav-deep);font-weight:600}
+.jo-cur{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0 18px}
+.jo-cur-i{padding:22px 24px;border-radius:22px;border:1px solid var(--line-l);background:#fff}
+.jo-cur-h{margin:0 0 10px;font-family:'Inter Tight','Inter',sans-serif;font-size:19px;letter-spacing:-.01em;color:var(--ink)}
+.jo-cur-i p{margin:0 0 10px;font-size:15px;line-height:1.6;color:var(--muted-l)}
+.jo-cur-i a{color:var(--lav-deep);font-weight:600}
+.jo-a a{color:var(--lav-deep);font-weight:600}
+.jo-form-h{margin-bottom:6px}
+#norrsken-community-form .priority-checkbox-grid[hidden]{display:none}
+.jo-cohort .priority-checkbox-grid{grid-template-columns:1fr}
+.checkbox-pill:has(input[type=radio]) .pill-check{border-radius:50%}
+@media (max-width:1000px){.jo-facts-4{grid-template-columns:1fr 1fr}.jo-days-3,.jo-cur{grid-template-columns:1fr}.jo-track-dates{grid-template-columns:1fr}}
+@media (max-width:760px){.jo-facts-4,.jo-tabs,.jo-venue{grid-template-columns:1fr}.jo-track{padding:20px}}

@@ -6,7 +6,7 @@
 //   2. a triage alert to Sven
 //
 // It also sends one alert email to Sven for each Impact Pulse (impact-pulse-v1) and constellr debrief
-// (constellr-debrief-v6) submission, and for each January offsite registration (norrsken-community-v1), which also sends the registrant a short confirmation, with the company in the subject (see lib/pulse-emails.mjs).
+// (constellr-debrief-v6) submission, and for each founders offsite application (norrsken-offsite-2027), which also sends the registrant a short confirmation, with the company in the subject (see lib/pulse-emails.mjs).
 // It uses the same two required variables below. Optional: PULSE_ALERT_TO (default: SCAN_ALERT_TO, then sven@kuma.partners).
 // Every other form on the site is ignored here and keeps its normal Netlify handling.
 //

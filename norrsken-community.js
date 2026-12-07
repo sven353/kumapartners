@@ -1,111 +1,136 @@
-// Founders offsite page (/offsite/norrsken-community): two dates, price by registration date, honest urgency line and Netlify Forms AJAX submit.
+// Founders offsite page (/offsite/norrsken-community): cohort tabs, topic priorities and Netlify Forms AJAX submit.
 document.addEventListener('DOMContentLoaded', function () {
-  var cfg = window.JO || { max: 15, closed: false, earlyUntil: '2026-12-10T23:59:59+01:00', taken: {}, dates: [
-    { value: '7 and 8 January', closeAt: '2026-12-18T23:59:59+01:00' },
-    { value: '28 and 29 January', closeAt: '2027-01-15T23:59:59+01:00' }] };
+  var cfg = window.JO || { max: 15, closed: false, earlyUntil: '2026-12-31T23:59:59+01:00', tracks: { 'first-time': { taken: 0, closeAt: '' }, 'experienced': { taken: 0, closeAt: '' } } };
   var now = new Date();
   var early = new Date(cfg.earlyUntil);
-
+  var tier = now <= early ? 'early' : 'standard';
   function daysTo(d) { return Math.max(0, Math.ceil((d - now) / 86400000)); }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
-  // A date is open until its own close time, or until it is full
-  var dates = cfg.dates.map(function (d) {
-    var taken = (cfg.taken && cfg.taken[d.value]) || 0;
-    var closeAt = new Date(d.closeAt);
-    return { value: d.value, closeAt: closeAt, taken: taken, open: !cfg.closed && now <= closeAt && taken < cfg.max };
-  });
-  var openDates = dates.filter(function (d) { return d.open; });
-  var tier = openDates.length === 0 ? 'closed' : (now <= early ? 'early' : 'standard');
+  var root = document.documentElement;
+  root.classList.add('js-track');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-track]'));
+  var onlys = Array.prototype.slice.call(document.querySelectorAll('[data-track-only]'));
+  var form = document.getElementById('norrsken-community-form');
+  var radios = form ? Array.prototype.slice.call(form.querySelectorAll('input[data-cohort]')) : [];
+  var prioBoxes = form ? Array.prototype.slice.call(form.querySelectorAll('input[data-priority]')) : [];
+  var prioField = document.getElementById('field-priorities');
+  var prioError = form ? form.querySelector('[data-priorities-error]') : null;
+  var current = 'first-time';
 
-  var priceNow = document.querySelector('[data-price-now]');
-  var priceNote = document.querySelector('[data-price-note]');
-  var urgency = document.querySelector('[data-urgency]');
-
-  var taken = dates.filter(function (d) { return d.taken > 0; }).map(function (d) { return d.value + ': ' + d.taken + ' of ' + cfg.max + ' places taken'; });
-  var places = 'Fifteen places per date, one room each.' + (taken.length ? ' ' + taken.join('. ') + '.' : '');
-  var nextClose = openDates.slice().sort(function (x, y) { return x.closeAt - y.closeAt; })[0];
-
-  if (tier === 'early') {
-    if (priceNow) priceNow.textContent = '€990 + VAT';
-    if (priceNote) priceNote.textContent = 'Early price until 10 December. From 11 December the price is €1,450 + VAT.';
-    var d = daysTo(early);
-    if (urgency) urgency.textContent = places + ' The early price ends ' + (d <= 1 ? 'today.' : 'in ' + plural(d, 'day') + '.');
-  } else if (tier === 'standard') {
-    if (priceNow) priceNow.textContent = '€1,450 + VAT';
-    if (priceNote) priceNote.textContent = 'The early price of €990 + VAT ended on 10 December.';
-    var c = daysTo(nextClose.closeAt);
-    if (urgency) urgency.textContent = places + ' Registration for ' + nextClose.value + ' closes ' + (c <= 1 ? 'today.' : 'in ' + plural(c, 'day') + '.');
-  } else {
-    if (priceNow) priceNow.textContent = 'Closed';
-    if (priceNote) priceNote.textContent = 'Registration is closed.';
-    if (urgency) urgency.textContent = 'Registration is closed.';
+  function info(t) {
+    var c = (cfg.tracks && cfg.tracks[t]) || { taken: 0, closeAt: '' };
+    var closeAt = c.closeAt ? new Date(c.closeAt) : null;
+    return { taken: c.taken || 0, closeAt: closeAt, open: !cfg.closed && c.taken < cfg.max && (!closeAt || now <= closeAt) };
   }
 
-  var form = document.getElementById('norrsken-community-form');
+  function syncPriorities() {
+    var picked = prioBoxes.filter(function (b) { return b.checked && !b.closest('[data-track-only]').hidden; }).map(function (b) { return b.value; });
+    if (prioField) prioField.value = picked.join(' | ');
+    prioBoxes.forEach(function (b) {
+      var visible = !b.closest('[data-track-only]').hidden;
+      b.disabled = !visible || (!b.checked && picked.length >= 3);
+      var pill = b.closest('.checkbox-pill'); if (pill) pill.style.opacity = (visible && b.disabled) ? '.5' : '';
+    });
+    if (prioError && picked.length) prioError.hidden = true;
+    return picked;
+  }
+
+  function setTrack(t, focus) {
+    current = t;
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-track') === t;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    onlys.forEach(function (el) { el.hidden = el.getAttribute('data-track-only') !== t; });
+    // topics of the other cohort are cleared so they never reach the submission
+    prioBoxes.forEach(function (b) { if (b.closest('[data-track-only]').getAttribute('data-track-only') !== t) b.checked = false; });
+    radios.forEach(function (r) { r.checked = r.getAttribute('data-cohort') === t; });
+    syncPriorities();
+    var panel = document.getElementById('panel-track');
+    if (panel) panel.setAttribute('aria-labelledby', 'tab-' + t);
+    if (focus) { var tb = document.getElementById('tab-' + t); if (tb) tb.focus(); }
+    try { var u = new URL(window.location.href); u.searchParams.set('track', t); history.replaceState(null, '', u.toString()); } catch (x) { /* ignore */ }
+  }
+
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { setTrack(b.getAttribute('data-track')); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key, n = -1;
+      if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i + tabs.length - 1) % tabs.length;
+      else if (k === 'Home') n = 0; else if (k === 'End') n = tabs.length - 1;
+      if (n > -1) { e.preventDefault(); setTrack(tabs[n].getAttribute('data-track'), true); }
+    });
+  });
+  radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) setTrack(r.getAttribute('data-cohort')); }); });
+  prioBoxes.forEach(function (b) { b.addEventListener('change', syncPriorities); });
+
+  var params = new URLSearchParams(window.location.search);
+  var startTrack = params.get('track');
+  setTrack(startTrack === 'experienced' ? 'experienced' : 'first-time');
+  // do not leave a cohort pre-ticked until the visitor chooses one
+  radios.forEach(function (r) { r.checked = false; });
+
+  // Urgency line
+  var urgency = document.querySelector('[data-urgency]');
+  var anyOpen = info('first-time').open || info('experienced').open;
+  var parts = ['Up to ' + cfg.max + ' companies per cohort, a private suite for each.'];
+  ['first-time', 'experienced'].forEach(function (t) {
+    var i = info(t);
+    if (i.taken > 0) parts.push((t === 'first-time' ? 'First-time cohort' : 'Experienced cohort') + ': ' + i.taken + ' of ' + cfg.max + ' places taken.');
+  });
+  if (tier === 'early') {
+    var d = daysTo(early);
+    parts.push('The early-bird rate (€2,700 + VAT) applies if you pay by 31 December 2026, which is ' + (d <= 1 ? 'today.' : 'in ' + plural(d, 'day') + '.') + ' Payment is possible after your one-hour conversation, so apply early.');
+  } else {
+    parts.push('The early-bird rate ended on 31 December 2026. The price is €3,000 + VAT.');
+  }
+  if (urgency) urgency.textContent = parts.join(' ');
+
   var closedPanel = document.querySelector('[data-jo-closed]');
   var successPanel = document.getElementById('review-success-panel');
-  var params = new URLSearchParams(window.location.search);
-
   function showSuccess() {
     if (form) form.hidden = true;
-    var cb = document.querySelector('[data-jo-call]'); if (cb) cb.hidden = true;
     if (successPanel) {
       successPanel.hidden = false;
       successPanel.focus({ preventScroll: true });
       successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
-  // Back from the no-JavaScript fallback POST of the call form
-  if (params.get('call') === '1') {
-    var cf = document.getElementById('norrsken-community-call-form'), co = document.querySelector('[data-call-sent]');
-    if (cf) cf.hidden = true; if (co) co.hidden = false;
-  }
-  // Back from the no-JavaScript fallback POST
   if (params.get('submitted') === '1') { showSuccess(); return; }
-
-  var callBox = document.querySelector('[data-jo-call]');
-  if (tier === 'closed') {
-    if (callBox) callBox.hidden = true;
+  if (!anyOpen) {
     if (form) form.hidden = true;
     if (closedPanel) closedPanel.hidden = false;
     return;
   }
   if (!form) return;
 
+  // Close a single full cohort
+  radios.forEach(function (r) {
+    var i = info(r.getAttribute('data-cohort'));
+    if (!i.open) {
+      r.disabled = true;
+      var lab = r.closest('.checkbox-pill').querySelector('.pill-label');
+      if (lab) lab.textContent += i.taken >= cfg.max ? ' (full)' : ' (applications closed)';
+    }
+  });
+
   var tierField = document.getElementById('field-price-tier');
   var timeField = document.getElementById('field-submission-time');
   var errorEl = form.querySelector('[data-review-error]');
   var btn = form.querySelector('[data-review-submit]');
-  var dateBoxes = Array.prototype.slice.call(form.querySelectorAll('input[data-date]'));
-  var dateField = document.getElementById('field-dates');
-  var dateError = form.querySelector('[data-dates-error]');
-  dateBoxes.forEach(function (box) {
-    var info = dates.filter(function (d) { return d.value === box.value; })[0];
-    if (info && !info.open) {
-      box.disabled = true; box.checked = false;
-      var pill = box.closest('.checkbox-pill');
-      var lab = pill && pill.querySelector('.pill-label');
-      if (lab) lab.textContent += info.taken >= cfg.max ? ' (full)' : ' (registration closed)';
-    }
-    box.addEventListener('change', syncDates);
-  });
-  function syncDates() {
-    var picked = dateBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
-    if (dateField) dateField.value = picked.join(' and ');
-    if (dateError && picked.length) dateError.hidden = true;
-    return picked;
-  }
-  syncDates();
   var wsField = document.getElementById('field-worksheet');
   try { var sent = localStorage.getItem('jo-worksheet-sent'); if (wsField && sent) wsField.value = 'Yes, sent ' + sent.slice(0, 10); } catch (x) { /* ignore */ }
-  if (tierField) tierField.value = tier === 'early' ? 'Early €990 + VAT' : 'Standard €1,450 + VAT';
+  if (tierField) tierField.value = tier === 'early' ? 'Early-bird EUR 2,700 + VAT (pay by 31 December 2026)' : 'Standard EUR 3,000 + VAT';
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!syncDates().length) {
-      if (dateError) dateError.hidden = false;
-      var grp = document.getElementById('dates-group');
+    var picked = syncPriorities();
+    if (picked.length < 1 || picked.length > 3) {
+      if (prioError) prioError.hidden = false;
+      var grp = document.getElementById('priorities-group');
       if (grp) grp.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -113,6 +138,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (errorEl) errorEl.hidden = true;
     var original = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    // disabled boxes are left out of FormData; the combined field carries the topics
     fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -125,30 +151,4 @@ document.addEventListener('DOMContentLoaded', function () {
       if (errorEl) errorEl.hidden = false;
     });
   });
-
-  // Call request form
-  var callForm = document.getElementById('norrsken-community-call-form');
-  if (callForm) {
-    var callErr = callForm.querySelector('[data-call-error]');
-    var callOk = document.querySelector('[data-call-sent]');
-    var callBtn = callForm.querySelector('[data-call-submit]');
-    callForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (callErr) callErr.hidden = true;
-      var label = callBtn ? callBtn.innerHTML : '';
-      if (callBtn) { callBtn.disabled = true; callBtn.textContent = 'Sending…'; }
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(callForm)).toString()
-      }).then(function (r) {
-        if (!r.ok) throw new Error('Status ' + r.status);
-        callForm.hidden = true;
-        if (callOk) { callOk.hidden = false; callOk.focus({ preventScroll: true }); }
-      }).catch(function () {
-        if (callBtn) { callBtn.disabled = false; callBtn.innerHTML = label; }
-        if (callErr) callErr.hidden = false;
-      });
-    });
-  }
 });
