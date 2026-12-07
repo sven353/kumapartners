@@ -502,3 +502,17 @@ html:not(.js-track) .nx-sched{display:block}
 .nx-q-r{display:block}
 .nx-says-note{margin:20px 0 0;color:var(--charcoal)}
 @media (max-width:767px){.nx-says{margin-top:36px}.nx-says-grid{grid-template-columns:1fr;gap:32px}}
+
+/* Phase 5b: cohort descriptors and the six challenges */
+.nx-pick-s{flex-basis:100%;font-size:14px;line-height:1.4;color:color-mix(in srgb,#fff 80%,transparent)}
+.nx-hero .nx-pick-row{align-content:center}
+.nx-nav-h{margin:22px 0 0;padding-top:20px;border-top:1px solid var(--stone-line);font-family:'Inter Tight','Inter',sans-serif;font-size:19px;line-height:1.3;color:var(--navy);font-weight:650}
+.nx-nav-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(24px,4vw,56px)}
+.nx-nav-grid[hidden]{display:none}
+.nx-nav-grid li{display:grid;gap:2px}
+.nx-nav-grid b{font-size:15.5px;font-weight:650;color:var(--navy)}
+.nx-nav-grid span{font-size:14.5px;line-height:1.5;color:var(--charcoal)}
+.nx-nav-close{margin:18px 0 0;font-size:15.5px;color:var(--charcoal);max-width:62ch}
+.nx-pl-q{display:block;font-size:14px;color:var(--charcoal);font-weight:400;margin-top:2px}
+html:not(.js-track) .nx-nav-grid[data-track-only]{display:grid}
+@media (max-width:700px){.nx-nav-grid{grid-template-columns:1fr}}

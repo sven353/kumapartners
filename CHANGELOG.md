@@ -1,5 +1,10 @@
 # Changelog
 
+## 7 Dec 2026 (Phase 5b)
+
+- New cohort descriptors in the hero, cohort tabs, application and FAQ.
+- Six challenges per cohort replace the theme chips; application topics follow them.
+
 ## 7 Dec 2026 (Phase 5)
 
 - Testimonials separated from the facilitator cards: two borderless columns, circular black and white avatars, no visible dates or LinkedIn references, new one-line note.
