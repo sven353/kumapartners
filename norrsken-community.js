@@ -367,3 +367,41 @@ document.addEventListener('DOMContentLoaded', function () {
     show(0);
   });
 });
+
+// Phase 4: manual venue carousel (native scroll snap, buttons, dots, keyboard; no autoplay)
+document.addEventListener('DOMContentLoaded', function () {
+  var car = document.querySelector('[data-car]');
+  if (!car) return;
+  var track = car.querySelector('[data-car-track]');
+  var slides = car.querySelectorAll('.nx-car-s');
+  var prev = car.querySelector('[data-car-prev]'), next = car.querySelector('[data-car-next]');
+  var dotsBox = car.querySelector('[data-car-dots]'), dots = car.querySelectorAll('[data-car-dot]');
+  var cap = car.querySelector('[data-car-cap]');
+  var i = 0, n = slides.length;
+  prev.hidden = next.hidden = dotsBox.hidden = false;
+  function paint() {
+    dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    cap.textContent = slides[i].getAttribute('data-cap');
+  }
+  function go(k) {
+    i = (k + n) % n;
+    track.scrollTo({ left: i * track.clientWidth });
+    paint();
+  }
+  prev.addEventListener('click', function () { go(i - 1); });
+  next.addEventListener('click', function () { go(i + 1); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+  var t;
+  track.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var k = Math.round(track.scrollLeft / track.clientWidth);
+      if (k !== i && k >= 0 && k < n) { i = k; paint(); }
+    }, 90);
+  }, { passive: true });
+  car.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+  });
+  paint();
+});

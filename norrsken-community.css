@@ -451,3 +451,38 @@ html:not(.js-track) .nx-sched{display:block}
 .jo-person-n .nx-li-i:hover{background:var(--stone)}
 .jo-person-n .nx-li-i:focus-visible{outline:3px solid var(--turq);outline-offset:-2px}
 @media (max-width:767px){.nx-hero{min-height:0;padding-top:108px;padding-bottom:48px}}
+
+/* Phase 4: venue carousel and partner credit */
+.nx-car{min-width:0}
+.nx-car-frame{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--stone)}
+.nx-car-track{list-style:none;margin:0;padding:0;display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.nx-car-track::-webkit-scrollbar{display:none}
+.nx-car-track:focus-visible{outline:3px solid var(--turq);outline-offset:-3px}
+.nx-car-s{flex:0 0 100%;height:100%;scroll-snap-align:start;margin:0}
+.nx-car-s picture,.nx-car-s img{display:block;width:100%;height:100%}
+.nx-car-s img{object-fit:cover}
+.nx-car-b{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(13,23,36,.62);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.nx-car-b[hidden]{display:none}
+.nx-car-b:hover{background:rgba(13,23,36,.82)}
+.nx-car-b:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+.nx-car-prev{left:12px}.nx-car-next{right:12px}
+.nx-car-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px;min-height:28px}
+.nx-car-cap{margin:0;font-size:15px;line-height:1.4;color:var(--charcoal)}
+.nx-car-dots{display:flex;flex:none}
+.nx-car-dots[hidden]{display:none}
+.nx-car-dot{width:24px;height:28px;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px}
+.nx-car-dot span{width:8px;height:8px;border-radius:50%;background:var(--stone-line)}
+.nx-car-dot[aria-current="true"] span{background:var(--turq-deep)}
+.nx-car-dot:focus-visible{outline:3px solid var(--turq);outline-offset:0}
+@media (prefers-reduced-motion:no-preference){.nx-car-track{scroll-behavior:smooth}}
+.nx-partner{background:var(--warm);border-top:1px solid var(--stone-line);padding:28px 0}
+.nx-partner-in{display:flex;align-items:center;gap:clamp(20px,3vw,40px)}
+.nx-partner-logo{flex:none;display:block;width:110px;line-height:0;border-radius:4px}
+.nx-partner-logo img{display:block;width:100%;height:auto;background:var(--navy)}
+.nx-partner-logo:focus-visible{outline:3px solid var(--turq);outline-offset:4px}
+.nx-partner-h{margin:0;font-family:'Inter Tight','Inter',sans-serif;font-size:16px;font-weight:650;color:var(--navy)}
+.nx-partner-tx p{margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--charcoal);max-width:62ch}
+.nx-partner-tx .nx-link{font-size:15px}
+@media (max-width:700px){.nx-partner-in{flex-direction:column;align-items:flex-start;gap:16px}.nx-car-b{width:40px;height:40px;margin-top:-20px}}
+@media print{.nx-car-b,.nx-car-dots{display:none!important}}
+.nx-car-b .nx-ic{width:22px;height:22px;stroke:#fff;fill:none;color:#fff}

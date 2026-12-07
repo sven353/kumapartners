@@ -1,8 +1,10 @@
 # Changelog
 
-## 7 Dec 2026 (Phase 4, part 1)
+## 7 Dec 2026 (Phase 4)
 
-- Hero spacing, chronological cohort order, LinkedIn icon links and new credentials sentence. Venue carousel and NoNameYet strip wait for the image files.
+- Hero spacing, chronological cohort order, LinkedIn icon links and new credentials sentence.
+- Six-slide manual venue carousel replaces the aerial image and the standalone pool photo.
+- NoNameYet collaboration credit above the footer.
 
 ## 7 Dec 2026 (Phase 3)
 
