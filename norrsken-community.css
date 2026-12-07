@@ -722,50 +722,6 @@ html:not(.js-track) .nx-nav-grid[data-track-only]{display:grid}
 @media (max-width:640px){.nx-facts-row{grid-template-columns:1fr;gap:12px}}
 
 /* Decision cost calculator */
-.nx-calc{grid-column:1/-1;margin-top:8px;background:#FBFAF6;border:1px solid var(--stone-line);border-radius:16px}
-.nx-calc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:84px;padding:18px 22px;border-radius:16px}
-.nx-calc>summary::-webkit-details-marker{display:none}
-.nx-calc>summary::after{content:"+";flex:none;margin-left:auto;font-size:26px;line-height:1;color:var(--turq-deep)}
-.nx-calc[open]>summary::after{content:"\2212"}
-.nx-calc>summary:focus-visible{outline:3px solid var(--turq-deep);outline-offset:3px}
-.nx-calc-ic{flex:none;width:28px;height:28px;color:var(--turq-deep);stroke:currentColor;fill:none}
-.nx-calc-t{display:grid;gap:2px}
-.nx-calc-t b{font-family:'Inter Tight','Inter',sans-serif;font-size:19px;font-weight:650;color:var(--navy)}
-.nx-calc-t span{font-size:15.5px;color:var(--muted-l)}
-.nx-calc-body{padding:0 22px 24px;border-top:1px solid var(--stone-line)}
-.nx-calc-lead{margin:20px 0 0!important;font-family:'Inter Tight','Inter',sans-serif;font-size:19px;font-weight:650;color:var(--navy)}
-.nx-calc-intro{margin:6px 0 0!important;max-width:64ch;color:var(--charcoal)}
-.nx-calc-p{margin-top:22px;padding-top:20px;border-top:1px solid var(--stone-line)}
-.nx-calc-p[hidden]{display:none}
-.nx-calc-k{margin:0!important;font-size:13px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--turq-deep)}
-.nx-calc-hd{margin:6px 0 0;font-family:'Inter Tight','Inter',sans-serif;font-size:19px;line-height:1.3;color:var(--navy);max-width:60ch}
-.nx-calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 20px;margin-top:18px}
-.nx-calc-f{display:grid;gap:6px;align-content:start}
-.nx-calc-f label{font-size:15px;font-weight:600;color:var(--navy)}
-.nx-calc-in{display:flex;align-items:center;gap:8px}
-.nx-calc-in input,.nx-calc-f select{width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--stone-line);border-radius:12px}
-.nx-calc-in input:focus-visible,.nx-calc-f select:focus-visible{outline:3px solid var(--turq-deep);outline-offset:2px;border-color:var(--turq-deep)}
-.nx-calc-in input[aria-invalid="true"]{border-color:#9B2C2C;box-shadow:0 0 0 1px #9B2C2C}
-.nx-calc-u{flex:none;font-size:15px;color:var(--muted-l)}
-.nx-calc-pre{font-size:17px;color:var(--navy)}
-.nx-calc-h{font-size:14px;color:var(--muted-l)}
-.nx-calc-e{font-size:14px;line-height:1.4;color:#9B2C2C}
-.nx-calc-e:empty{display:none}
-.nx-calc-hint{margin:14px 0 0!important;max-width:70ch;font-size:14.5px;color:var(--muted-l)}
-.nx-calc-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:20px;padding:18px 20px;border-radius:14px;background:#fff;border:1px solid var(--stone-line)}
-.nx-calc-out>div{display:grid;gap:4px}
-.nx-calc-ol{font-size:14px;color:var(--muted-l)}
-.nx-calc-out b{font-family:'Inter Tight','Inter',sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.1;color:var(--turq-deep);overflow-wrap:anywhere}
-.nx-calc-cmp{margin:14px 0 0!important;max-width:70ch;font-size:16px;color:var(--charcoal)}
-.nx-calc-cmp:empty{display:none}
-.nx-calc-note{margin:8px 0 0!important;font-size:14px;color:var(--muted-l)}
-.nx-calc-eg{margin:6px 0 0!important;max-width:70ch;font-size:14.5px;color:var(--muted-l)}
-.nx-calc-rate{margin-top:20px;font-size:15px}
-.nx-calc-rate label{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}
-.nx-calc-rate input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--turq-deep)}
-.nx-calc-small{margin:14px 0 0!important;max-width:72ch;font-size:13.5px;color:var(--muted-l)}
-@media (max-width:640px){.nx-calc>summary{padding:16px;gap:12px}.nx-calc-body{padding:0 16px 20px}.nx-calc-out{grid-template-columns:1fr}}
-@media print{.nx-calc{display:none!important}}
 
 /* Facilitators and testimonials redesign */
 .nx-main .jo-people{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);margin-top:36px}
@@ -815,3 +771,61 @@ html:not(.js-track) .nx-nav-grid[data-track-only]{display:grid}
 @media print{.nx-lu{background:none;border:1px solid #999}}
 .nx-main .jo-person-n{min-height:44px;align-items:center}
 .nx-says-3 .nx-q-h{padding-right:44px}
+
+/* Decision cost calculator */
+.nx-calc{grid-column:1/-1;margin-top:8px;background:#FBFAF6;border:1px solid var(--stone-line);border-radius:16px}
+.nx-calc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:84px;padding:18px 22px;border-radius:16px}
+.nx-calc>summary::-webkit-details-marker{display:none}
+.nx-calc>summary::after{content:"+";flex:none;margin-left:auto;font-size:26px;line-height:1;color:var(--turq-deep)}
+.nx-calc[open]>summary::after{content:"\2212"}
+.nx-calc>summary:focus-visible{outline:3px solid var(--turq-deep);outline-offset:3px}
+.nx-calc-ic{flex:none;width:28px;height:28px;color:var(--turq-deep);stroke:currentColor;fill:none}
+.nx-calc-t{display:grid;gap:2px}
+.nx-calc-t b{font-family:'Inter Tight','Inter',sans-serif;font-size:19px;font-weight:650;color:var(--navy)}
+.nx-calc-t span{font-size:15.5px;color:var(--muted-l)}
+.nx-calc-body{padding:0 22px 24px;border-top:1px solid var(--stone-line)}
+.nx-calc-lead{margin:22px 0 0!important;font-family:'Inter Tight','Inter',sans-serif;font-size:clamp(22px,2.6vw,28px);line-height:1.2;font-weight:650;color:var(--navy)}
+.nx-calc-intro{margin:10px 0 0!important;color:var(--charcoal)}
+.nx-calc-p{margin-top:22px;padding-top:20px;border-top:1px solid var(--stone-line)}
+.nx-calc-p[hidden]{display:none}
+.nx-calc-k{margin:0!important;font-size:13px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--turq-deep)}
+.nx-calc-hd{margin:6px 0 0;font-family:'Inter Tight','Inter',sans-serif;font-size:22px;line-height:1.3;color:var(--navy)}
+.nx-calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,4vw,48px);margin-top:18px}
+.nx-calc-f{display:grid;gap:8px;align-content:start}
+.nx-calc-f label{font-size:15px;font-weight:600;color:var(--navy)}
+.nx-calc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}
+.nx-calc-val{font-size:15px;font-weight:650;color:var(--turq-deep);white-space:nowrap}
+.nx-calc-in{display:flex;align-items:center;gap:8px}
+.nx-calc-in input,.nx-calc-f select{width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--navy);background:#fff;border:1px solid var(--stone-line);border-radius:12px}
+.nx-calc-in input:focus-visible,.nx-calc-f select:focus-visible{outline:3px solid var(--turq-deep);outline-offset:2px;border-color:var(--turq-deep)}
+.nx-calc-in input[aria-invalid="true"]{border-color:#9B2C2C;box-shadow:0 0 0 1px #9B2C2C}
+.nx-calc-u{flex:none;font-size:15px;color:var(--muted-l)}
+.nx-calc-pre{font-size:17px;color:var(--navy)}
+.nx-calc-e{font-size:14px;line-height:1.4;color:#9B2C2C}
+.nx-calc-e:empty{display:none}
+.nx-calc-f input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--turq-deep);cursor:pointer}
+.nx-calc-f input[type=range]:focus-visible{outline:3px solid var(--turq-deep);outline-offset:2px;border-radius:8px}
+.nx-calc-i{flex:none;width:44px;height:44px;margin:-10px -10px -10px 0;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--turq-deep)}
+.nx-calc-i span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font:italic 700 13px Georgia,serif}
+.nx-calc-i:focus-visible{outline:3px solid var(--turq-deep);outline-offset:0;border-radius:8px}
+.nx-calc-i[aria-expanded="true"] span{background:var(--turq-deep);color:#fff}
+.nx-calc-info{grid-column:1/-1;padding:14px 16px;background:var(--stone);border-radius:12px;font-size:14.5px;color:var(--charcoal)}
+.nx-calc-info[hidden]{display:none}
+.nx-calc-info p{margin:0!important}
+.nx-calc-info p+p{margin-top:6px!important}
+.nx-calc-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(20px,4vw,48px);margin-top:24px;padding:22px 24px;border-radius:14px;background:var(--navy);color:#fff}
+.nx-calc-out>div[hidden]{display:none}
+.nx-calc-out>div{display:grid;gap:4px;align-content:start}
+.nx-calc-ol{font-size:14px;color:rgba(255,255,255,.78)}
+.nx-calc-out b{font-family:'Inter Tight','Inter',sans-serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1;color:var(--turq);overflow-wrap:anywhere}
+.nx-calc-ex{font-size:13px;color:rgba(255,255,255,.7)}
+.nx-calc-bars{grid-column:1/-1;display:grid;gap:8px}
+.nx-calc-bar{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.78)}
+.nx-calc-bar i{display:block;height:10px;border-radius:5px;background:var(--turq);width:0;transition:width .25s ease}
+.nx-calc-bar:last-child i{background:#fff}
+.nx-calc-cmp{grid-column:1/-1;margin:0!important;font-size:16px;color:#fff}
+.nx-calc-cmp:empty{display:none}
+.nx-calc-small{margin:16px 0 0!important;font-size:13.5px;color:var(--muted-l)}
+@media (max-width:640px){.nx-calc>summary{padding:16px;gap:12px}.nx-calc-body{padding:0 16px 20px}.nx-calc-grid,.nx-calc-out{grid-template-columns:1fr}.nx-calc-out{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){.nx-calc-bar i{transition:none}}
+@media print{.nx-calc{display:none!important}}

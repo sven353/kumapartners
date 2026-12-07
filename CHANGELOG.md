@@ -1,5 +1,12 @@
 # Changelog
 
+## 7 Dec 2026 (Calculator refinement)
+
+- Decision cost calculator: early-rate checkbox, 0.6-month result, repeated caveats and forced line breaks removed. One disclaimer. Standard fee of €3,000 excl. VAT is always the comparison.
+- Two line editorial statement, full width intro, 1 to 12 month and 0 to 100% (5% steps) sliders, calculation basis selector with an accessible info disclosure, dark results panel with exposure and fee bars on one scale.
+- First-time founders: hours per week, optional hourly value (blank by default), time at risk and equivalent 40-hour weeks (52/12 weeks per month); value of time and fee comparison only when an hourly value is entered.
+- Guards for equal, below and zero exposure and for very small percentages. Values stay in memory and separate per cohort.
+
 ## 7 Dec 2026 (Facilitators and testimonials redesign)
 
 - Facilitators: borderless two column layout with circular portraits (132 px, 112 px on mobile), new intro line, role "NoNameYet" capitalised, shared "Experience from both sides of the table." paragraphs at full width.
