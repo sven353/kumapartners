@@ -1,5 +1,12 @@
 # Changelog
 
+## 7 Dec 2026 (Pre-launch refinements)
+
+- Facilitators: portraits beside left-aligned text on wide screens (152 px, 128 to 144 px at tablet, 120 px stacked on mobile), 22 px names, 16 px body. Shared experience is a full width two column block with a 19 px heading. The same CSS monochrome treatment applies to all three portraits.
+- Luisa: 176 px portrait, wider copy, new title "Founder, experienced manager, leadership development and CEO peer group facilitation expert".
+- Recommendations: 54 px portraits, 16 px quotes, 15 px names, 24 px card padding, larger quotation mark, author directly below the quote. Three columns from 1200 px, two on tablet, one on mobile. Narrow phones (under 400 px) let the label wrap so the controls never overflow.
+- Facilitator portraits now use the original team-farid-bw-v2 and team-sven-bw-v2 files. The earlier fac-*-264 and luisa-abalo-308 assets are no longer used.
+
 ## 7 Dec 2026 (Calculator refinement)
 
 - Decision cost calculator: early-rate checkbox, 0.6-month result, repeated caveats and forced line breaks removed. One disclaimer. Standard fee of €3,000 excl. VAT is always the comparison.
