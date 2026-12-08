@@ -503,7 +503,7 @@
   </div>
   <ul class="nx-terms">
     <li>Each cohort needs at least 10 confirmed founders. If the organisers cancel the offsite, you receive a full refund of any payment made.</li>
-    <li>If you refer a fellow Norrsken founder from another company who is accepted, you both receive a 10% referral credit.</li>
+    <li>If you and a fellow Norrsken founder from another company both apply and are accepted for the same offsite, you each receive a 10% reduction on your participation fee.</li>
     <li>An optional extra night on Thursday is at your own expense.</li>
   </ul>
   <details class="nx-calc" data-calc data-fee="3000">
@@ -586,11 +586,11 @@
       </div>
       <div class="nx-future-opt"><label class="consent-row"><input type="checkbox" id="future-toggle" data-future-toggle aria-controls="future-form"><span>I'm interested in joining a future offsite, but these dates don't work for me. Please keep me informed.</span></label></div>
       <div class="review-identity-grid">
-        <div class="identity-field"><div class="label-row"><label for="jo-name" class="input-label">Full name</label></div><input type="text" id="jo-name" name="Full name" required autocomplete="name" class="form-input" maxlength="120"></div>
-        <div class="identity-field"><div class="label-row"><label for="jo-email" class="input-label">Work email</label></div><input type="email" id="jo-email" name="Email" required autocomplete="email" class="form-input" maxlength="160"></div>
-        <div class="identity-field"><div class="label-row"><label for="jo-company" class="input-label">Company name</label></div><input type="text" id="jo-company" name="Company" required autocomplete="organization" class="form-input" maxlength="120"></div>
-        <div class="identity-field"><div class="label-row"><label for="jo-web" class="input-label">Website or LinkedIn URL</label></div><input type="text" id="jo-web" name="Website or LinkedIn" required inputmode="url" autocomplete="url" class="form-input" maxlength="200"></div>
-        <div class="identity-field"><div class="label-row"><label for="jo-phone" class="input-label">Mobile or WhatsApp number</label></div><input type="tel" id="jo-phone" name="Phone or WhatsApp" required autocomplete="tel" class="form-input" maxlength="40"></div>
+        <div class="identity-field"><div class="label-row"><label for="jo-name" class="input-label">Full name</label></div><input type="text" id="jo-name" name="Full name" required data-err="Enter your full name." autocomplete="name" class="form-input" maxlength="120"></div>
+        <div class="identity-field"><div class="label-row"><label for="jo-email" class="input-label">Work email</label></div><input type="email" id="jo-email" name="Email" required data-err="Enter a valid work email address." autocomplete="email" class="form-input" maxlength="160"></div>
+        <div class="identity-field"><div class="label-row"><label for="jo-company" class="input-label">Company name</label></div><input type="text" id="jo-company" name="Company" required data-err="Enter your company name." autocomplete="organization" class="form-input" maxlength="120"></div>
+        <div class="identity-field"><div class="label-row"><label for="jo-web" class="input-label">Website or LinkedIn URL</label></div><input type="text" id="jo-web" name="Website or LinkedIn" required data-err="Enter your website or LinkedIn address." inputmode="url" autocomplete="url" class="form-input" maxlength="200"></div>
+        <div class="identity-field"><div class="label-row"><label for="jo-phone" class="input-label">Mobile or WhatsApp number</label></div><input type="tel" id="jo-phone" name="Phone or WhatsApp" autocomplete="tel" inputmode="tel" class="form-input" maxlength="40" data-err="Enter a valid number, for example +34 600 000 000, or leave this empty."></div>
       </div>
     </fieldset>
 
@@ -599,13 +599,13 @@
       <div class="review-identity-grid">
         <div class="identity-field"><div class="label-row"><label for="jo-stage" class="input-label">Company stage</label></div>
           <select id="jo-stage" name="Stage" required class="form-input form-select"><option value="" disabled selected>Select</option><option>Pre-seed</option><option>Seed</option><option>Series A+</option><option>Bootstrapped and profitable</option></select></div>
-        <div class="identity-field"><div class="label-row"><label for="jo-team" class="input-label">Team size</label></div><input type="text" id="jo-team" name="Team size" required inputmode="numeric" placeholder="e.g. 12" class="form-input" maxlength="30"></div>
+        <div class="identity-field"><div class="label-row"><label for="jo-team" class="input-label">Team size</label></div><input type="text" id="jo-team" name="Team size" required data-err="Enter your team size." inputmode="numeric" placeholder="e.g. 12" class="form-input" maxlength="30"></div>
         <div class="identity-field"><div class="label-row"><label for="jo-rev" class="input-label">Annual revenue range</label><span class="optional-tag">optional, confidential</span></div>
           <select id="jo-rev" name="Annual revenue range" class="form-input form-select"><option value="">Prefer not to say</option><option>Pre-revenue</option><option>Under €250k</option><option>€250k to €1m</option><option>€1m to €5m</option><option>Over €5m</option></select></div>
       </div>
       <div class="review-field-group jo-priorities" id="priorities-group" role="group" aria-labelledby="priorities-label">
         <p class="review-question-label" id="priorities-label">What are you navigating right now?</p>
-        <p class="question-explainer">Tick up to 3. The list follows the cohort you chose.</p>
+        <p class="question-explainer">Select up to three challenges that are particularly relevant to you.</p>
         <div class="priority-checkbox-grid" data-track-only="first-time">
           <span class="checkbox-pill"><input type="checkbox" id="pri-first-time-1" value="Market validation" data-priority aria-labelledby="pri-first-time-1-t"><span class="pill-check" aria-hidden="true"></span><span class="pill-label" id="pri-first-time-1-t"><b>Market validation</b> <span class="nx-pl-q">Am I solving a problem customers will actually pay for?</span></span></span>
           <span class="checkbox-pill"><input type="checkbox" id="pri-first-time-2" value="Product and launch" data-priority aria-labelledby="pri-first-time-2-t"><span class="pill-check" aria-hidden="true"></span><span class="pill-label" id="pri-first-time-2-t"><b>Product and launch</b> <span class="nx-pl-q">What should I build first, and when is it ready to launch?</span></span></span>
@@ -622,6 +622,14 @@
           <span class="checkbox-pill"><input type="checkbox" id="pri-experienced-5" value="Strategic focus" data-priority aria-labelledby="pri-experienced-5-t"><span class="pill-check" aria-hidden="true"></span><span class="pill-label" id="pri-experienced-5-t"><b>Strategic focus</b> <span class="nx-pl-q">Which markets, products or opportunities should I stop pursuing?</span></span></span>
           <span class="checkbox-pill"><input type="checkbox" id="pri-experienced-6" value="Exit and next chapter" data-priority aria-labelledby="pri-experienced-6-t"><span class="pill-check" aria-hidden="true"></span><span class="pill-label" id="pri-experienced-6-t"><b>Exit and next chapter</b> <span class="nx-pl-q">Should I keep scaling, prepare for an exit or redefine my role?</span></span></span>
         </div>
+        <div class="priority-checkbox-grid nx-other-grid">
+          <span class="checkbox-pill nx-pill-other"><input type="checkbox" id="pri-other" value="Other challenges" data-priority data-other aria-labelledby="pri-other-t" aria-controls="other-wrap"><span class="pill-check" aria-hidden="true"></span><span class="pill-label" id="pri-other-t"><b>Other challenges</b></span></span>
+        </div>
+        <div class="nx-other-wrap" id="other-wrap" hidden>
+          <label for="jo-other" class="review-question-label nx-other-q">What is the difficult decision, unresolved challenge or pressing issue you would like to work through with us?</label>
+          <textarea id="jo-other" rows="3" class="form-textarea" maxlength="1200" placeholder="Tell us what is on your mind..." data-short="Other challenges" data-err="Tell us what is on your mind, or untick Other challenges."></textarea>
+        </div>
+        <input type="hidden" name="Other challenges detail" id="field-other" value="">
         <p class="nx-notice" data-prio-notice role="status" aria-live="polite" hidden></p>
       </div>
     </fieldset>
@@ -630,23 +638,26 @@
       <legend class="nx-step-h" tabindex="-1">Step 3: Your priorities</legend>
       <div class="review-field-group">
         <div class="review-question-row"><label for="jo-why" class="review-question-label">What would you bring to a room of fellow founders, and what would you hope to gain from their experience?</label></div>
-        <textarea id="jo-why" name="Why should you be in this room" rows="4" required class="form-textarea" maxlength="1500"></textarea>
+        <textarea id="jo-why" name="Why should you be in this room" rows="4" required data-short="What you would bring and hope to gain" data-err="Tell us what you would bring to the room and what you hope to gain." class="form-textarea" maxlength="1500"></textarea>
       </div>
       <div class="review-field-group jo-commit">
         <div class="review-question-row"><label for="jo-decided" class="review-question-label">What is the single most important decision you want to have settled by the end of these two days?</label></div>
-        <textarea id="jo-decided" name="What I want to have decided for 2027" rows="3" required class="form-textarea" maxlength="1200"></textarea>
+        <textarea id="jo-decided" name="What I want to have decided for 2027" rows="3" required data-short="The decision you want settled" data-err="Tell us the decision you want settled by the end of the two days." class="form-textarea" maxlength="1200"></textarea>
       </div>
-      <div class="review-field-group review-field-last">
-        <div class="review-question-row"><label for="jo-ref" class="review-question-label">Were you referred by another founder in the Norrsken community?</label><span class="optional-tag">optional</span></div>
-        <p class="question-explainer">Enter their name for the 10% peer referral credit.</p>
-        <input type="text" id="jo-ref" name="Referred by" class="form-input" maxlength="120">
+      <div class="review-field-group review-field-last nx-together">
+        <h3 class="nx-together-h">Better decisions start with better conversations.</h3>
+        <p class="nx-together-q">Applying together with another founder?</p>
+        <p class="question-explainer">Invite a fellow founder from the Norrsken community to apply. If you both apply and are accepted for the same offsite, you will each receive a 10% reduction on your participation fee.</p>
+        <label for="jo-ref" class="review-question-label nx-together-l">Name of the fellow founder (optional)</label>
+        <input type="text" id="jo-ref" name="Fellow founder" class="form-input" maxlength="120" autocomplete="off" placeholder="Full name">
+        <p class="nx-together-n">Both founders must submit their own application.</p>
       </div>
       <div class="review-consent" role="group" aria-labelledby="consent-title">
         <p class="consent-title" id="consent-title">Before you apply</p>
-        <label class="consent-row"><input type="checkbox" name="Confirm: founder or CEO in the Norrsken community" value="Yes" required><span>I confirm I am a founder or CEO in the Norrsken community and understand that admission is subject to a one-hour 1:1 conversation with Sven and Farid.</span></label>
-        <label class="consent-row"><input type="checkbox" name="Pledge: I keep what is said inside the offsite" value="Yes" required><span>I agree to sign the room confidentiality pledge on arrival: everything shared during the offsite stays strictly confidential.</span></label>
-        <label class="consent-row"><input type="checkbox" name="Terms accepted: minimum of 10 founders and full refund" value="Yes" required><span>I understand that each cohort runs with a minimum of 10 confirmed founders, with a 100% refund if a date does not take place.</span></label>
-        <label class="consent-row"><input type="checkbox" name="Consent: share my details with Farid" value="Yes" required><span>You may share my application details with Farid Chaouki for the conversations, logistics and follow-up.</span></label>
+        <label class="consent-row"><input type="checkbox" id="jo-consent-1" name="Confirm: founder or CEO in the Norrsken community" value="Yes" required data-short="Founder confirmation" data-err="Please tick this box to continue."><span>I confirm I am a founder or CEO in the Norrsken community and understand that admission is subject to a one-hour 1:1 conversation with Sven and Farid.</span></label>
+        <label class="consent-row"><input type="checkbox" id="jo-consent-2" name="Pledge: I keep what is said inside the offsite" value="Yes" required data-short="Confidentiality pledge" data-err="Please tick this box to continue."><span>I agree to sign the room confidentiality pledge on arrival: everything shared during the offsite stays strictly confidential.</span></label>
+        <label class="consent-row"><input type="checkbox" id="jo-consent-3" name="Terms accepted: minimum of 10 founders and full refund" value="Yes" required data-short="Cohort terms" data-err="Please tick this box to continue."><span>I understand that each cohort runs with a minimum of 10 confirmed founders, with a 100% refund if a date does not take place.</span></label>
+        <label class="consent-row"><input type="checkbox" id="jo-consent-4" name="Consent: share my details with Farid" value="Yes" required data-short="Sharing your details with Farid" data-err="Please tick this box to continue."><span>You may share my application details with Farid Chaouki for the conversations, logistics and follow-up.</span></label>
         <label class="consent-row"><input type="checkbox" name="Optional: open to hearing about The Round" value="Yes"><span>Optional: I am open to hearing about <a href="/round/" target="_blank" rel="noopener">The Round</a> after the offsite.</span></label>
         <p class="consent-note">You can withdraw any consent by writing to <a href="mailto:privacy@kuma.partners">privacy@kuma.partners</a>. See our <a href="/privacy">privacy policy</a>.</p>
       </div>
@@ -662,43 +673,52 @@
     <p class="review-privacy-note">No payment today. We review applications within 48 hours and arrange a personal conversation.</p>
   </form>
 
-  <form name="norrsken-future-interest-2027" method="POST" action="/offsite/norrsken-community?future=1" data-netlify="true" netlify-honeypot="bot-field" id="future-form" class="review-form nx-future" aria-labelledby="future-h">
+  <form name="norrsken-future-interest-2027" method="POST" action="/offsite/norrsken-community?future=1" data-netlify="true" netlify-honeypot="bot-field" id="future-form" class="review-form nx-future" aria-labelledby="future-h" novalidate>
     <input type="hidden" name="form-name" value="norrsken-future-interest-2027">
     <p class="review-honeypot" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></p>
     <input type="hidden" name="Consent source" value="Future dates tick box on /offsite/norrsken-community">
     <input type="hidden" name="Consent timestamp" id="future-time">
-    <input type="hidden" name="Consent: informed about future offsite dates" value="Yes">
-    <h2 class="nx-h3" id="future-h">Keep me informed</h2>
-    <p class="nx-sub">Leave your details and we'll let you know when new dates are announced. This is a voluntary opt-in for future offsite news only. It does not start an application or an admission conversation, and we do not add you to general marketing. You can withdraw at any time by writing to <a href="mailto:privacy@kuma.partners">privacy@kuma.partners</a>. See our <a href="/privacy">privacy policy</a>.</p>
+    <h2 class="nx-h3" id="future-h">Interested in a future offsite?</h2>
+    <p class="nx-sub">If these dates don’t work for you, leave your details and we’ll keep you informed about future offsites.</p>
     <div class="review-identity-grid">
-      <div class="identity-field"><div class="label-row"><label for="fu-name" class="input-label">Full name</label></div><input type="text" id="fu-name" name="Full name" required autocomplete="name" class="form-input" maxlength="120"></div>
-      <div class="identity-field"><div class="label-row"><label for="fu-email" class="input-label">Work email</label></div><input type="email" id="fu-email" name="Email" required autocomplete="email" class="form-input" maxlength="160"></div>
-      <div class="identity-field"><div class="label-row"><label for="fu-company" class="input-label">Company name</label></div><input type="text" id="fu-company" name="Company" required autocomplete="organization" class="form-input" maxlength="120"></div>
-      <div class="identity-field"><div class="label-row"><label for="fu-stage" class="input-label">Company stage</label><span class="optional-tag">optional</span></div>
-        <select id="fu-stage" name="Stage" class="form-input form-select"><option value="">Prefer not to say</option><option>Pre-seed</option><option>Seed</option><option>Series A+</option><option>Bootstrapped and profitable</option></select></div>
-      <div class="identity-field"><div class="label-row"><label for="fu-cohort" class="input-label">Preferred cohort</label><span class="optional-tag">optional</span></div>
-        <select id="fu-cohort" name="Preferred cohort" class="form-input form-select"><option value="">No preference</option><option>First-time founders</option><option>Experienced founders</option></select></div>
+      <div class="identity-field"><div class="label-row"><label for="fu-name" class="input-label">Full name</label></div><input type="text" id="fu-name" name="Full name" required autocomplete="name" class="form-input" maxlength="120" data-err="Enter your full name."></div>
+      <div class="identity-field"><div class="label-row"><label for="fu-email" class="input-label">Work email</label></div><input type="email" id="fu-email" name="Email" required autocomplete="email" class="form-input" maxlength="160" data-err="Enter a valid work email address."></div>
+    </div>
+    <div class="review-consent nx-future-consent">
+      <label class="consent-row"><input type="checkbox" id="fu-consent" name="Consent: informed about future offsite dates" value="Yes" required data-short="Permission for updates" data-err="Please tick the box if you would like us to keep you informed."><span>Please keep me informed about future offsites.</span></label>
+      <p class="consent-note">This is for future offsite news only. It does not start an application. You can withdraw at any time by writing to <a href="mailto:privacy@kuma.partners">privacy@kuma.partners</a>. See our <a href="/privacy">privacy policy</a>.</p>
     </div>
     <p class="review-error nx-step-error" data-future-step-error role="alert" tabindex="-1" hidden></p>
     <p class="review-error" data-future-error role="alert" hidden>Something went wrong sending your details. Please try again, or email <a href="mailto:sven@kuma.partners">sven@kuma.partners</a>.</p>
-    <div class="nx-nav"><button type="submit" class="btn btn-ink" data-future-submit><span class="lbl">Keep me informed</span></button></div>
+    <div class="nx-nav"><button type="button" class="btn btn-line" data-future-back><span class="lbl">Back to the full application</span></button><button type="submit" class="btn btn-ink" data-future-submit><span class="lbl">Keep me informed</span></button></div>
   </form>
-  <div id="future-success" class="review-success-panel" tabindex="-1" hidden>
+  <div id="future-success" class="review-success-panel" tabindex="-1" role="status" aria-labelledby="future-success-h" hidden>
     <div class="success-icon-badge" aria-hidden="true">&#10003;</div>
-    <h2 class="success-title">Thank you for your interest.</h2>
-    <p class="success-message">We'll be in touch when future offsite dates are announced.</p>
+    <h2 class="success-title" id="future-success-h">Thank you. We’ll keep you informed about future offsites.</h2>
   </div>
 
-  <div id="review-success-panel" class="review-success-panel" tabindex="-1" hidden>
+  <div id="review-success-panel" class="review-success-panel nx-confirm" tabindex="-1" role="status" aria-labelledby="success-h" hidden>
     <div class="success-icon-badge" aria-hidden="true">&#10003;</div>
-    <h2 class="success-title">Thank you. We have your application.</h2>
-    <p class="success-message">We review every application within 48 hours and write to you to arrange your one-hour conversation with Sven and Farid. Payment is only requested after admission, and nothing is charged today.</p>
+    <h2 class="success-title" id="success-h">Thank you. We have your application.</h2>
+    <h3 class="nx-confirm-lead">You don’t have to figure everything out on your own.</h3>
+    <p class="success-message">As founders, we spend so much time moving forward that we rarely give ourselves the space to question whether we are moving in the right direction.</p>
+    <p class="success-message">Sometimes, the most valuable decision is to stop, challenge our assumptions and learn from people who have faced similar challenges.</p>
+    <p class="success-message">By applying, you have taken a first step towards doing exactly that.</p>
+    <h3 class="nx-confirm-next">What happens next?</h3>
+    <ol class="nx-confirm-steps">
+      <li>We personally review your application within 48 hours.</li>
+      <li>We contact you to arrange a conversation with Sven and Farid.</li>
+      <li>Together, we explore whether the offsite is the right fit for you.</li>
+    </ol>
+    <p class="success-message nx-confirm-pay">No payment is required until you have been accepted.</p>
     <div class="upsell-bridge-block">
       <span class="bridge-tag">While you wait</span>
-      <h3 class="bridge-heading">Start with your own year review</h3>
-      <p class="bridge-text">Nine questions to help you examine where you are and where you want to go. Your answers remain private unless you choose to share them.</p>
-      <div class="bridge-actions"><a href="/offsite/norrsken-community/worksheet" class="btn btn-ink"><span class="lbl">Open the free worksheet</span></a></div>
+      <h3 class="bridge-heading">Your reflection can start today.</h3>
+      <p class="bridge-text">Nine questions to help you reflect on where you are, challenge your assumptions and identify what really matters for 2027.</p>
+      <p class="bridge-text">Your answers remain private unless you choose to share them.</p>
+      <div class="bridge-actions"><a href="/offsite/norrsken-community/worksheet" class="btn btn-ink"><span class="lbl">Open your free year review worksheet</span></a></div>
     </div>
+    <p class="nx-confirm-sign"><em>We look forward to getting to know you.</em><br><b>Sven &amp; Farid</b></p>
   </div>
   </div>
 </div></section>
@@ -733,7 +753,7 @@
     </div>
     <div class="nx-faqg"><h3 class="nx-faqg-h"><svg class="nx-ic nx-ic-lg" aria-hidden="true" focusable="false"><use href="#lu-calendar-days"/></svg><span>Practical information</span></h3>
       <details class="jo-q"><summary>Will I be able to stay in touch with my business?</summary><div class="jo-a"><p>Yes. The programme includes protected time for essential operational matters. We encourage participants to delegate wherever possible so that they can give the strategic conversations their full attention.</p></div></details>
-      <details class="jo-q"><summary>What does the investment include?</summary><div class="jo-a"><p>€3,000 + VAT includes the complete facilitated programme, your private suite for two nights and meals during the offsite.<span data-early> The early booking rate is €2,700 + VAT for payment by 31 December 2026.</span> If you refer a fellow Norrsken founder from another company who is accepted, you both receive a 10% referral credit.</p></div></details>
+      <details class="jo-q"><summary>What does the investment include?</summary><div class="jo-a"><p>€3,000 + VAT includes the complete facilitated programme, your private suite for two nights and meals during the offsite.<span data-early> The early booking rate is €2,700 + VAT for payment by 31 December 2026.</span> If you and a fellow Norrsken founder from another company both apply and are accepted for the same offsite, you each receive a 10% reduction on your participation fee.</p></div></details>
       <details class="jo-q"><summary>Where will I stay?</summary><div class="jo-a"><p>You will have your own private suite at L'Avenc de Tavertet, approximately 90 minutes from Barcelona. Accommodation for two nights is included. You can stay an additional Thursday night at your own expense.</p></div></details>
       <details class="jo-q"><summary>What happens if the cohort does not take place?</summary><div class="jo-a"><p>Each cohort requires a minimum of 10 confirmed founders. If the offsite is cancelled because this number is not reached, you receive a full refund of any payment made.</p></div></details>
     </div>

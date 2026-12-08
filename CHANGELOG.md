@@ -1,5 +1,15 @@
 # Changelog
 
+## 8 Dec 2026 (Application form refinement)
+
+- Phone number is optional (label unchanged). If supplied, international formats are accepted.
+- New seventh challenge card, Other challenges, for both cohorts. Reveals a textarea ("Tell us what is on your mind..."), counts towards the three, keeps its text when deselected, and is sent in the application and organiser alert only while selected.
+- Referral block replaced by "Applying together with another founder?". Field renamed `Fellow founder`. "Referral credit" wording removed from the form, the investment terms and the FAQ, now "10% reduction" for two founders accepted for the same offsite. No automatic discount and no stacking claim. The organiser alert reminds to verify both applications first.
+- Confirmation: new personal welcome copy with the same success icon, dark worksheet panel and button. Announced as a status message.
+- Future interest: short form with name, work email and an unticked permission box. No company, stage or cohort fields. Separate record, no organiser alert, no current-cohort application. Back link to the full application.
+- Step 3 validation: trimmed text, whitespace-only rejected, specific inline errors, first invalid field focused, consent errors shown inline.
+- Not changed: cohorts, dates, calculator, pricing, testimonials, canonical URL, structured data, worksheet.
+
 ## 8 Dec 2026 (International positioning)
 
 - Shared footer tag on the 15 served pages that carry it: "Kuma Partners · International Executive Advisory" (was a list of five cities). Offsite pages and The Round keep their own Barcelona footer tag.

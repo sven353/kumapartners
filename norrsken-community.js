@@ -30,14 +30,28 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function groupOf(b) { return b.closest('[data-track-only]'); }
+  function shown(b) { var g = groupOf(b); return !g || !g.hidden; }
+  var otherBox = document.getElementById('pri-other');
+  var otherWrap = document.getElementById('other-wrap');
+  var otherText = document.getElementById('jo-other');
+  var otherField = document.getElementById('field-other');
   function pickedTopics() {
-    return prioBoxes.filter(function (b) { return b.checked && !groupOf(b).hidden; }).map(function (b) { return b.value; });
+    return prioBoxes.filter(function (b) { return b.checked && shown(b); }).map(function (b) { return b.value; });
+  }
+  // The typed text is kept while Other challenges is unticked, but only sent while it is ticked
+  function syncOther() {
+    var on = !!(otherBox && otherBox.checked);
+    if (otherWrap) otherWrap.hidden = !on;
+    if (otherBox) otherBox.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (otherField) otherField.value = on && otherText ? otherText.value.trim() : '';
+    if (!on && otherText && otherText.getAttribute('aria-invalid') === 'true') clearErr(otherText);
   }
   function syncPriorities() {
     var picked = pickedTopics();
     if (prioField) prioField.value = picked.join(' | ');
+    syncOther();
     prioBoxes.forEach(function (b) {
-      var visible = !groupOf(b).hidden;
+      var visible = shown(b);
       b.disabled = !visible || (!b.checked && picked.length >= 3);
       var pill = b.closest('.checkbox-pill'); if (pill) pill.style.opacity = (visible && b.disabled) ? '.55' : '';
     });
@@ -58,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
     onlys.forEach(function (el) { el.hidden = el.getAttribute('data-track-only') !== t; });
     // topics belong to a cohort; tell the visitor when ticked topics are cleared instead of dropping them silently
     var cleared = 0;
-    prioBoxes.forEach(function (b) { if (groupOf(b).getAttribute('data-track-only') !== t && b.checked) { b.checked = false; cleared++; } });
+    prioBoxes.forEach(function (b) { var g = groupOf(b); if (g && g.getAttribute('data-track-only') !== t && b.checked) { b.checked = false; cleared++; } });
     if (prioNotice) {
       if (cleared && changed) { prioNotice.textContent = 'You changed cohort, so the topics you ticked were cleared. Please choose from the list for this cohort.'; prioNotice.hidden = false; }
       else if (changed) { prioNotice.hidden = true; }
@@ -85,7 +99,8 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) setTrack(r.getAttribute('data-cohort'), { url: true, noRadio: true }); }); });
   heroRadios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked && r.getAttribute('data-hero-track') !== current) setTrack(r.getAttribute('data-hero-track'), { url: true }); }); });
-  prioBoxes.forEach(function (b) { b.addEventListener('change', function () { syncPriorities(); if (prioNotice) prioNotice.hidden = true; }); });
+  prioBoxes.forEach(function (b) { b.addEventListener('change', function () { syncPriorities(); if (prioNotice) prioNotice.hidden = true; if (b === otherBox && b.checked && otherText) otherText.focus({ preventScroll: true }); }); });
+  if (otherText) otherText.addEventListener('input', function () { syncOther(); });
 
   function trackFromUrl() {
     var v = new URLSearchParams(window.location.search).get('track');
@@ -129,6 +144,30 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Shared field checks: text is trimmed, whitespace-only answers count as empty, no minimum length
+  function validPhone(v) {
+    if (!/^\+?[0-9()./\s-]+$/.test(v)) return false;
+    var digits = v.replace(/\D/g, '').length;
+    return digits >= 6 && digits <= 15;
+  }
+  function textLike(el) { return el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|email|tel|url|search|number)$/.test(el.type)); }
+  function isBad(el, commit) {
+    if (el.type === 'hidden' || el.disabled || el.name === 'bot-field') return false;
+    if (el.id === 'jo-other') {
+      if (commit) el.value = el.value.trim();
+      return !!(otherBox && otherBox.checked) && el.value.trim() === '';
+    }
+    if (el.type === 'checkbox') return el.required && !el.checked;
+    if (textLike(el)) {
+      var trimmed = el.value.trim();
+      if (commit && trimmed !== el.value) el.value = trimmed;
+      if (el.id === 'jo-phone') return trimmed !== '' && !validPhone(trimmed);
+      if (el.required && trimmed === '') return true;
+      return trimmed !== '' && !el.checkValidity();
+    }
+    return !el.checkValidity();
+  }
+
   // Future dates: a voluntary opt-in path with its own form, separate from applications
   var futureToggle = document.getElementById('future-toggle');
   var futureForm = document.getElementById('future-form');
@@ -147,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
     form.classList.toggle('is-future', on);
     futureForm.hidden = !on;
     if (on) {
-      [['jo-name', 'fu-name'], ['jo-email', 'fu-email'], ['jo-company', 'fu-company']].forEach(function (pair) {
+      [['jo-name', 'fu-name'], ['jo-email', 'fu-email']].forEach(function (pair) {
         var a = document.getElementById(pair[0]), b = document.getElementById(pair[1]);
         if (a && b && !b.value && a.value) b.value = a.value;
       });
@@ -161,9 +200,9 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       if (futureBusy) return;
       var bad = [];
-      Array.prototype.forEach.call(futureForm.querySelectorAll('input[required],select[required]'), function (el) {
+      Array.prototype.forEach.call(futureForm.querySelectorAll('input,select,textarea'), function (el) {
         clearErr(el);
-        if (!el.checkValidity()) { setErr(el, msgFor(el)); bad.push(el); }
+        if (isBad(el, true)) { setErr(el, msgFor(el)); bad.push(el); }
       });
       if (bad.length) {
         var names = bad.map(label);
@@ -178,7 +217,10 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(function (r) { if (!r.ok) throw new Error('Status ' + r.status); futureDone(); })
         .catch(function () { futureBusy = false; futureBtn.disabled = false; futureBtn.innerHTML = orig; if (futureFail) futureFail.hidden = false; });
     });
-    futureForm.addEventListener('input', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) clearErr(el); });
+    futureForm.addEventListener('input', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true' && !isBad(el)) clearErr(el); });
+    futureForm.addEventListener('change', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true' && !isBad(el)) clearErr(el); });
+    var futureBack = futureForm.querySelector('[data-future-back]');
+    if (futureBack) futureBack.addEventListener('click', function () { if (futureToggle) { futureToggle.checked = false; setFuture(false); futureToggle.focus(); } });
   }
   if (params.get('future') === '1') { futureDone(); return; }
   if (params.get('submitted') === '1') { showSuccess(); return; }
@@ -218,6 +260,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var submitting = false;
 
   function label(el) {
+    if (el.getAttribute && el.getAttribute('data-short')) return el.getAttribute('data-short');
     var l = el.id && document.querySelector('label[for="' + el.id + '"]');
     if (l) return l.textContent.trim();
     var g = el.closest('.consent-row'); if (g) return 'Confirmation';
@@ -241,6 +284,7 @@ document.addEventListener('DOMContentLoaded', function () {
     el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + p.id).trim());
   }
   function msgFor(el) {
+    var custom = el.getAttribute && el.getAttribute('data-err'); if (custom) return custom;
     if (el.type === 'checkbox') return 'Please confirm to continue.';
     if (el.type === 'email' && el.value && !el.validity.valid) return 'Enter a valid email address.';
     if (el.tagName === 'SELECT') return 'Please choose an option.';
@@ -253,7 +297,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (el.type === 'hidden' || el.disabled || el.name === 'bot-field' || el.hasAttribute('data-priority')) return;
       if (el.type === 'radio') return;
       clearErr(el);
-      if (!el.checkValidity()) { setErr(el, msgFor(el)); bad.push(el); }
+      if (isBad(el, true)) { setErr(el, msgFor(el)); bad.push(el); }
     });
     if (i === 0 && !form.classList.contains('is-future')) {
       var chosen = radios.some(function (r) { return r.checked; });
@@ -274,7 +318,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (n < 1) {
         var m2 = document.createElement('span'); m2.className = 'nx-err'; m2.id = 'prio-err'; m2.textContent = 'Please tick at least one topic, and no more than three.';
         pg.appendChild(m2);
-        var firstBox = prioBoxes.filter(function (b) { return !groupOf(b).hidden; })[0];
+        var firstBox = prioBoxes.filter(shown)[0];
         if (firstBox) { firstBox.setAttribute('aria-describedby', 'prio-err'); bad.push(firstBox); }
       }
     }
@@ -289,7 +333,7 @@ document.addEventListener('DOMContentLoaded', function () {
     stepError.hidden = true;
     return true;
   }
-  form.addEventListener('input', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true') { if (el.checkValidity()) clearErr(el); } });
+  form.addEventListener('input', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true') { if (!isBad(el)) clearErr(el); } });
   form.addEventListener('change', function (e) { var el = e.target; if (el.type === 'radio') { var o = document.getElementById('cohort-err'); if (o) o.parentNode.removeChild(o); radios.forEach(function (r) { r.removeAttribute('aria-invalid'); }); } if (el.hasAttribute && el.hasAttribute('data-priority')) { var p = document.getElementById('prio-err'); if (p) p.parentNode.removeChild(p); } });
 
   function showStep(i, focus) {

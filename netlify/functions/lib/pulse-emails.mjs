@@ -10,14 +10,12 @@ export const PULSE_FORMS = {
   'impact-pulse-v1': 'Impact Pulse',
   'constellr-debrief-v6': 'constellr debrief',
   'norrsken-offsite-2027': 'Founders offsite application',
-  'norrsken-future-interest-2027': 'Founders offsite future dates',
   'norrsken-community-v1': 'Founders offsite (old January form)',
   'norrsken-community-worksheet-v1': 'Founders worksheet',
   'norrsken-community-call-v1': 'Founders call request'
 };
 
 export const OFFSITE_FORM = 'norrsken-offsite-2027';
-export const FUTURE_FORM = 'norrsken-future-interest-2027';
 export const WORKSHEET_FORM = 'norrsken-community-worksheet-v1';
 export const CALL_FORM = 'norrsken-community-call-v1';
 
@@ -56,15 +54,12 @@ export function buildPulseAlert(formName, fields, opts = {}) {
     : 'No permission to publish. Keep question 7 private.';
   const isWorksheet = formName === WORKSHEET_FORM;
   const isCall = formName === CALL_FORM;
-  const isFuture = formName === FUTURE_FORM;
-  const topLine = isFuture
-    ? 'Future dates interest. Opt-in to hear about new offsite dates only. No application, no admission conversation, no general marketing. Consent recorded: ' + (oneLine(f['Consent timestamp']) || 'time not stated') + '.'
-    : isCall
+  const topLine = isCall
     ? 'Call request, 30 minutes with Sven or Farid. Reply with a time or your booking link.'
     : isWorksheet
     ? 'Copy sent for information. Match it to the registration by email address.'
     : isOffsite
-    ? 'Application. Cohort: ' + (oneLine(f['Cohort']) || 'not stated') + '. Topics: ' + (oneLine(f['Priorities']) || 'none') + '. Rate: ' + (tier || 'unknown') + (oneLine(f['Rate shown']) ? ' (the page showed: ' + oneLine(f['Rate shown']) + ')' : '') + '. Next step: write within 48 hours to schedule the one-hour conversation. No invoice before it.'
+    ? 'Application. Cohort: ' + (oneLine(f['Cohort']) || 'not stated') + '. Topics: ' + (oneLine(f['Priorities']) || 'none') + '. Rate: ' + (tier || 'unknown') + (oneLine(f['Rate shown']) ? ' (the page showed: ' + oneLine(f['Rate shown']) + ')' : '') + '. Next step: write within 48 hours to schedule the one-hour conversation. No invoice before it.' + (oneLine(f['Fellow founder']) ? ' Applying together with: ' + clip(f['Fellow founder'], 120) + '. The 10% reduction applies only if both founders applied separately and are accepted for the same offsite. Check both applications before quoting it.' : '')
     : 'Publishing: ' + permission;
 
   // Order: whatever Netlify stored, minus plumbing and the two permission fields (shown on top).
@@ -103,7 +98,7 @@ export function buildPulseAlert(formName, fields, opts = {}) {
     '<p style="margin:0 0 4px;color:#64748b;font-size:12px;letter-spacing:.06em;text-transform:uppercase">' + esc(label) + ' received</p>' +
     '<h1 style="margin:0 0 4px;color:#0B1523;font-size:22px">' + esc(company) + '</h1>' +
     (engagement ? '<p style="margin:0 0 16px;color:#17677B;font-size:14px">' + esc(engagement) + '</p>' : '<p style="margin:0 0 12px"></p>') +
-    '<p style="margin:0 0 18px;padding:10px 14px;border-radius:8px;background:' + ((publishWords || isOffsite || isWorksheet || isCall || isFuture) ? '#ecfdf5' : '#f8fafc') + ';color:#1e293b;font-size:14px">' + esc(topLine) + '</p>' +
+    '<p style="margin:0 0 18px;padding:10px 14px;border-radius:8px;background:' + ((publishWords || isOffsite || isWorksheet || isCall) ? '#ecfdf5' : '#f8fafc') + ';color:#1e293b;font-size:14px">' + esc(topLine) + '</p>' +
     '<table role="presentation" style="width:100%;border-collapse:collapse">' + rows.map(tr).join('') + '</table>' +
     (submitted ? '<p style="margin:18px 0 0;color:#94a3b8;font-size:12px">Submitted ' + esc(submitted) + '</p>' : '') +
     '</div></body></html>';

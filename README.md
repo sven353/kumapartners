@@ -117,7 +117,7 @@ Unlisted page (noindex) for the Norrsken Barcelona founders offsite at L'Avenc d
 - Admitted founders per cohort go in `norrsken-community-config.js` (`taken`). Leave at 0 until real.
 - Images: `assets/Tavertet.jpeg` and `assets/l-avenc-de-tavertet.jpg` with WebP versions (638 and 500 px wide, low resolution), share image `assets/og-norrsken-community-v2.jpg`. Icons are inline Lucide outlines (ISC licence).
 - Phase 2 (7 Dec 2026): full-bleed hero (`assets/tavertet-hero-*`, preloaded, navy gradient on the left) with the cohort headline and a two-row date selector (`data-hero-track` radios, synced with the tabs, the form and the URL). Closing strip with `assets/tavertet-close-*`. The standalone pool photo (`assets/tavertet-pool-1000.*`) is no longer used (Phase 4); confirm pool and jacuzzi access with the venue before publishing.
-- Future interest: tick box at the top of step 1 switches to a short form `norrsken-future-interest-2027` (name, work email, company required; stage and preferred cohort optional; consent status, timestamp and source stored). No applicant confirmation email; the alert goes through `submission-created.mjs`.
+- Future interest (8 Dec 2026): tick box at the top of step 1 switches to a short form `norrsken-future-interest-2027` with full name, work email and an unticked required permission box ("Please keep me informed about future offsites."), plus the privacy link. Consent status, timestamp and source are stored in Netlify Forms. It creates no application and sends no organiser alert (the form was removed from `PULSE_FORMS`); read the entries in the Netlify dashboard. Withdrawal is by email to privacy@kuma.partners. There is no automated unsubscribe and no mailing tool connected. "Back to the full application" returns to the application with all entries kept.
 - Application field names are kept (including `Why should you be in this room`) so alerts keep working; only the visible question changed.
 - Facilitator LinkedIn links: only verified URLs are shown. Check the "No Name Yet" spelling and the experience attributions before adding more to the credibility sentence.
 - Phase 3 (7 Dec 2026): compact testimonials. Three manual LinkedIn recommendation carousels per facilitator sit under each profile card (no autoplay, all slides share one grid cell so the height is the longest quote; without JavaScript all six are listed) and one inline quote (Michel Contini) inside "The quality of the room matters". Quote text is verbatim from the brief, including the authors' punctuation. Recommender LinkedIn profile URLs were not supplied, so the word LinkedIn is plain text. Before keeping them public, verify titles, dates and permission to republish for all seven quotes.
@@ -158,6 +158,14 @@ The offsite page is indexable (`index, follow`) and listed in `sitemap.xml`; use
 
 Kuma Partners is presented as an international executive advisory brand, not an incorporated entity. Partners carry no city on the homepage, partners page, structured data or llms.txt. Barcelona remains only where it describes the offsite services and The Round. The shared footer tag is "Kuma Partners · International Executive Advisory". Legal and privacy pages still need revision once provider identification and the controller arrangement are confirmed.
 
+
+### Application form refinement (8 Dec 2026)
+
+- Phone (`Phone or WhatsApp`) is optional with no label change. Empty or whitespace is accepted. If given: digits, spaces, brackets, dots, dashes and one leading plus, 6 to 15 digits.
+- Step 2 has a seventh card, Other challenges, under both cohort lists. It counts towards the maximum of three. The textarea (`jo-other`) is kept while unticked and is sent only while ticked, as the hidden field `Other challenges detail`. `Priorities` also lists "Other challenges".
+- Step 3 replaces the referral block with the "Applying together" copy. Field name `Fellow founder` (was `Referred by`). The organiser alert flags it. The 10% reduction is applied by hand after both applications are accepted for the same cohort. It is not stacked with the early rate in any copy.
+- Validation: text is trimmed, whitespace-only answers count as empty, no minimum length, `maxlength` kept (1500 and 1200). Each field has an inline error (`data-err`) tied by `aria-describedby`, the first invalid field takes focus, and the consent boxes now have ids so their errors show inline. Netlify Forms cannot reject a post on the server. The notification function escapes and clips every value.
+- Confirmation panel uses the approved copy, `role="status"` and focus on success. It shows only after Netlify returns 200 (the `?submitted=1` address is kept for the no-JavaScript fallback).
 
 ## 7. Deployment
 

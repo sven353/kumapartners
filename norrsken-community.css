@@ -908,3 +908,35 @@ html:not(.js-track) .nx-nav-grid[data-track-only]{display:grid}
 @media (max-width:599px){.nx-main .jo-person>img.jo-ph{width:128px;height:128px}.nx-lu-img.jo-ph-luisa{width:144px;height:144px}.nx-shared-b{padding-left:16px}}
 /* Keep keyboard focus clear of the fixed Apply bar on phones (WCAG 2.2, 2.4.11) */
 @media (max-width:767px){html:has(.nx-main){scroll-padding-bottom:104px}}
+
+/* Final application form refinement: Other challenges, applying together, confirmation, future interest */
+.nx-other-grid{grid-template-columns:1fr;margin-top:12px}
+.nx-other-grid[hidden],.nx-other-wrap[hidden]{display:none}
+.nx-other-wrap{margin-top:14px}
+.nx-other-q{display:block;margin:0 0 8px}
+.nx-other-wrap .form-textarea{width:100%}
+.nx-together{margin-top:8px;padding-top:22px;border-top:1px solid var(--line-l)}
+.nx-together-h{margin:0 0 6px;font-size:20px;line-height:1.25;color:var(--ink)}
+.nx-together-q{margin:0 0 6px;font-weight:600;color:var(--ink)}
+.nx-together-l{display:block;margin:14px 0 6px}
+.nx-together-n{margin:8px 0 0;font-size:15px;color:var(--muted-l)}
+.nx-confirm{text-align:left}
+.nx-confirm .success-icon-badge{margin-left:0}
+.nx-confirm-lead{margin:18px 0 10px;font-size:19px;line-height:1.3}
+.nx-confirm-next{margin:22px 0 8px;font-size:17px}
+.nx-confirm-steps{margin:0 0 14px;padding-left:22px;line-height:1.55}
+.nx-confirm-steps li{margin:0 0 6px}
+.nx-confirm-pay{font-weight:600}
+.nx-confirm .upsell-bridge-block{margin-top:22px}
+.nx-confirm .bridge-text{margin:0 0 10px}
+.nx-confirm-sign{margin:22px 0 0;line-height:1.5}
+.nx-future-consent{margin-top:14px}
+.nx-future .nx-nav{flex-wrap:wrap;gap:12px}
+@media (max-width:480px){.nx-future .nx-nav .btn{width:100%;justify-content:center}.nx-together-h{font-size:18px}}
+.nx-confirm-steps{list-style:decimal}
+@media (min-width:641px){.nx-future .review-identity-grid{grid-template-columns:1fr 1fr}}
+.nx-confirm{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+.nx-confirm .success-icon-badge{justify-self:start}
+.nx-confirm .bridge-actions .btn{height:auto;min-height:46px;white-space:normal;text-align:center}
+@media (max-width:640px){.nx-confirm .bridge-actions .btn{width:100%;justify-content:center}}
+.nx-together-l{font-size:16px;font-weight:600;line-height:1.3}
