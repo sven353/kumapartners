@@ -961,3 +961,107 @@ html:not(.js-track) .nx-nav-grid[data-track-only]{display:grid}
 .nx-cost-c p:last-child{line-height:1.6}
 .nx-cost-l{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--stone-line);font-family:'Inter Tight','Inter',sans-serif;font-size:18px;font-weight:600;color:var(--navy)}
 @media (max-width:700px){.nx-cost-g{grid-template-columns:1fr}}
+
+
+/* ==========================================================================
+   v01CC review changes (Farid, 2026-12-09). Appended to the live stylesheet;
+   everything above this line is unchanged.
+   ========================================================================== */
+
+/* --- Type: one scale, two weights (400 and 650), no italics ---------------- */
+.nx-main :is(p,li,dd,span,figcaption,blockquote,cite){font-style:normal}
+.nx-main :is(strong,b){font-weight:650}
+
+/* section sub-headings */
+.nx-main :is(.nx-h2-sub,.nx-cost-h,.nx-says-h,.nx-shared-h,.nx-nav-h){margin-top:0;font-family:'Inter Tight','Inter',sans-serif;font-size:clamp(22px,2.4vw,26px);line-height:1.25;font-weight:650;letter-spacing:-.01em;color:var(--navy)}
+.nx-main .nx-h2-sub{margin-top:clamp(36px,5vw,56px)}
+.nx-main .nx-nav-h{margin-top:28px}
+.nx-main .nx-tag{font-weight:650}
+
+/* item titles */
+.nx-main :is(.nx-out,.nx-cur,.nx-prog,.nx-steps) h3,
+.nx-main :is(.jo-person-n,.jo-tab-t,.nx-cost-t,.nx-faqg-h){font-family:'Inter Tight','Inter',sans-serif;font-size:20px;line-height:1.3;font-weight:650;letter-spacing:-.005em}
+.nx-main .jo-q summary{font-weight:650}
+
+/* body and secondary text */
+.nx-main :is(.nx-vp p,.nx-venue-tx p,.nx-sum-p,.nx-sub,.nx-prog-note){font-weight:400}
+.nx-main .nx-says .nx-q-tr{font-style:normal}
+.nx-main :is(.nx-link,.nx-role-a){font-weight:650}
+.nx-main :is(.nx-out p,.nx-cur p,.nx-stage>p:not(.nx-stage-k),.nx-steps p,.nx-cost-c>p:last-child,.jo-person-b,.nx-proof,.jo-step-d,.jo-tab-s,.nx-pick-d,.nx-pick-s,.nx-nav-close,.nx-nav-grid span,.nx-track-h,.nx-desc){font-size:16px;line-height:1.6;font-weight:400}
+.nx-main :is(.nx-small,.nx-micro,.nx-q-r,.nx-car-cap,.nx-q-tr,.nx-q-i,.nx-says-note){font-size:14.5px;font-weight:400}
+.nx-main :is(.jo-step-t,.nx-pick-t,.nx-q-n,.jo-track-dates b,.nx-nav-grid b,.nx-sum-dl dt){font-size:16px;font-weight:650}
+.nx-main .nx-ask{font-family:'Inter Tight','Inter',sans-serif;font-size:20px;font-weight:650}
+.nx-main .nx-cost-l{font-family:'Inter','Inter Tight',sans-serif;font-size:16px;font-weight:650}
+
+/* eyebrows and labels */
+.nx-main :is(.nx-eyebrow,.nx-pick-l,.nx-sum-h,.nx-cost-k,.jo-fact-k,.nx-q-l,.nx-stage-k,.nx-role-k){font-family:'Inter','Inter Tight',sans-serif;font-size:13px;line-height:1.4;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.nx-main .nx-role-k{margin:0 0 4px;color:var(--turq-deep)}
+.nx-main .nx-stage-k{color:var(--turq-deep)}
+
+/* role and credit lines */
+.nx-main .jo-person-r{font-size:16px;font-weight:400;color:var(--muted-l)}
+.nx-main .jo-person-r a{color:inherit}
+
+/* --- Hero title on three lines ---------------------------------------------- */
+.nx-main .nx-h1-l{display:block}
+
+/* --- Cohort tabs: joined to the panel they control -------------------------- */
+.nx-main .jo-tabs{position:relative;z-index:1;gap:8px}
+.nx-main .jo-tab{position:relative;display:grid;gap:2px;align-content:start;padding:18px 22px 20px;margin-bottom:-1.5px;border:1.5px solid var(--stone-line);border-bottom-color:var(--navy);border-radius:16px 16px 0 0;background:var(--stone);box-shadow:none}
+.nx-main .jo-tab:hover{background:color-mix(in srgb,var(--stone) 50%,#fff);border-color:var(--turq-deep);border-bottom-color:var(--navy)}
+.nx-main .jo-tab[aria-selected="true"],.nx-main .jo-tab[aria-selected="true"]:hover{background:#fff;border-color:var(--navy);border-bottom-color:#fff;cursor:default}
+.nx-main .jo-tab[aria-selected="true"] .jo-tab-t{color:var(--navy)}
+.nx-main .jo-tab[aria-selected="true"] .jo-tab-s{color:var(--muted-l)}
+.nx-main .jo-tab[aria-selected="false"] .jo-tab-t{color:var(--charcoal)}
+.nx-main .jo-tab-d{font-size:16px;line-height:1.5;font-weight:650;color:var(--turq-deep)}
+.nx-main .jo-tab[aria-selected="false"] .jo-tab-t::after{content:"Select";float:right;margin-left:12px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:650;letter-spacing:0;color:var(--turq-deep);text-decoration:underline;text-underline-offset:3px}
+.nx-main .jo-track{margin-top:0;border:1.5px solid var(--navy);border-radius:0 0 18px 18px}
+@media (max-width:767px){
+  .nx-main .jo-tabs{grid-template-columns:1fr 1fr;gap:6px}
+  .nx-main .jo-tab{padding:12px 12px 14px;border-radius:12px 12px 0 0}
+  .nx-main .jo-tab-t{font-size:16px;line-height:1.25}
+  .nx-main .jo-tab-d{font-size:14.5px;line-height:1.35}
+  .nx-main .jo-tab-s,.nx-main .jo-tab[aria-selected="false"] .jo-tab-t::after{display:none}
+  .nx-main .jo-track{padding:20px 16px;border-radius:0 0 14px 14px}
+}
+
+/* --- Programme, inside the cohort panel ------------------------------------- */
+.nx-main .nx-prog-in{margin-top:28px;padding-top:26px;border-top:1px solid var(--stone-line);scroll-margin-top:96px}
+.nx-main .nx-prog-in .nx-prog-head{align-items:center}
+.nx-main .nx-prog-in .nx-nav-h{margin:0;padding:0;border:0}
+.nx-main .nx-prog-in .nx-prog{margin-top:22px}
+.nx-main .nx-prog-in+.nx-small{margin-top:18px}
+
+/* --- Team: two facilitators, then the guest contributor in a smaller row --- */
+.nx-main .nx-contrib{display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,28px);max-width:760px;margin-top:clamp(28px,4vw,40px);padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--stone-line)}
+.nx-main .nx-contrib-img{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.nx-main .nx-contrib-tx{flex:1;min-width:0}
+@media (max-width:599px){.nx-main .nx-contrib{flex-direction:column;gap:14px}}
+.nx-main .jo-person-does{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--stone-line);font-size:16px;line-height:1.6;color:var(--charcoal)}
+.nx-main .nx-li-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 16px;border-radius:999px;border:1.5px solid var(--turq-deep);color:var(--turq-deep);font-size:14.5px;font-weight:650;text-decoration:none}
+.nx-main .nx-li-btn:hover{background:var(--turq-deep);color:#fff}
+.nx-main .nx-li-btn:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.nx-main .nx-shared{margin-top:clamp(36px,5vw,56px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--stone-line)}
+
+/* --- Statistics ------------------------------------------------------------- */
+.nx-main .nx-stats{list-style:none;margin:28px 0 0;padding:24px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:24px clamp(24px,4vw,56px);border-top:1px solid var(--stone-line);border-bottom:1px solid var(--stone-line)}
+.nx-main .nx-stats li{display:grid;gap:8px;align-content:start}
+.nx-main .nx-stats b{font-family:'Inter Tight','Inter',sans-serif;font-size:clamp(34px,4vw,44px);line-height:1;font-weight:650;letter-spacing:-.02em;color:var(--navy)}
+.nx-main .nx-stats span{font-size:16px;line-height:1.5;color:var(--charcoal);max-width:44ch}
+.nx-main .nx-stats cite{font-size:14.5px;line-height:1.45;color:var(--muted-l)}
+.nx-main .nx-stats cite a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.nx-main .nx-cost .nx-stats{margin:18px 0 28px}
+@media (max-width:700px){.nx-main .nx-stats{grid-template-columns:1fr}}
+
+/* --- Price: early rate first, standard rate once it has expired ------------ */
+.nx-main .nx-big [data-early]+.nx-std{display:none}
+.nx-main .nx-big-sub{font-size:17px;font-weight:650;color:var(--turq-deep)}
+
+/* --- Share button on a light background ------------------------------------ */
+.nx-main .nx-terms .nx-share{margin:12px 0 0}
+.nx-main .nx-terms .nx-share-b{border-color:var(--turq-deep);color:var(--turq-deep)}
+.nx-main .nx-terms .nx-share-b:hover{background:var(--turq-deep);color:#fff}
+.nx-main .nx-terms .nx-share-s{color:var(--muted-l)}
+
+/* --- Footer: new NoNameYet mark --------------------------------------------- */
+.nx-collab-nny svg{display:block;height:44px;width:101px;color:#fff}

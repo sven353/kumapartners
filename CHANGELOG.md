@@ -1,10 +1,13 @@
 # Changelog
 
-## 9 Dec 2026 (The Round: annual offsite photo)
+## 9 Dec 2026 (Review revision v01CC, Farid's notes)
 
-- The Round page (`round/index.html`), card "The annual executive offsite and sanctuary": new photo `round/assets/offsite-v2.webp` (1024 x 576, cropped to 16:9 from the supplied 1448 x 1086 image, working session with flip charts). New file name so browsers and the CDN fetch it fresh. Alt text updated; the old text named the Costa Brava, which no longer matches the image.
-- `round/assets/offsite.webp` is no longer referenced anywhere and can be deleted.
-- Not changed: other cards, hero, share image, landing page files.
+- Applied Farid's review patch (27 notes) on top of the final launch build. His package targeted the served path `offsite/norrsken-community/index.html`; in this repo the page is `norrsken-community-v2.html`, so the changes were applied there. Stylesheet and script changes carry over unchanged. Details are in his CHANGES.md (hero, call to action, page order, cohort tabs joined to the panel with the programme inside it, facilitators, price, four sourced statistics, typography, footer).
+- Experienced founders is now the default cohort (link without `?track=`, unknown values, form preselection).
+- Hero title is "The 2027 Clarity Offsite. Founders-Only." Page title, Open Graph and Twitter titles, share text, the meta description opening and the two Event names in the structured data follow it. Event place stays "proposed venue, subject to confirmation".
+- Kept from the launch build: the cohort panel safeguard (MutationObserver in `norrsken-community.js`), the reveal exclusions, the proposed-venue labelling, admission wording, the retired calculator and the editorial cost block.
+- Removed by his revision: the "You don't have to figure everything out on your own" block (replaced by "Why join"), "How to join", and the closing "Let's start with a conversation" section.
+- Confirm before publishing: confidentiality wording, Farid's bio (Talkspace, twenty years), the three "At the offsite" lines, Luisa's "Guest contributor" label, "Dr. Sven Mulfinger's proven facilitation methods", the four statistics and their sources.
 
 ## 9 Dec 2026 (Final launch implementation)
 

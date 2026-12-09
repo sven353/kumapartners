@@ -101,7 +101,6 @@ Entity links (25 Oct 2026): `partners.html` and `offsite/partners.html` carry JS
 The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30 Oct 2026), with the City Partner page at `/round/city-partner`. It moved from theround.kuma.partners on 28 Oct and from `/the-round/` on 30 Oct; both old addresses answer with a 301 to `/round/` (`_redirects` here and in the private repo sven353/theround).
 
 - Folder `round/`: `index.html`, `city-partner.html`, `round.css`, `round.js` and `assets/` (fonts, hero photos `hero-v3.webp` and `hero-m-v3.webp`, card photos, icons, share images in `assets/images/`). Every path is absolute (`/round/...`). Upload Round changes into this folder, never to the top level of the repo.
-- Card photos sit in `round/assets/` (`board.webp`, `sparring.webp`, `immersion.webp`, `offsite-v2.webp` since 9 Dec 2026), each 1024 x 576.
 - Share image: `round/assets/images/og-share-v9.jpg` (6 Nov 2026), a 1200 x 630 render of the hero with its text. Give a new image a new file name so LinkedIn does not show a cached copy.
 - Forms on this site: `the-round-apply-v2` (candidate review) and `city-partner-conversation`.
 - Member sign in links go to `https://ledger.kuma.partners/`, a separate Netlify project (Identity, Blobs and the ledger function) whose code stays in the private repo `sven353/theround`. Never copy ledger code, functions or ledger data into this public repo.
@@ -168,7 +167,7 @@ Kuma Partners is presented as an international executive advisory brand, not an 
 - Validation: text is trimmed, whitespace-only answers count as empty, no minimum length, `maxlength` kept (1500 and 1200). Each field has an inline error (`data-err`) tied by `aria-describedby`, the first invalid field takes focus, and the consent boxes now have ids so their errors show inline. Netlify Forms cannot reject a post on the server. The notification function escapes and clips every value.
 - Confirmation panel uses the approved copy, `role="status"` and focus on success. It shows only after Netlify returns 200 (the `?submitted=1` address is kept for the no-JavaScript fallback).
 
-- Cohort panel (9 Dec 2026): `index-v2.js` toggles `hidden` on the panel of any `role=tablist`; because both cohort tabs share `#panel-track`, `norrsken-community.js` keeps that panel unhidden with a MutationObserver. Do not remove it. `#cohorts` and `#programme` are excluded from the reveal in `norrsken-reveal.js`. Unknown `?track=` values resolve to first-time.
+- Default cohort is Experienced (v01CC, 9 Dec 2026). Cohort panel (9 Dec 2026): `index-v2.js` toggles `hidden` on the panel of any `role=tablist`; because both cohort tabs share `#panel-track`, `norrsken-community.js` keeps that panel unhidden with a MutationObserver. Do not remove it. `#cohorts` and `#programme` are excluded from the reveal in `norrsken-reveal.js`. Unknown `?track=` values resolve to first-time.
 
 ## 7. Deployment
 

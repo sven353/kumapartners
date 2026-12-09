@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var prioBoxes = form ? Array.prototype.slice.call(form.querySelectorAll('input[data-priority]')) : [];
   var prioField = document.getElementById('field-priorities');
   var prioNotice = form ? form.querySelector('[data-prio-notice]') : null;
-  var current = 'first-time';
+  var current = 'experienced';
 
   // Early-bird expiry: remove the early price everywhere once the date has passed
   if (tier !== 'early') {
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // One validated source for the cohort: trim, lower case, accept an underscore for a hyphen, otherwise the default
   function normaliseTrack(v) {
     var t = String(v == null ? '' : v).trim().toLowerCase().replace(/_/g, '-');
-    return TRACKS.indexOf(t) > -1 ? t : 'first-time';
+    return TRACKS.indexOf(t) > -1 ? t : 'experienced';
   }
   function trackFromUrl() { return normaliseTrack(new URLSearchParams(window.location.search).get('track')); }
   setTrack(trackFromUrl(), {});
@@ -157,9 +157,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var hideFor = {}; 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { hideFor[e.target.id] = e.isIntersecting; });
-      sticky.hidden = !!(hideFor.top || hideFor.apply || hideFor.final);
+      sticky.hidden = !!(hideFor.top || hideFor.apply || hideFor.investment);
     }, { threshold: 0.05 });
-    ['top', 'apply', 'final'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['top', 'apply', 'investment'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   var closedPanel = document.querySelector('[data-jo-closed]');
