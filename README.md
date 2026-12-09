@@ -101,6 +101,7 @@ Entity links (25 Oct 2026): `partners.html` and `offsite/partners.html` carry JS
 The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30 Oct 2026), with the City Partner page at `/round/city-partner`. It moved from theround.kuma.partners on 28 Oct and from `/the-round/` on 30 Oct; both old addresses answer with a 301 to `/round/` (`_redirects` here and in the private repo sven353/theround).
 
 - Folder `round/`: `index.html`, `city-partner.html`, `round.css`, `round.js` and `assets/` (fonts, hero photos `hero-v3.webp` and `hero-m-v3.webp`, card photos, icons, share images in `assets/images/`). Every path is absolute (`/round/...`). Upload Round changes into this folder, never to the top level of the repo.
+- Card photos sit in `round/assets/` (`board.webp`, `sparring.webp`, `immersion.webp`, `offsite-v2.webp` since 9 Dec 2026), each 1024 x 576.
 - Share image: `round/assets/images/og-share-v9.jpg` (6 Nov 2026), a 1200 x 630 render of the hero with its text. Give a new image a new file name so LinkedIn does not show a cached copy.
 - Forms on this site: `the-round-apply-v2` (candidate review) and `city-partner-conversation`.
 - Member sign in links go to `https://ledger.kuma.partners/`, a separate Netlify project (Identity, Blobs and the ledger function) whose code stays in the private repo `sven353/theround`. Never copy ledger code, functions or ledger data into this public repo.

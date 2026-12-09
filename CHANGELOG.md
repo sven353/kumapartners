@@ -1,5 +1,11 @@
 # Changelog
 
+## 9 Dec 2026 (The Round: annual offsite photo)
+
+- The Round page (`round/index.html`), card "The annual executive offsite and sanctuary": new photo `round/assets/offsite-v2.webp` (1024 x 576, cropped to 16:9 from the supplied 1448 x 1086 image, working session with flip charts). New file name so browsers and the CDN fetch it fresh. Alt text updated; the old text named the Costa Brava, which no longer matches the image.
+- `round/assets/offsite.webp` is no longer referenced anywhere and can be deleted.
+- Not changed: other cards, hero, share image, landing page files.
+
 ## 9 Dec 2026 (Final launch implementation)
 
 - Cohort regression, root cause: the shared landing script `index-v2.js` binds a generic tab handler to every `role="tablist"`. Both cohort tabs control one panel (`#panel-track`), so every tab click or arrow key made that handler set `panel.hidden = true` for the unselected tab. The selected tab stayed highlighted over an empty area. Reproduced locally on the previous build (Experienced selected, panel hidden, 0 px high). The landing script is design-locked and was not touched. `norrsken-community.js` now holds the cohort panel open (a small MutationObserver) and unhides it before its own render check.
