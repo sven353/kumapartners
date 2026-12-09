@@ -8,8 +8,8 @@
   var main = document.querySelector('.nx-main');
   if (!main) return;
 
-  // Sections that hold forms or interactive tools, and the hero, never animate.
-  var skip = '.nx-hero, .nx-facts, #apply, #review, #agenda, #journey';
+  // Sections that hold forms, interactive tools or the essential cohort and programme information, and the hero, never animate.
+  var skip = '.nx-hero, .nx-facts, #apply, #review, #agenda, #journey, #cohorts, #programme';
   var targets = [];
   Array.prototype.forEach.call(main.querySelectorAll('section'), function (s) {
     if (s.matches(skip) || s.hidden) return;

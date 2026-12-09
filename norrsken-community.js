@@ -29,6 +29,20 @@ document.addEventListener('DOMContentLoaded', function () {
     return { taken: c.taken || 0, closeAt: closeAt, open: !cfg.closed && c.taken < cfg.max && (!closeAt || now <= closeAt) };
   }
 
+  // A selected cohort must never show an empty panel. If the selected cohort does not render its dates and six
+  // challenges, fail open: show both cohorts (the content is in the HTML for both) instead of a blank card.
+  function visibleCount(sel) {
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#panel-track ' + sel), function (el) { if (el.getClientRects().length) n++; });
+    return n;
+  }
+  function verifyPanel(t) {
+    var panel = document.getElementById('panel-track');
+    if (!panel) return;
+    panel.hidden = false;
+    var ok = visibleCount('.jo-track-dates [data-track-only="' + t + '"]') === 3 && visibleCount('.nx-nav-grid[data-track-only="' + t + '"] li') === 6 && visibleCount('.nx-desc [data-track-only="' + t + '"]') === 1;
+    if (!ok) { root.classList.remove('js-track'); if (window.console && console.warn) console.warn('Cohort panel did not render for ' + t + '; showing both cohorts.'); }
+  }
   function groupOf(b) { return b.closest('[data-track-only]'); }
   function shown(b) { var g = groupOf(b); return !g || !g.hidden; }
   var otherBox = document.getElementById('pri-other');
@@ -58,6 +72,17 @@ document.addEventListener('DOMContentLoaded', function () {
     return picked;
   }
 
+  // Root cause of the blank cohort panel: the shared landing script (index-v2.js) binds a generic tab handler to every
+  // role="tablist". Both cohort tabs control this one panel, so after any tab click or arrow key the handler sets
+  // panel.hidden = true for the unselected tab, leaving a selected tab above an empty area. The cohort panel is never
+  // meant to be hidden, so it is held open here without touching the locked landing script.
+  (function () {
+    var p = document.getElementById('panel-track');
+    if (!p || !window.MutationObserver) return;
+    p.hidden = false;
+    new MutationObserver(function () { if (p.hidden) p.hidden = false; }).observe(p, { attributes: true, attributeFilter: ['hidden'] });
+  })();
+
   function setTrack(t, opts) {
     opts = opts || {};
     var changed = t !== current;
@@ -81,6 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
     syncPriorities();
     var panel = document.getElementById('panel-track');
     if (panel) panel.setAttribute('aria-labelledby', 'tab-' + t);
+    verifyPanel(t);
     if (opts.focus) { var tb = document.getElementById('tab-' + t); if (tb) tb.focus(); }
     if (opts.url) {
       try { var u = new URL(window.location.href); u.searchParams.set('track', t); history.pushState({ track: t }, '', u.toString()); } catch (x) { /* ignore */ }
@@ -102,12 +128,16 @@ document.addEventListener('DOMContentLoaded', function () {
   prioBoxes.forEach(function (b) { b.addEventListener('change', function () { syncPriorities(); if (prioNotice) prioNotice.hidden = true; if (b === otherBox && b.checked && otherText) otherText.focus({ preventScroll: true }); }); });
   if (otherText) otherText.addEventListener('input', function () { syncOther(); });
 
-  function trackFromUrl() {
-    var v = new URLSearchParams(window.location.search).get('track');
-    return TRACKS.indexOf(v) > -1 ? v : 'first-time';
+  // One validated source for the cohort: trim, lower case, accept an underscore for a hyphen, otherwise the default
+  function normaliseTrack(v) {
+    var t = String(v == null ? '' : v).trim().toLowerCase().replace(/_/g, '-');
+    return TRACKS.indexOf(t) > -1 ? t : 'first-time';
   }
+  function trackFromUrl() { return normaliseTrack(new URLSearchParams(window.location.search).get('track')); }
   setTrack(trackFromUrl(), {});
   window.addEventListener('popstate', function () { setTrack(trackFromUrl(), {}); });
+  // Restored from the back/forward cache: render the cohort again from the address, never from a stale page
+  window.addEventListener('pageshow', function (e) { if (e.persisted) setTrack(trackFromUrl(), {}); });
 
   // Quotation stays hidden until the owner switches showQuote on in the config file
   var quoteEl = document.querySelector('[data-quote]');
@@ -119,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function setAll(open) { scheds.forEach(function (d) { d.open = open; }); if (allBtn) { allBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); allBtn.textContent = open ? 'Hide the detailed programme' : 'View the detailed programme'; } }
   if (allBtn) allBtn.addEventListener('click', function () { setAll(allBtn.getAttribute('aria-expanded') !== 'true'); });
   window.addEventListener('beforeprint', function () { scheds.forEach(function (d) { d.open = true; }); });
-  if (window.location.hash === '#programme') setAll(true);
+  setAll(true);
 
   // Sticky application button on small screens, hidden while the form or hero are in view
   var sticky = document.querySelector('[data-sticky]');

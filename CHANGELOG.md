@@ -1,5 +1,18 @@
 # Changelog
 
+## 9 Dec 2026 (Final launch implementation)
+
+- Cohort regression, root cause: the shared landing script `index-v2.js` binds a generic tab handler to every `role="tablist"`. Both cohort tabs control one panel (`#panel-track`), so every tab click or arrow key made that handler set `panel.hidden = true` for the unselected tab. The selected tab stayed highlighted over an empty area. Reproduced locally on the previous build (Experienced selected, panel hidden, 0 px high). The landing script is design-locked and was not touched. `norrsken-community.js` now holds the cohort panel open (a small MutationObserver) and unhides it before its own render check.
+- Second fragility removed: `norrsken-reveal.js` could leave a section at opacity 0 when IntersectionObserver never reported. `#cohorts` and `#programme` are now excluded from the reveal.
+- One cohort source of truth: `setTrack` is the only writer. Track values are trimmed, lower-cased and validated; unknown, empty or absent values resolve to first-time. Back and forward and bfcache restores re-sync. A render check falls back to showing both cohorts if the selected cohort lacks three dates, six challenges or its description.
+- Hero: one H1 "The Founders' Offsite" (the cohort and place text is screen-reader text only), "Better decisions. Together.", new lede, "What do you want to have decided for 2027?", cohort picker, micro line "10 to 15 founders per cohort · One founder per company · Admission by personal conversation".
+- New value proposition block opening the outcomes section. New audience headline and description for each cohort. Programme and the three detailed days open by default (collapsible). FAQs collapsed. Closing programme note added.
+- Investment: calculator removed from the page (markup and script tag). `norrsken-calculator.js`, the calculator CSS and the markup (`tools/norrsken-calculator-component.html`) stay in the repo. Replaced by the editorial block "What is the cost of not acting?" with two side-by-side messages (stacked on mobile). Fee, early rate and inclusions unchanged.
+- Admission wording: "personal conversation with one or both of your facilitators" and "We review applications within 48 hours ... No payment is required today." across intro, footnote, FAQ, CTAs, confirmation and the applicant and organiser emails. Co-founders of the same company do not attend together. Joint participation copy says "a different company".
+- Venue is labelled "proposed, subject to confirmation" on the page, in the FAQ and in the Event structured data (Place name and description). Title, description, Open Graph and share text updated.
+- Not changed: dates, prices, portraits, testimonials, venue imagery, worksheet, design system, other offsite pages, landing page files.
+- Open organiser decisions are listed in the handover PDF (venue availability and reservation deadline, cancellation terms, minimum cohort, confidentiality, facilitator availability, testimonial and portrait permissions, discount stacking, Open Graph image).
+
 ## 8 Dec 2026 (Application form refinement)
 
 - Phone number is optional (label unchanged). If supplied, international formats are accepted.

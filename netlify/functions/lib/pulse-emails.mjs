@@ -59,7 +59,7 @@ export function buildPulseAlert(formName, fields, opts = {}) {
     : isWorksheet
     ? 'Copy sent for information. Match it to the registration by email address.'
     : isOffsite
-    ? 'Application. Cohort: ' + (oneLine(f['Cohort']) || 'not stated') + '. Topics: ' + (oneLine(f['Priorities']) || 'none') + '. Rate: ' + (tier || 'unknown') + (oneLine(f['Rate shown']) ? ' (the page showed: ' + oneLine(f['Rate shown']) + ')' : '') + '. Next step: write within 48 hours to schedule the one-hour conversation. No invoice before it.' + (oneLine(f['Fellow founder']) ? ' Applying together with: ' + clip(f['Fellow founder'], 120) + '. The 10% reduction applies only if both founders applied separately and are accepted for the same offsite. Check both applications before quoting it.' : '')
+    ? 'Application. Cohort: ' + (oneLine(f['Cohort']) || 'not stated') + '. Topics: ' + (oneLine(f['Priorities']) || 'none') + '. Rate: ' + (tier || 'unknown') + (oneLine(f['Rate shown']) ? ' (the page showed: ' + oneLine(f['Rate shown']) + ')' : '') + '. Next step: write within 48 hours to schedule the personal conversation. No invoice before it.' + (oneLine(f['Fellow founder']) ? ' Applying together with: ' + clip(f['Fellow founder'], 120) + '. The 10% reduction applies only if both founders applied separately and are accepted for the same offsite. Check both applications before quoting it.' : '')
     : 'Publishing: ' + permission;
 
   // Order: whatever Netlify stored, minus plumbing and the two permission fields (shown on top).
@@ -107,7 +107,7 @@ export function buildPulseAlert(formName, fields, opts = {}) {
 }
 
 // Price tier from the time Netlify stored the submission (Spain winter time, UTC+1).
-// Early-bird until the end of 31 December 2026, standard afterwards. Payment itself only opens after the one-hour conversation.
+// Early-bird until the end of 31 December 2026, standard afterwards. Payment itself only opens after the admission conversation.
 export function offsiteTier(createdAt) {
   const t = Date.parse(createdAt || '');
   if (!Number.isFinite(t)) return '';
@@ -130,7 +130,7 @@ export function buildOffsiteConfirmation(fields, tier) {
     '',
     'We have your application for the founders offsite at L\'Avenc de Tavertet, ' + when + '. Nothing is charged today.',
     '',
-    'We review every application within 48 hours. If it is a fit, we write to you to schedule a one-hour 1:1 conversation with Sven and Farid. It works both ways: you get to see whether the room is right for you. Payment is only possible after that conversation, and we send the invoice then.',
+    'We review every application within 48 hours. If it is a fit, we write to you to schedule a personal conversation with one or both of your facilitators. It works both ways: you get to see whether the room is right for you. Payment is only possible after that conversation, and we send the invoice then.',
     'Price: EUR 3,000 + VAT, including your private suite for two nights, meals and both days of facilitated work. Early-bird EUR 2,700 + VAT for payment by 31 December 2026.',
     'Each cohort needs at least 10 confirmed founders. If the organisers cancel the offsite, you receive a full refund of any payment made.',
     '',
@@ -143,7 +143,7 @@ export function buildOffsiteConfirmation(fields, tier) {
   const html = '<!doctype html><html><body style="margin:0;padding:24px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif"><div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:26px 28px;color:#1e293b;font-size:15px;line-height:1.6">' +
     p('Hello ' + esc(first) + ',') +
     p('We have your application for the founders offsite at L\'Avenc de Tavertet, ' + esc(when) + '. Nothing is charged today.') +
-    p('We review every application within 48 hours. If it is a fit, we write to you to schedule a one-hour 1:1 conversation with Sven and Farid. It works both ways: you get to see whether the room is right for you. Payment is only possible after that conversation, and we send the invoice then.') +
+    p('We review every application within 48 hours. If it is a fit, we write to you to schedule a personal conversation with one or both of your facilitators. It works both ways: you get to see whether the room is right for you. Payment is only possible after that conversation, and we send the invoice then.') +
     p('Price: EUR 3,000 + VAT, including your private suite for two nights, meals and both days of facilitated work. Early-bird EUR 2,700 + VAT for payment by 31 December 2026.<br>Each cohort needs at least 10 confirmed founders. If the organisers cancel the offsite, you receive a full refund of any payment made.') +
     p('While you wait, start your year review. Nine private questions about where you are and where you want to go: <a href="' + worksheet + '" style="color:#17677B">open the worksheet</a>.') +
     '<p style="margin:0">Sven Mulfinger and Farid Chaouki</p></div></body></html>';
