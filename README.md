@@ -106,6 +106,18 @@ Assets in `assets/resources/necessary-endings/`: infographic PNG and WebP sizes 
 
 Tests (headless Chromium, local server): 124 checks pass at 320, 375, 390, 430, 768, 1024 and 1440 px (overflow, one H1, heading sizes, anchors, dialog, copy, downloads, worksheet, no-JS, print). axe: 0 violations at 390 and 1440. Lighthouse 100/100/100/100 on mobile and desktop. Not tested: real Safari or iPhone, WebKit, a real phone scan of the QR. Open points: public distribution rights for the infographic, attribution against the book not independently verified, the worked example is a hypothetical editorial addition, the hero branch image is a small upscaled crop.
 
+## Karisma workshop resource (`/resources/karisma/2026-review-2027-plan/`)
+
+Shareable page for the Karisma 2026 Review and 2027 Plan workshop (10 Dec 2026). It is `noindex, follow`, not in `sitemap.xml`, not in the navigation, and there is no `/resources/karisma/` index by design. It is not access-controlled. Served from a folder, so no rewrite is needed; `_redirects` only sends the `index.html` form to the clean URL.
+
+Files: `resources/karisma/2026-review-2027-plan/index.html`, `resources/karisma/karisma.css` (everything scoped to `.kr`, reset rules wrapped in `:where()` so class rules win) and `resources/karisma/karisma.js` (preview dialog, copy link, print the guide; no storage, no network, no analytics). The page does not load the shared site shell or `index-v2.js` and sets no cookies, so there is no cookie notice; the footer carries the privacy and legal links.
+
+Assets in `assets/resources/karisma/`: the logo as supplied (`karisma-logo.jpg`), the original workbook byte for byte (`karisma-2026-review-2027-plan-workbook.pdf`, 4 pages, sha256 f628b917...7444), four page previews rendered from that PDF (`karisma-workbook-page-N-480.webp` and `-1100.webp`), the team worksheet (`karisma-2026-review-2027-plan-team-worksheet.pdf`, A4, 2 pages, no user data) and the supplied QR code as PNG and SVG (both decode to the canonical URL). The worksheet PDF was generated from HTML with Playwright; the facilitation guide is the on-page strip, printed on its own by the button.
+
+Before it goes live: confirm permission for public Karisma branding and materials (no social image is set for that reason), scan the QR from real iOS and Android phones after deployment, and decide whether the PDFs need an `X-Robots-Tag: noindex` header (they are only linked from the noindex page).
+
+Tests (headless Chromium): 122 checks pass at 320, 375, 390, 430, 768, 1024 and 1440 px (overflow, one H1, heading order, text size, touch targets, computed contrast, dialog keyboard and focus return, copy link and its failure path, downloads, no network writes, no storage, no-JS, print). axe: 0 violations at 390 and 1440. Lighthouse: 100 performance, accessibility and best practice on mobile and desktop; SEO scores 69 because of the intended noindex. Not tested: real Safari or iPhone, WebKit, a real phone scan.
+
 ## The Round (`round/`)
 
 The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30 Oct 2026), with the City Partner page at `/round/city-partner`. It moved from theround.kuma.partners on 28 Oct and from `/the-round/` on 30 Oct; both old addresses answer with a 301 to `/round/` (`_redirects` here and in the private repo sven353/theround).

@@ -1,5 +1,13 @@
 # Changelog
 
+## 10 Dec 2026 (Karisma workshop resource)
+
+- New page at `/resources/karisma/2026-review-2027-plan/`: hero with the original Karisma logo and workbook download, four clickable workbook page previews in an accessible dialog, the five life areas, a 120-minute facilitation guide with its own print button, the team worksheet, a link to Necessary Endings, downloads, a QR code with PNG and SVG downloads and a copy-link button, and links to karisma.club and kuma.partners.
+- Noindex, follow. No sitemap entry, no navigation link, no public index. No forms, storage, cookies or analytics.
+- New files only: the page, `resources/karisma/karisma.css`, `resources/karisma/karisma.js` and `assets/resources/karisma/*`, plus one `_redirects` line for the `index.html` form. The landing page files, the offsite pages and every other page are untouched. Design lock holds.
+- The original workbook is unchanged (checked byte for byte). The team worksheet uses a nominated custodian for the letter instead of the Marc reference in the original.
+- Open points: permission for public Karisma branding, real-phone QR scan after deployment, optional `X-Robots-Tag` for the PDFs.
+
 ## 10 Dec 2026 (Resources: Necessary Endings redesign)
 
 - `/resources/necessary-endings/` rebuilt as eight editorial strips with the brief's copy: hero with jump links, three reasons, diagnose, false hope versus credible progress (labels and symbols, plus a hypothetical worked example), invest/limit/protect, five-step framework with a 20-minute exercise and decision worksheet, downloads, and source, curator, QR and invitation.

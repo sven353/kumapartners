@@ -166,3 +166,5 @@ http://www.kumapartners.eu/*     https://www.kuma.partners/:splat    301!
 # Executive resources (10 Dec 2026): served from folders. Send the explicit index.html paths to the canonical trailing-slash URLs.
 /resources/index.html                          /resources/                       301!
 /resources/necessary-endings/index.html        /resources/necessary-endings/     301!
+# Karisma workshop resource (10 Dec 2026): served from a folder, not in the sitemap, noindex.
+/resources/karisma/2026-review-2027-plan/index.html  /resources/karisma/2026-review-2027-plan/  301!
