@@ -8,22 +8,35 @@
   /* JS-only controls stay hidden until the script runs */
   document.querySelectorAll('[data-kr-print],[data-kr-copy]').forEach(function (el) { el.hidden = false; });
 
-  /* workbook preview dialog */
+  /* workbook preview dialog: previous and next, Escape, focus trap, focus restored */
   var dlg = document.getElementById('kr-dlg');
   var img = document.getElementById('kr-dlg-img');
   var title = document.getElementById('kr-dlg-t');
+  var count = document.getElementById('kr-dlg-n');
   var pdf = document.getElementById('kr-dlg-pdf');
+  var openers = Array.prototype.slice.call(document.querySelectorAll('[data-kr-open]'));
   var opener = null;
+  var current = 0;
   var base = '/assets/resources/karisma/karisma-workbook-page-';
   var pdfBase = '/assets/resources/karisma/karisma-2026-review-2027-plan-workbook.pdf';
 
+  function show(i) {
+    var n = openers.length;
+    current = (i + n) % n;
+    var b = openers[current];
+    var page = b.getAttribute('data-page');
+    img.src = base + page + '-1100.webp';
+    img.alt = b.getAttribute('data-alt') || '';
+    title.textContent = 'Workbook page ' + page + ': ' + (b.getAttribute('data-title') || '');
+    count.textContent = 'Page ' + page + ' of ' + n;
+    pdf.href = pdfBase + '#page=' + page;
+  }
+  function focusables() {
+    return Array.prototype.slice.call(dlg.querySelectorAll('button,a[href]')).filter(function (e) { return !e.disabled && e.offsetParent !== null; });
+  }
   function openDlg(btn) {
-    var n = btn.getAttribute('data-page');
     opener = btn;
-    img.src = base + n + '-1100.webp';
-    img.alt = btn.getAttribute('data-alt') || '';
-    title.textContent = 'Workbook page ' + n + ': ' + (btn.getAttribute('data-title') || '');
-    pdf.href = pdfBase + '#page=' + n;
+    show(openers.indexOf(btn));
     if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
     var close = dlg.querySelector('[data-kr-close]');
     if (close) { close.focus(); }
@@ -33,16 +46,28 @@
   }
   function returnFocus() { if (opener && opener.focus) { opener.focus(); } }
 
-  if (dlg) {
-    document.querySelectorAll('[data-kr-open]').forEach(function (b) {
-      b.addEventListener('click', function () { openDlg(b); });
-    });
+  if (dlg && openers.length) {
+    openers.forEach(function (b) { b.addEventListener('click', function () { openDlg(b); }); });
     dlg.addEventListener('close', returnFocus);
     dlg.addEventListener('click', function (e) {
-      if (e.target === dlg || (e.target.closest && e.target.closest('[data-kr-close]'))) { closeDlg(); }
+      var t = e.target;
+      if (t === dlg) { closeDlg(); return; }
+      if (!t.closest) { return; }
+      if (t.closest('[data-kr-close]')) { closeDlg(); }
+      else if (t.closest('[data-kr-prev]')) { show(current - 1); }
+      else if (t.closest('[data-kr-next]')) { show(current + 1); }
     });
     dlg.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && typeof dlg.showModal !== 'function') { closeDlg(); }
+      if (e.key === 'Escape' && typeof dlg.showModal !== 'function') { closeDlg(); return; }
+      if (e.key === 'ArrowLeft') { show(current - 1); e.preventDefault(); return; }
+      if (e.key === 'ArrowRight') { show(current + 1); e.preventDefault(); return; }
+      if (e.key === 'Tab') {
+        var f = focusables();
+        if (!f.length) { return; }
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+        else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+      }
     });
   }
 
@@ -70,7 +95,7 @@
     });
   }
 
-  /* print the facilitation guide on its own */
+  /* print the facilitation agenda on its own */
   document.querySelectorAll('[data-kr-print]').forEach(function (b) {
     b.addEventListener('click', function () {
       document.body.classList.add('print-guide');

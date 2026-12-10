@@ -106,17 +106,26 @@ Assets in `assets/resources/necessary-endings/`: infographic PNG and WebP sizes 
 
 Tests (headless Chromium, local server): 124 checks pass at 320, 375, 390, 430, 768, 1024 and 1440 px (overflow, one H1, heading sizes, anchors, dialog, copy, downloads, worksheet, no-JS, print). axe: 0 violations at 390 and 1440. Lighthouse 100/100/100/100 on mobile and desktop. Not tested: real Safari or iPhone, WebKit, a real phone scan of the QR. Open points: public distribution rights for the infographic, attribution against the book not independently verified, the worked example is a hypothetical editorial addition, the hero branch image is a small upscaled crop.
 
-## Karisma workshop resource (`/resources/karisma/2026-review-2027-plan/`)
+## Karisma workshop toolkit V2 (`/resources/karisma/2026-review-2027-plan/`)
 
-Shareable page for the Karisma 2026 Review and 2027 Plan workshop (10 Dec 2026). It is `noindex, follow`, not in `sitemap.xml`, not in the navigation, and there is no `/resources/karisma/` index by design. It is not access-controlled. Served from a folder, so no rewrite is needed; `_redirects` only sends the `index.html` form to the clean URL.
+Current stage: V2 built and tested locally, not yet uploaded or deployed. Shareable page for the Karisma 2026 Review and 2027 Plan workshop (10 Dec 2026). It is `noindex, follow`, not in `sitemap.xml`, not in the navigation, and there is no `/resources/karisma/` index by design. It is not access-controlled. Served from a folder, so no rewrite is needed; `_redirects` only sends the `index.html` form to the clean URL. No forms, cookies, analytics or storage. The page does not load the shared site shell or `index-v2.js`, so there is no cookie notice; the footer links privacy and legal.
 
-Files: `resources/karisma/2026-review-2027-plan/index.html`, `resources/karisma/karisma.css` (everything scoped to `.kr`, reset rules wrapped in `:where()` so class rules win) and `resources/karisma/karisma.js` (preview dialog, copy link, print the guide; no storage, no network, no analytics). The page does not load the shared site shell or `index-v2.js` and sets no cookies, so there is no cookie notice; the footer carries the privacy and legal links.
+Files: `resources/karisma/2026-review-2027-plan/index.html` (generated), `resources/karisma/karisma.css` (scoped to `.kr`, reset rules in `:where()`) and `resources/karisma/karisma.js` (preview dialog with focus trap, copy link announced only after success, print the guide; no storage, no network).
 
-Assets in `assets/resources/karisma/`: the logo as supplied (`karisma-logo.jpg`), the original workbook byte for byte (`karisma-2026-review-2027-plan-workbook.pdf`, 4 pages, sha256 f628b917...7444), four page previews rendered from that PDF (`karisma-workbook-page-N-480.webp` and `-1100.webp`), the team worksheet (`karisma-2026-review-2027-plan-team-worksheet.pdf`, A4, 2 pages, no user data) and the supplied QR code as PNG and SVG (both decode to the canonical URL). The worksheet PDF was generated from HTML with Playwright; the facilitation guide is the on-page strip, printed on its own by the button.
+Assets in `assets/resources/karisma/`: the original workbook byte for byte (4 pages, sha256 f628b917...7444), the logo and QR PNG/SVG as supplied, workbook page previews, three new A4 PDFs (team workbook 6 pages, facilitator's guide 6 pages, 90-day commitment sheet 1 page), their thumbnails, and `karisma-2026-review-2027-plan-toolkit.zip` (five PDFs plus QR PNG and SVG). The V1 team worksheet PDF is removed.
 
-Before it goes live: confirm permission for public Karisma branding and materials (no social image is set for that reason), scan the QR from real iOS and Android phones after deployment, and decide whether the PDFs need an `X-Robots-Tag: noindex` header (they are only linked from the noindex page).
+Rebuild (needs python3, playwright Chromium, pypdf, Pillow, poppler), from the repo root:
 
-Tests (headless Chromium): 122 checks pass at 320, 375, 390, 430, 768, 1024 and 1440 px (overflow, one H1, heading order, text size, touch targets, computed contrast, dialog keyboard and focus return, copy link and its failure path, downloads, no network writes, no storage, no-JS, print). axe: 0 violations at 390 and 1440. Lighthouse: 100 performance, accessibility and best practice on mobile and desktop; SEO scores 69 because of the intended noindex. Not tested: real Safari or iPhone, WebKit, a real phone scan.
+    python3 tools/karisma-pdfs/build.py
+    python3 tools/karisma-pdfs/make_page.py
+
+`_headers` carries `X-Robots-Tag: noindex` for `/assets/resources/karisma/*`, merged with the existing rules.
+
+Tests run locally (Chromium): 184 checks pass at 320 to 1440px, axe 0 violations, Lighthouse mobile 99/100/100/69 and desktop 100/100/100/69 (SEO 69 is the intended noindex). Every new PDF page was rendered and inspected.
+
+Outstanding: confirm permission for public Karisma branding and redistribution (no social image is set); scan the QR on real iOS and Android phones after deployment; Safari/WebKit and real-device tests were not run; check the production headers and canonical after deploy. PDFs are tagged with selectable text but PDF/UA is not claimed.
+
+Next steps: upload, deploy, test the live URL, then decide whether the PDFs need further handling after the workshop.
 
 ## The Round (`round/`)
 

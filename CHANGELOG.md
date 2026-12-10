@@ -1,12 +1,13 @@
 # Changelog
 
-## 10 Dec 2026 (Karisma workshop resource)
+## 10 Dec 2026 (Karisma toolkit V2)
 
-- New page at `/resources/karisma/2026-review-2027-plan/`: hero with the original Karisma logo and workbook download, four clickable workbook page previews in an accessible dialog, the five life areas, a 120-minute facilitation guide with its own print button, the team worksheet, a link to Necessary Endings, downloads, a QR code with PNG and SVG downloads and a copy-link button, and links to karisma.club and kuma.partners.
-- Noindex, follow. No sitemap entry, no navigation link, no public index. No forms, storage, cookies or analytics.
-- New files only: the page, `resources/karisma/karisma.css`, `resources/karisma/karisma.js` and `assets/resources/karisma/*`, plus one `_redirects` line for the `index.html` form. The landing page files, the offsite pages and every other page are untouched. Design lock holds.
-- The original workbook is unchanged (checked byte for byte). The team worksheet uses a nominated custodian for the letter instead of the Marc reference in the original.
-- Open points: permission for public Karisma branding, real-phone QR scan after deployment, optional `X-Robots-Tag` for the PDFs.
+- `/resources/karisma/2026-review-2027-plan/` rebuilt as a workshop toolkit: 60/40 hero with the real workbook pages, two journeys, four-step preview dialog, five-areas diagram, facilitation guide with 120-minute agenda, Necessary Endings strip with Henry Cloud attribution, download blocks, download centre with sizes and page counts, toolkit ZIP, QR panel, leaders link and closing cards.
+- Three new A4 PDFs generated from HTML (reproducible in `tools/karisma-pdfs/`): team workbook (6 pages), facilitator's guide (6 pages), 90-day commitment sheet (1 page). The V1 team worksheet is removed.
+- `_headers`: `X-Robots-Tag: noindex` for `/assets/resources/karisma/*`, merged with existing rules.
+- Original workbook unchanged (byte for byte). Design lock holds; no unrelated pages changed.
+- Added wording beyond the brief: the Necessary Endings attribution sentence, short PDF page notes and the guide at-a-glance table. Em dashes in the brief became line breaks.
+- Not tested: Safari/WebKit, real devices, real QR scan, production headers. Open: Karisma branding permission.
 
 ## 10 Dec 2026 (Resources: Necessary Endings redesign)
 

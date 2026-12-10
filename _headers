@@ -30,3 +30,8 @@
 
 /tools/*
   X-Robots-Tag: noindex, nofollow
+
+# Karisma workshop resource (10 Dec 2026): its PDFs, ZIP, previews and QR files are noindex.
+# The page itself carries a noindex, follow meta tag. Noindex is not access control.
+/assets/resources/karisma/*
+  X-Robots-Tag: noindex
