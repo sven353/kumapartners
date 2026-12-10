@@ -4,10 +4,10 @@
 
 - New library index at `/resources/` and first resource at `/resources/necessary-endings/` (canonical with trailing slash), both indexable and in `sitemap.xml`. Neither is linked from the main navigation, homepage or footer. The article carries a discreet "All resources" link back to the index.
 - Built from the existing shell (nav, overlay, footer, cookie notice, fonts). New files only: `resources/resources.css` and `resources/resources.js`. `kuma.css`, `index-v2.*`, all offsite pages and all other pages are untouched.
-- Article copy is real text in the initial HTML (exact copy from the brief). The infographic is the supplied artwork, unaltered, shown as an image with descriptive alt text, enlargeable in an accessible dialog (button, Escape, focus return).
+- Article copy is real text in the initial HTML (exact copy from the brief). The infographic is the final supplied artwork (1055 x 1491, replaces the first version), unaltered, shown as an image with descriptive alt text, enlargeable in an accessible dialog (button, Escape, focus return).
 - Downloads: single-page PDF of the original (lossless, no crop), the original PNG, QR code PNG (1260 px) and SVG. QR generated locally from the exact canonical URL, dark navy on white with a four-module quiet zone. 112 px preview, download links and a copy-link button.
-- Page title, meta description, canonical, Open Graph and Twitter tags as briefed. Article JSON-LD with author Dr. Sven Mulfinger, publisher Kuma Partners, `isBasedOn` the book (no endorsement implied), plus breadcrumb. Share image `assets/og-necessary-endings.jpg` is a crop of the top of the supplied artwork.
-- Open points before publishing: the infographic wording "no longer or longer sustainable", the "three types of people" labels, and public distribution rights. None was edited. The infographic file is the 1122 x 1402 copy embedded in the brief PDF, not a separate original.
+- Page title, meta description, canonical, Open Graph and Twitter tags as briefed. Article JSON-LD with author Dr. Sven Mulfinger, publisher Kuma Partners, `isBasedOn` the book (no endorsement implied), plus breadcrumb. Share image `assets/og-necessary-endings.jpg` is the top band of the final artwork.
+- Open point before publishing: public distribution rights for the infographic and the book attribution. The final artwork replaced the earlier version, so the earlier wording issues (typo, "three types of people" labels) no longer apply.
 
 ## 9 Dec 2026 (Review revision v01CC, Farid's notes)
 
