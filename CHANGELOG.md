@@ -1,5 +1,13 @@
 # Changelog
 
+## 10 Dec 2026 (Resources: Necessary Endings redesign)
+
+- `/resources/necessary-endings/` rebuilt as eight editorial strips with the brief's copy: hero with jump links, three reasons, diagnose, false hope versus credible progress (labels and symbols, plus a hypothetical worked example), invest/limit/protect, five-step framework with a 20-minute exercise and decision worksheet, downloads, and source, curator, QR and invitation.
+- Decision worksheet: four labelled fields, local only, print button, blank A4 PDF, clear with confirmation. Intro line reads "Your answers stay on this page, in your browser only, and are not sent anywhere. Print the worksheet to keep them." (the brief's wording implied a download of answers, which does not exist).
+- Infographic PDF is now a single A3 page without cropping (raster). New text-free hero crop. Added the line "Adapted from Henry Cloud's framework. The wording on this page is Kuma Partners' own." under the respond strip.
+- `_redirects`: 301 from `/resources/index.html` and `/resources/necessary-endings/index.html` to the clean URLs. Card text on `/resources/` updated.
+- No change to the landing page files, the offsite pages or any other page. Design lock holds.
+
 ## 10 Dec 2026 (Resources: Necessary Endings)
 
 - New library index at `/resources/` and first resource at `/resources/necessary-endings/` (canonical with trailing slash), both indexable and in `sitemap.xml`. Neither is linked from the main navigation, homepage or footer. The article carries a discreet "All resources" link back to the index.
