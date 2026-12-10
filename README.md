@@ -96,6 +96,10 @@ Submission is handled by `wireAjaxForm()` in `site.js`, which posts via `fetch()
 
 Entity links (25 Oct 2026): `partners.html` and `offsite/partners.html` carry JSON-LD that links Vincent Azé (`https://vincentaze.com/#vincent-aze`, Founding Partner) and Dr. Sven Mulfinger (`https://mulfinger.com/#sven-mulfinger`) to the organisation id `https://www.kuma.partners/#organization`. Use that same www id on every Kuma site, The Round included. `llms.txt` has an Ecosystem and a Disambiguation section. The team cards link to vincentaze.com. The landing page JSON-LD still needs the same ids (landing page task, locked).
 
+## Resources (`/resources/`)
+
+Public executive resource library, served from folders (`resources/index.html`, `resources/necessary-endings/index.html`), so no `_redirects` rule is needed. Do not add a rule from `/resources` to `/resources/` (same loop as The Round). Not in the main navigation or homepage by design. Styles and script are `resources/resources.css` and `resources/resources.js`. Assets live in `assets/resources/<slug>/`. A new resource needs: a folder with `index.html`, an entry on `resources/index.html` (card and ItemList JSON-LD), two sitemap lines and, if it has a QR code, a locally generated one from its exact canonical URL (segno, error level Q, four-module quiet zone, PNG at 1024 px or more plus SVG).
+
 ## The Round (`round/`)
 
 The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30 Oct 2026), with the City Partner page at `/round/city-partner`. It moved from theround.kuma.partners on 28 Oct and from `/the-round/` on 30 Oct; both old addresses answer with a 301 to `/round/` (`_redirects` here and in the private repo sven353/theround).
