@@ -137,6 +137,27 @@ async function result(p, a) {
   try { require('child_process').execSync(`unzip -tq ${A}/five-levels-of-delegation-resource-pack.zip`); t('zip integrity', true); } catch (e) { t('zip integrity', false); }
   // ---------- QR
   try { const o = require('child_process').execSync(`python3 -c "import cv2;i=cv2.imread('${A}/five-levels-of-delegation-qr-code.png');print(cv2.QRCodeDetector().detectAndDecode(i)[0])"`).toString().trim(); t('QR decodes to canonical URL', o === 'https://www.kuma.partners/resources/five-levels-of-delegation/', o); } catch (e) { t('QR decodes', false, String(e).slice(0, 80)); }
+  // ---------- infographic SEO and GEO
+  await p.reload(); await p.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; })); await p.waitForTimeout(1200);
+  const figs = await p.evaluate(() => [...document.querySelectorAll('figure.fd-fig')].map(f => ({ alt: f.querySelector('img').alt, src: f.querySelector('img').getAttribute('src'), nat: f.querySelector('img').naturalWidth, w: Math.round(f.querySelector('img').getBoundingClientRect().width), cap: f.querySelector('figcaption').textContent, dl: [...f.querySelectorAll('a[download]')].map(a => a.getAttribute('href').split('.').pop()), link: f.querySelector('a').getAttribute('href') })));
+  t('two infographic figures on the page', figs.length === 2, figs.length);
+  figs.forEach((f, n) => {
+    t(`figure ${n + 1}: descriptive alt (80+ chars, keywords)`, f.alt.length >= 80 && /delegation/i.test(f.alt) && /Kuma Partners/.test(f.alt), f.alt.length);
+    t(`figure ${n + 1}: caption with source credit`, /Source:/.test(f.cap) && f.cap.length > 150);
+    t(`figure ${n + 1}: loads and is readable size`, f.nat === 1188 && f.w >= 300, [f.nat, f.w]);
+    t(`figure ${n + 1}: visible PDF, PNG and SVG buttons`, ['pdf', 'png', 'svg'].every(x => f.dl.includes(x)), f.dl);
+    t(`figure ${n + 1}: image links to full PNG`, /\.png$/.test(f.link));
+  });
+  for (const f of figs) { const r = await ctx.request.get(BASE + f.src); t(`image URL 200 image/webp ${f.src}`, r.status() === 200 && /image\/webp/.test(r.headers()['content-type'] || ''), r.status()); }
+  const ldAll = await p.evaluate(() => JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph']);
+  const imo = ldAll.filter(n => n['@type'] === 'ImageObject');
+  t('ImageObject JSON-LD for both infographics', imo.length === 2 && imo.every(n => n.contentUrl && n.caption && n.creditText && n.thumbnailUrl && n.creator), imo.length);
+  const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  t('image sitemap entries for both infographics', ['five-levels-of-delegation-infographic.png', 'ai-delegation-ladder.png'].every(x => sm.includes('<image:loc>https://www.kuma.partners/assets/resources/five-levels-of-delegation/' + x)) && sm.includes('xmlns:image='));
+  const rb = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+  t('robots.txt does not block assets or the resource', !/Disallow:\s*\/(assets|resources)/.test(rb));
+  t('llms.txt lists the resource', fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8').includes('/resources/five-levels-of-delegation/'));
+  const kw = meta.text.toLowerCase(); t('on-page keywords present (definition, levels, AI delegation)', ['five levels of delegation', 'decision authority', 'human oversight', 'ai delegation ladder'].every(k => kw.includes(k)));
   // ---------- storage and writes
   const st = await p.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage)));
   t('no storage keys beyond cookie notice', st.every(k => k === 'kuma_cookie_consent'), st);

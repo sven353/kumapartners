@@ -294,7 +294,9 @@ def main():
             page_ = b.new_page(viewport={"width": 1188, "height": 1680}, device_scale_factor=3)
             page_.set_content(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{html.escape(title)}</title><style>@page{{size:297mm 420mm;margin:0}}html,body{{margin:0}}svg{{display:block;width:297mm;height:420mm}}</style></head><body>{svg}</body></html>')
             page_.wait_for_timeout(700)
+            page_.evaluate("()=>{const s=document.querySelector('svg');s.style.width='1188px';s.style.height='1680px'}")
             page_.screenshot(path=str(OUT / f"{NAME[key]}.png"), full_page=False, clip={"x": 0, "y": 0, "width": 1188, "height": 1680})
+            page_.evaluate("()=>{const s=document.querySelector('svg');s.style.width='297mm';s.style.height='420mm'}")
             pdf = OUT / (NAME[key] + ("-a3.pdf"))
             page_.pdf(path=str(pdf), width="297mm", height="420mm", print_background=True, prefer_css_page_size=True, tagged=True)
             page_.close()
@@ -333,6 +335,11 @@ def main():
             im = Image.open(sorted(Path(d).glob("t-*.png"))[0]).convert("RGB")
             im = im.resize((240, round(im.height * 240 / im.width)), Image.LANCZOS)
             im.save(OUT / t, quality=80, method=6)
+
+    # web display versions of the two infographics (1188 x 1680, readable on the page, linked to the full PNG)
+    for key, out in (("inf", "five-levels-of-delegation-infographic-web.webp"), ("lad", "ai-delegation-ladder-infographic-web.webp")):
+        with Image.open(OUT / f"{NAME[key]}.png") as im:
+            im.convert("RGB").resize((1188, 1680), Image.LANCZOS).save(OUT / out, quality=82, method=6)
 
     # resource pack
     readme = ("Five Levels of Delegation in the Age of AI: resource pack\n"

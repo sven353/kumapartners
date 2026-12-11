@@ -24,6 +24,7 @@ PUBLISHED = "2026-12-11"
 MODIFIED = "2026-12-11"
 SLUG = "five-levels-of-delegation"
 OG = "https://www.kuma.partners/assets/og-five-levels-of-delegation.jpg"
+URL_BASE = "https://www.kuma.partners"
 DESC = ("The five levels of delegation, from Direct to Delegate, and where AI fits at each. Free decision tool, AI Delegation Ladder, agreement and team workshop.")
 SEO_TITLE = "Five Levels of Delegation in the Age of AI | Kuma Partners"
 
@@ -229,16 +230,34 @@ def dl_card(title, text, thumb, links, meta):
     </li>'''
 
 
+INFO = [
+    {"key": "inf", "web": "five-levels-of-delegation-infographic-web.webp", "name": "Five Levels of Delegation in the Age of AI: infographic",
+     "alt": "Infographic of the five levels of delegation as an isometric staircase: Level 1 Direct, Level 2 Explain, Level 3 Consult, Level 4 Co-decide and Level 5 Delegate, with what the leader owns, what the team member owns and how AI can help at each level. Kuma Partners, www.kuma.partners.",
+     "caption": "The five levels of delegation, from Direct to Delegate, with the AI contribution at each level. Level 5 is the most autonomy, not the default target.",
+     "text": "Each step moves decision authority from the leader to the team member. At every level the leader stays accountable and AI supports the work without owning the decision.",
+     "pdf": "inf_pdf", "png": "inf_png", "svg": "inf_svg"},
+    {"key": "lad", "web": "ai-delegation-ladder-infographic-web.webp", "name": "The AI Delegation Ladder: infographic",
+     "alt": "Infographic of the AI Delegation Ladder with five rungs: Assist, Draft, Recommend, Execute with approval and Execute within boundaries, showing the human oversight and a business example for each rung. Kuma Partners, www.kuma.partners.",
+     "caption": "The AI Delegation Ladder: five levels of AI autonomy and the human oversight each one needs. A proposed Kuma Partners framework.",
+     "text": "The rung depends on the consequence of an error, reversibility, reliability, confidentiality and your ability to monitor the system. More AI autonomy needs more control, not less.",
+     "pdf": "lad_pdf", "png": "lad_png", "svg": "lad_svg"},
+]
+CREDIT = "Kuma Partners, www.kuma.partners. Adapted from established decision-authority thinking; see the sources on this page."
+
+
+def fig_card(i):
+    ls = "".join(f'<a class="b b-s" href="{P}{FILES[k]}" download>{esc(lbl)} ({size(FILES[k])})</a>' for lbl, k in (("PDF, A3", i["pdf"]), ("PNG", i["png"]), ("SVG", i["svg"])))
+    return f'''
+    <li class="fd-fig-li"><figure class="fd-fig">
+     <a href="{P}{FILES[i["png"]]}"><img src="{P}{i["web"]}" width="1188" height="1680" alt="{esc(i["alt"])}" loading="lazy" decoding="async"></a>
+     <figcaption><span class="fd-fig-t">{esc(i["name"])}</span> {esc(i["caption"])} <span class="fd-fig-s">{esc(i["text"])}</span> <span class="fd-fig-c">Source: {esc(CREDIT)}</span></figcaption>
+     <p class="fd-dl-b">{ls}</p>
+    </figure></li>'''
+
+
 def build():
+    figs = "".join(fig_card(i) for i in INFO)
     dl = "".join([
-        dl_card("Five Levels of Delegation in the Age of AI", "The five human delegation levels with the AI contribution at each level, as one printable infographic.",
-                "thumb-infographic.webp",
-                [(f"PDF, A3 ({size(FILES['inf_pdf'])})", FILES["inf_pdf"]), (f"PNG ({size(FILES['inf_png'])})", FILES["inf_png"]), (f"SVG ({size(FILES['inf_svg'])})", FILES["inf_svg"])],
-                "A3 printable PDF, high-resolution PNG and SVG"),
-        dl_card("The AI Delegation Ladder", "Five levels of AI autonomy and the human oversight each one needs.",
-                "thumb-ladder.webp",
-                [(f"PDF, A3 ({size(FILES['lad_pdf'])})", FILES["lad_pdf"]), (f"PNG ({size(FILES['lad_png'])})", FILES["lad_png"]), (f"SVG ({size(FILES['lad_svg'])})", FILES["lad_svg"])],
-                "A3 printable PDF, high-resolution PNG and SVG"),
         dl_card("Executive Delegation Agreement", "A printable worksheet: responsibility, decision owner, level, boundaries, AI use, approvals, escalation, success indicators and review date.",
                 "thumb-agreement.webp",
                 [(f"PDF, A4 ({size(FILES['agr'])})", FILES["agr"])],
@@ -265,8 +284,8 @@ def build():
                 "dateModified": MODIFIED,
                 "mainEntityOfPage": URL,
                 "url": URL,
-                "image": OG,
-                "keywords": "five levels of delegation, delegation in leadership, AI delegation, executive delegation, decision-making authority, leadership autonomy, AI and leadership, organisational effectiveness",
+                "image": [OG] + [URL_BASE + P + i["web"] for i in INFO],
+                "keywords": "five levels of delegation, levels of delegation, AI delegation framework, what to delegate to AI, delegation in leadership, AI delegation, executive delegation, decision-making authority, leadership autonomy, AI and leadership, organisational effectiveness",
                 "author": {"@type": "Person", "name": "Dr. Sven Mulfinger", "url": "https://www.kuma.partners/partners#sven-mulfinger", "jobTitle": "Founding Partner",
                            "worksFor": {"@type": "Organization", "name": "Kuma Partners", "url": "https://www.kuma.partners/"}},
                 "publisher": {"@type": "Organization", "name": "Kuma Partners", "url": "https://www.kuma.partners/",
@@ -274,6 +293,25 @@ def build():
                 "disclaimer": "A practical decision aid and a Kuma Partners adaptation of established decision-authority thinking. Not a validated assessment and not legal advice.",
                 "isPartOf": {"@type": "CollectionPage", "name": "Executive resources", "url": "https://www.kuma.partners/resources/"},
             },
+            *[{
+                "@type": "ImageObject",
+                "@id": URL + "#image-" + i["key"],
+                "name": i["name"],
+                "caption": i["caption"],
+                "description": i["alt"],
+                "contentUrl": URL_BASE + P + FILES[i["png"]],
+                "url": URL_BASE + P + FILES[i["png"]],
+                "thumbnailUrl": URL_BASE + P + i["web"],
+                "encodingFormat": "image/png",
+                "width": 3564, "height": 5040,
+                "creditText": CREDIT,
+                "creator": {"@type": "Organization", "name": "Kuma Partners", "url": "https://www.kuma.partners/"},
+                "copyrightHolder": {"@type": "Organization", "name": "Kuma Partners"},
+                "acquireLicensePage": URL,
+                "inLanguage": "en-GB",
+                "isAccessibleForFree": True,
+                "representativeOfPage": False,
+            } for i in INFO],
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
@@ -574,6 +612,10 @@ def build():
  <div class="st-in">
   <h2 class="h2s" id="dl-h">Free downloads</h2>
   <p class="lead">No registration. Print them, share them with your team or use them in your own workshop.</p>
+  <h3 class="h3s">Infographics</h3>
+  <ul class="fd-figs">{figs}
+  </ul>
+  <h3 class="h3s">Worksheets and guides</h3>
   <ul class="fd-dls">{dl}
   </ul>
   <div class="fd-pack">

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.kuma.partners/</loc>
     <lastmod>2026-10-30</lastmod>
@@ -114,5 +114,15 @@
   <url>
     <loc>https://www.kuma.partners/resources/five-levels-of-delegation/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://www.kuma.partners/assets/resources/five-levels-of-delegation/five-levels-of-delegation-infographic.png</image:loc>
+      <image:title>Five Levels of Delegation in the Age of AI: infographic</image:title>
+      <image:caption>The five levels of delegation, from Direct to Delegate, with the AI contribution at each level. Kuma Partners.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kuma.partners/assets/resources/five-levels-of-delegation/ai-delegation-ladder.png</image:loc>
+      <image:title>The AI Delegation Ladder: infographic</image:title>
+      <image:caption>Five levels of AI autonomy, from Assist to Execute within boundaries, and the human oversight each one needs. Kuma Partners.</image:caption>
+    </image:image>
   </url>
 </urlset>

@@ -97,7 +97,7 @@ LADDER = [
      "example": "AI prepares a supplier payment run. The finance lead approves it before anything is released."},
     {"n": 5, "name": "Execute within boundaries", "line": "AI performs authorised workflows within defined permissions, monitoring and escalation rules.",
      "oversight": "A named owner sets the permissions, monitors on a fixed cycle, samples the logs and can stop the workflow at any time.",
-     "example": "Sorting and tagging incoming support tickets, sending standard replies and escalating anything unusual."},
+     "example": "Tagging support tickets, sending standard replies and escalating anything unusual."},
 ]
 
 LADDER_FACTORS = [

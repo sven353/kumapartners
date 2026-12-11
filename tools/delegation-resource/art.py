@@ -286,7 +286,7 @@ def ladder_svg():
         s.text(rx0 + 28, y + 126, "Human oversight", 13, MUTED, 700, ls=1.2, up=True)
         s.para(rx0 + 28, y + 148, L["oversight"], 16, 372, INK, 500, lh=1.28)
         s.text(rx0 + 430, y + 126, "Example", 13, MUTED, 700, ls=1.2, up=True)
-        s.para(rx0 + 430, y + 148, L["example"], 16, 270, INK, 400, lh=1.28)
+        s.para(rx0 + 430, y + 148, L["example"], 16, 285, INK, 400, lh=1.28)
     # arrow label
     # factors
     fx = 846
