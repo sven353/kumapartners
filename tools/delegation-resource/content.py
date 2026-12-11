@@ -11,107 +11,151 @@ TITLE = "Five Levels of Delegation in the Age of AI"
 
 LEVELS = [
     {
-        "n": 1, "name": "Direct", "line": "I decide. You execute.",
-        "intro": "The leader defines the decision, instructions, expected outcome and boundaries.",
-        "ai_line": "AI can help create procedures, instructions, checklists and clearly structured workflows.",
-        "leader": "The decision, the instructions, the expected outcome and the limits.",
-        "team": "Carrying out the instructions and saying when something does not work.",
-        "ai": "Turns the instructions into procedures, checklists and structured workflows.",
-        "judgement": "The leader decides what is worth specifying. The person judges whether the instructions fit the situation in front of them.",
-        "wrong": "Used as the default for everything, so capable people disengage and the leader becomes the bottleneck. Or an AI-generated checklist is followed without anyone questioning it.",
-        "example": "The CEO sets the quarterly marketing budget by channel and asks the Head of Marketing to run it as set. AI turns the split into a weekly checklist and a spend tracker.",
+        "n": 1, "name": "Direct", "line": "I decide. You carry it out.",
+        "intro": "The leader decides and gives clear instructions, the expected outcome and the limits.",
+        "ai_line": "AI could prepare checklists, procedures and trackers.",
+        "leader": "Decides the marketing budget split and gives clear instructions.",
+        "team": "Implements the split and raises questions.",
+        "ai": "Prepares a checklist or tracks spending.",
+        "judgement": "The leader chooses the allocation.",
+        "wrong": "Expecting initiative whilst withholding authority.",
         "short_leader": "Decision, instructions, limits",
-        "short_team": "Execution",
-        "short_ai": "Procedures, checklists, structured workflows",
+        "short_team": "Carrying out the work",
+        "short_ai": "Checklists, procedures, trackers",
     },
     {
         "n": 2, "name": "Explain", "line": "I decide and explain why.",
-        "intro": "The leader retains decision authority but explains the reasoning, provides context and encourages questions.",
-        "ai_line": "AI can help structure explanations, prepare communications and anticipate questions.",
-        "leader": "The decision and the reasoning behind it.",
-        "team": "Understanding the reasons, asking questions and raising objections early.",
-        "ai": "Structures the explanation, prepares communications and anticipates likely questions.",
-        "judgement": "Whether the explanation is honest and complete, and whether people have understood it. AI cannot read the room.",
-        "wrong": "Explaining turns into selling a decision that was never open. Polished AI wording makes thin reasoning sound convincing.",
-        "example": "The CEO sets the same split and explains that retention gets more weight because of churn in the last two quarters. AI drafts the briefing note and a list of likely questions.",
+        "intro": "The leader decides and explains the reasoning, so that people understand the context.",
+        "ai_line": "AI could summarise the rationale or prepare supporting figures.",
+        "leader": "Decides the split and explains the reasoning.",
+        "team": "Asks questions and carries it out.",
+        "ai": "Summarises the rationale or prepares supporting figures.",
+        "judgement": "The leader owns the decision.",
+        "wrong": "Treating explanation as consultation.",
         "short_leader": "Decision and reasoning",
-        "short_team": "Understanding, questions",
-        "short_ai": "Explanations, communications, likely questions",
+        "short_team": "Questions, carrying out the work",
+        "short_ai": "Summaries, supporting figures",
     },
     {
-        "n": 3, "name": "Consult", "line": "You advise. I decide.",
-        "intro": "The leader invites recommendations, perspectives and alternative solutions before making the final decision.",
-        "ai_line": "AI can support research, data analysis, scenario development and the challenging of assumptions.",
-        "leader": "The final decision, and telling people what was decided and why.",
-        "team": "Recommendations, alternatives and the risks they can see.",
-        "ai": "Supports research, data analysis and scenarios, and challenges assumptions.",
-        "judgement": "Weighing the advice and deciding whose perspective carries the most weight. Analysis does not replace experience.",
-        "wrong": "Consultation as theatre when the decision is already made. A confident AI recommendation anchors everyone before they have thought for themselves.",
-        "example": "The CEO asks the Head of Marketing for a recommended split with two alternatives. AI analyses past channel performance and tests the assumptions. The CEO decides and explains.",
+        "n": 3, "name": "Consult", "line": "I ask for your views, then decide.",
+        "intro": "The leader asks for options and views, then makes the final decision.",
+        "ai_line": "AI could compare scenarios and test assumptions.",
+        "leader": "Asks for options and makes the final decision.",
+        "team": "Researches and recommends a split.",
+        "ai": "Compares scenarios and tests assumptions.",
+        "judgement": "The leader weighs the trade-offs.",
+        "wrong": "Asking for views after the decision is already settled.",
         "short_leader": "Final decision",
-        "short_team": "Recommendations, alternatives",
-        "short_ai": "Research, analysis, scenarios, challenge",
+        "short_team": "Research, recommendation",
+        "short_ai": "Scenarios, tested assumptions",
     },
     {
         "n": 4, "name": "Co-decide", "line": "We decide together.",
-        "intro": "The leader and team member jointly evaluate alternatives and agree on a decision.",
-        "ai_line": "AI can help compare strategic options, model scenarios, identify risks and stress-test assumptions.",
-        "leader": "Agreeing the criteria and the date, and the right to break a tie, stated in advance.",
-        "team": "Preparing the options, joining the decision and carrying out what is agreed.",
-        "ai": "Compares options, models scenarios, identifies risks and stress-tests assumptions.",
-        "judgement": "Values, trade-offs and trust. Anything that needs real agreement between people.",
-        "wrong": "Nobody knows who breaks a tie, so the decision drifts. Scenario models are treated as neutral when they carry hidden assumptions.",
-        "example": "The CEO and the Head of Marketing work through three scenarios together and agree the split. AI builds the scenarios and shows where each one is exposed.",
-        "short_leader": "Criteria, date, tie-break",
-        "short_team": "Joint decision, execution",
-        "short_ai": "Compare options, model scenarios, test risks",
+        "intro": "The leader and the team member decide together and agree in advance how disagreements are resolved.",
+        "ai_line": "AI could compare options and model risks.",
+        "leader": "Agrees the allocation together with the colleague and defines how disagreements are resolved.",
+        "team": "Agrees the allocation together with the leader.",
+        "ai": "Compares options and models risks.",
+        "judgement": "Both discuss the trade-offs.",
+        "wrong": "Unclear authority when agreement cannot be reached.",
+        "short_leader": "Shared decision, tie-break rule",
+        "short_team": "Shared decision",
+        "short_ai": "Options compared, risks modelled",
     },
     {
-        "n": 5, "name": "Delegate", "line": "You decide and act within agreed boundaries.",
-        "intro": "Decision authority is transferred to the team member within explicitly agreed objectives, constraints and escalation rules.",
-        "ai_line": "AI can support autonomous workflows, monitor indicators, identify exceptions and prepare reporting.",
-        "leader": "The objective, the limits, the escalation rules and ultimate accountability.",
-        "team": "The decision and the action, inside the agreed limits.",
-        "ai": "Supports autonomous workflows, monitors indicators, identifies exceptions and prepares reporting.",
-        "judgement": "Exceptions, anything outside the limits and whether the limits themselves still make sense.",
-        "wrong": "Delegation without boundaries, which is abdication. Escalation rules nobody follows. AI monitoring that creates false comfort.",
-        "example": "The Head of Marketing sets and adjusts the split within the total budget and brand rules, reports monthly and escalates if variance passes an agreed threshold. AI tracks spend against targets and flags exceptions.",
-        "short_leader": "Objective, limits, accountability",
-        "short_team": "Decision and action within limits",
-        "short_ai": "Workflows, monitoring, exceptions, reporting",
+        "n": 5, "name": "Delegate", "line": "You decide within agreed limits.",
+        "intro": "The decision moves to the team member, within limits that are agreed in advance.",
+        "ai_line": "AI could track activity and flag exceptions.",
+        "leader": "Agrees the total budget, brand rules and escalation thresholds.",
+        "team": "Decides and adjusts the split within those limits.",
+        "ai": "Tracks spend and flags exceptions.",
+        "judgement": "The colleague decides within their authority. Exceptions are escalated.",
+        "wrong": "Taking back decisions simply because you would have made them differently.",
+        "short_leader": "Limits, escalation, accountability",
+        "short_team": "Decision within limits",
+        "short_ai": "Tracking, flagged exceptions",
     },
 ]
 
+LEVELS_NOTE = "All examples are illustrative. AI uses shown are possibilities, not automatic entitlements attached to each human level."
+
 LADDER = [
-    {"n": 1, "name": "Assist", "line": "AI performs a clearly defined task.",
+    {"n": 1, "name": "Assist", "line": "AI helps with part of the work.",
      "oversight": "A person checks the result before it is used.",
      "example": "Tidying meeting notes or summarising a long supplier contract into key dates."},
-    {"n": 2, "name": "Draft", "line": "AI prepares an output for human review.",
-     "oversight": "A person reviews every draft against the source before it leaves the team.",
+    {"n": 2, "name": "Draft", "line": "AI prepares a proposed deliverable.",
+     "oversight": "A person approves the draft against the source before it leaves the team.",
      "example": "A first draft of the quarterly board update from the finance and sales numbers."},
-    {"n": 3, "name": "Recommend", "line": "AI evaluates alternatives and recommends a course of action.",
-     "oversight": "A person tests the recommendation against the data and one alternative, then decides and records the reasons.",
+    {"n": 3, "name": "Recommend", "line": "AI compares options.",
+     "oversight": "A person makes the decision, tests the recommendation against the data and records the reasons.",
      "example": "Comparing three pricing options and recommending one, with the trade-offs shown."},
-    {"n": 4, "name": "Execute with approval", "line": "AI prepares or executes an action following human authorisation.",
-     "oversight": "A named approver authorises each action. The approval is recorded and the approver can stop it.",
+    {"n": 4, "name": "Act with approval", "line": "AI acts only after a person authorises the action.",
+     "oversight": "A named person approves each specific action. The approval is recorded and the approver can stop it.",
      "example": "AI prepares a supplier payment run. The finance lead approves it before anything is released."},
-    {"n": 5, "name": "Execute within boundaries", "line": "AI performs authorised workflows within defined permissions, monitoring and escalation rules.",
-     "oversight": "A named owner sets the permissions, monitors on a fixed cycle, samples the logs and can stop the workflow at any time.",
-     "example": "Tagging support tickets, sending standard replies and escalating anything unusual."},
+    {"n": 5, "name": "Act within agreed limits", "line": "AI acts independently within permissions. People monitor and intervene.",
+     "oversight": "A named owner sets the permissions, monitors regularly, samples the logs and can stop the workflow at any time.",
+     "example": "Sending approved standard replies and escalating anything unusual."},
 ]
 
+LADDER_INTRO = ("How much freedom should AI have to act? This is a separate decision from how much authority you give a colleague. "
+                "A finance director may have full authority over a responsibility whilst AI only prepares a draft.")
+LADDER_HOW = ("Consider the consequences of errors, reversibility, proven reliability, confidentiality, legal requirements, "
+              "permissions and the ability to monitor and stop the system.")
+LADDER_RULE = "The more freedom we give AI to act, the clearer its limits need to be."
+LADDER_STATUS = ("This is a proposed practical Kuma Partners framework, not a scientifically validated assessment. "
+                 "Where AI use is not appropriate, choose no AI.")
+
 LADDER_FACTORS = [
-    ("Consequences of errors", "The more an error costs, the lower the rung."),
+    ("Consequences of errors", "The more an error costs, the lower the level."),
     ("Reversibility", "If an action cannot be undone, keep a human approval in front of it."),
-    ("Reliability", "Test the system on your own cases. Move up only when results hold up."),
-    ("Confidentiality", "Confidential or personal data limits which tools and rungs are acceptable."),
-    ("Regulatory requirements", "Regulated activities and decisions about people need human review and a compliance check."),
-    ("Ability to monitor", "If you cannot see what the system does, it should not act on its own."),
+    ("Proven reliability", "Test the system on your own cases. Move up only when results hold up."),
+    ("Confidentiality", "Confidential or personal data limits which tools and levels are acceptable."),
+    ("Legal requirements", "Regulated activities and decisions about people need human review and a compliance check."),
+    ("Permissions", "Give AI only the access it needs for the task."),
+    ("Ability to monitor and stop", "If you cannot see what the system does or stop it, it should not act on its own."),
+]
+
+LOOP_STEPS = [
+    ("An unclear request", "The outcome, authority or limits are left implicit."),
+    ("Different interpretations", "The colleague makes assumptions or waits for guidance."),
+    ("Disappointment", "The result differs from what the leader expected."),
+    ("More control", "The leader takes decisions back. The colleague waits."),
+]
+LOOP_BREAK = "Break the loop: agree the outcome, check understanding, give authority and review together."
+LOOP_CAPTION = ("The delegation loop: unclear expectations can lead to rework and greater dependence on the leader. "
+                "A better conversation can interrupt the pattern.")
+LOOP_NOTE = "A proposed coaching model, not a validated causal model. Not every failure follows this pattern."
+
+PROMPTS = [
+    ("Purpose", "Did I explain why this matters?"),
+    ("Outcome", "Did we agree what success looks like?"),
+    ("Authority", "Did I make clear what they can decide?"),
+    ("Support", "Do they have the time, skills and information?"),
+    ("Understanding", "Did I ask them to explain their understanding in their own words?"),
+    ("Trust", "Can they challenge the brief or tell me something is going wrong?"),
+]
+
+WORKSHOP = [
+    ("0 to 10 min", "A delegation that did not work", "Individually, identify a recent delegation that did not work. What was unclear, what authority was missing and what support was available?"),
+    ("10 to 20 min", "Request and understanding", "In pairs, compare the original request with what the recipient understood. Avoid naming or blaming absent colleagues."),
+    ("20 to 30 min", "The two frameworks", "Introduce the five human levels and the separate AI ladder."),
+    ("30 to 45 min", "Choose a real responsibility", "Choose one real responsibility per pair. Agree the appropriate human and AI levels using the decision tool."),
+    ("45 to 55 min", "Agreement and conversation", "Complete the delegation agreement and practise the conversation."),
+    ("55 to 60 min", "Commitments", "Each participant names one conversation they will hold and agrees a review date."),
+]
+WORKSHOP_NOTE = ("Do not treat clarity as the only cause of underperformance. Explore capability, resources, conflicting priorities and "
+                 "organisational constraints. The aim is to change a real working arrangement, not to label people.")
+
+AGREEMENT_FIELDS = [
+    "Responsibility", "Why it matters", "Agreed outcome and deadline", "Success indicators", "Named decision-maker",
+    "Human delegation level", "Decisions retained by the leader", "Decisions transferred", "Resources and support",
+    "AI level, or no AI", "Approved tools and data", "Actions requiring approval", "Escalation triggers", "Review date",
+    "The colleague's understanding, in their own words", "Unresolved questions", "Agreement by both parties",
 ]
 
 PRINCIPLES = [
-    "The right level depends on the responsibility, not on the person. The same executive can sit at different levels for different responsibilities.",
-    "Level 5 is not automatically the best level. Aim for appropriate autonomy.",
-    "Decision authority, execution responsibility and ultimate accountability are three different things.",
-    "AI can accelerate analysis and execution. It does not remove human accountability.",
+    "The right level depends on the responsibility, not on the person.",
+    "Level 5 is not automatically the best level.",
+    "Decision authority, responsibility for carrying out the work and ultimate accountability are three different things.",
+    "AI can accelerate analysis and action. It does not remove human accountability.",
 ]

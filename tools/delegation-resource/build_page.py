@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content import LEVELS, LADDER, LADDER_FACTORS, PRINCIPLES, URL, TITLE  # noqa: E402
+from content import (LEVELS, LADDER, LADDER_FACTORS, LEVELS_NOTE, LADDER_INTRO, LADDER_HOW, LADDER_RULE, LADDER_STATUS,  # noqa: E402
+                     LOOP_STEPS, LOOP_BREAK, LOOP_CAPTION, LOOP_NOTE, PROMPTS, URL, TITLE)
 from art import hero_svg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,7 +26,7 @@ MODIFIED = "2026-12-11"
 SLUG = "five-levels-of-delegation"
 OG = "https://www.kuma.partners/assets/og-five-levels-of-delegation.jpg"
 URL_BASE = "https://www.kuma.partners"
-DESC = ("The five levels of delegation, from Direct to Delegate, and where AI fits at each. Free decision tool, AI Delegation Ladder, agreement and team workshop.")
+DESC = ("Learn who should make decisions, where AI can help and how to delegate effectively. Explore five levels, a decision tool and free leadership resources.")
 SEO_TITLE = "Five Levels of Delegation in the Age of AI | Kuma Partners"
 
 
@@ -58,6 +59,9 @@ FILES = {
     "agr": "executive-delegation-agreement-a4.pdf",
     "ws": "leadership-team-workshop-guide-a4.pdf",
     "zip": "five-levels-of-delegation-resource-pack.zip",
+    "loop_pdf": "delegation-communication-loop-kuma-partners.pdf",
+    "loop_png": "delegation-communication-loop-kuma-partners.png",
+    "loop_svg": "delegation-communication-loop-kuma-partners.svg",
     "qr_png": "five-levels-of-delegation-qr-code.png",
     "qr_svg": "five-levels-of-delegation-qr-code.svg",
 }
@@ -66,23 +70,27 @@ P = "/assets/resources/five-levels-of-delegation/"
 # ------------------------------------------------------------------ FAQ
 FAQ = [
     ("What are the five levels of delegation?",
-     "Direct (I decide, you execute), Explain (I decide and explain why), Consult (you advise, I decide), Co-decide (we decide together) and Delegate (you decide and act within agreed boundaries). The levels describe how much decision authority moves from the leader to the team member."),
-    ("What is the difference between delegating a task and delegating decision authority?",
-     "A task is work someone carries out. Decision authority is the right to choose how the work is done and what is done next. Many leaders hand over tasks but keep every decision, which is why they still become the bottleneck."),
-    ("Is Level 5 always the best level?",
-     "No. The aim is appropriate autonomy, not maximum autonomy. A high-risk, hard-to-reverse or poorly defined decision often belongs at a lower level, whatever the person's seniority."),
-    ("How do I choose the right delegation level?",
-     "Look at the specific responsibility. Consider the person's competence and experience for it, how clear the expected outcome is, the cost of a wrong decision, whether it can be reversed and any confidentiality or regulatory limits. The decision tool on this page applies these questions with transparent rules."),
-    ("Does the right level depend on the person?",
-     "It depends on the person and the responsibility together. The same executive can be at Level 5 for one responsibility and Level 3 for another. Avoid labelling people permanently as beginners or experts."),
-    ("Can I delegate decisions to AI?",
-     "You can delegate parts of the work to AI, and in low-risk, reversible and well-monitored cases you can let it act within defined boundaries. Decisions about people, money and regulated activities need human review. The AI Delegation Ladder on this page shows five degrees of AI autonomy."),
+     "Direct, Explain, Consult, Co-decide and Delegate. They describe who makes a decision and how others participate."),
+    ("What is the difference between delegating a task and delegating a decision?",
+     "A task transfers work. Delegating a decision also transfers authority within agreed limits."),
+    ("How do I choose the right level?",
+     "Consider the outcome, the person's experience, available support and the consequences of mistakes."),
+    ("Is Level 5 always best?",
+     "No. The appropriate level depends on the responsibility and circumstances."),
+    ("Why do leaders struggle to delegate?",
+     "They may fear losing control, feel responsible for the outcome or find it quicker to decide themselves. Unclear requests and limited trust can also get in the way."),
+    ("How can AI help?",
+     "AI can assist, draft, recommend or carry out permitted actions, depending on risk and safeguards."),
+    ("What should I delegate to AI?",
+     "Start with well-defined work where results can be checked. Increase freedom to act only when reliability, permissions and oversight justify it."),
+    ("Can AI make decisions independently?",
+     "It can carry out permitted actions within defined limits where appropriate. Some decisions require human involvement or are legally restricted. People remain accountable."),
     ("Who is accountable when AI is involved?",
-     "A human is. Delegating a responsibility to a person and that person using AI are two separate decisions, and the leader who delegates stays ultimately accountable. AI can accelerate analysis and execution. It does not remove human accountability."),
-    ("Which decisions should not be left to AI without human review?",
-     "Recruitment, employee evaluation, financial commitments and regulated activities, among others. Keep a named person responsible, apply the relevant data protection and compliance checks and be able to explain and reverse the outcome."),
-    ("Where does the framework come from?",
-     "Decision-authority continuums have a long history in leadership thinking, including Tannenbaum and Schmidt and Delegation Poker. The five-level formulation, the AI contribution at each level and the AI Delegation Ladder are the Kuma Partners adaptation. We do not attribute them to those sources."),
+     "The organisation and designated people remain responsible for their decisions and use of AI. A tool cannot take on human accountability."),
+    ("How can I introduce this to my leadership team?",
+     "Choose a real decision, discuss who currently makes it, agree the human and AI levels and record the arrangement. Use the free workshop guide."),
+    ("Where do the frameworks come from?",
+     "The human model is a Kuma Partners adaptation of established approaches to decision-making authority, including Tannenbaum and Schmidt and Management 3.0. The AI ladder is a proposed Kuma Partners framework."),
 ]
 
 # ------------------------------------------------------------------ pieces
@@ -98,12 +106,11 @@ def level_panels():
      <p>{esc(L["intro"])}</p>
     </div>
     <div class="fd-grid3">
-     <div class="fd-box"><h4>What the leader owns</h4><p>{esc(L["leader"])}</p></div>
-     <div class="fd-box"><h4>What the team member owns</h4><p>{esc(L["team"])}</p></div>
-     <div class="fd-box fd-ai"><h4>How AI can contribute</h4><p>{esc(L["ai"])}</p></div>
-     <div class="fd-box"><h4>Where human judgement stays</h4><p>{esc(L["judgement"])}</p></div>
-     <div class="fd-box fd-warn"><h4>What can go wrong</h4><p>{esc(L["wrong"])}</p></div>
-     <div class="fd-box fd-ex"><h4>Example: the quarterly marketing budget</h4><p>{esc(L["example"])}</p></div>
+     <div class="fd-box"><h4>The leader's role</h4><p>{esc(L["leader"])}</p></div>
+     <div class="fd-box"><h4>The team member's role</h4><p>{esc(L["team"])}</p></div>
+     <div class="fd-box fd-ai"><h4>Where AI could help</h4><p>{esc(L["ai"])}</p></div>
+     <div class="fd-box"><h4>Where human judgement matters</h4><p>{esc(L["judgement"])}</p></div>
+     <div class="fd-box fd-warn"><h4>What to avoid</h4><p>{esc(L["wrong"])}</p></div>
     </div>
    </div>''')
     return "".join(out)
@@ -118,21 +125,8 @@ def level_tabs():
     return "".join(out)
 
 
-def authority_diagram():
-    cols = []
-    team = ["Executes", "Understands and asks", "Advises", "Decides jointly", "Decides within limits"]
-    for L, t in zip(LEVELS, team):
-        n = L["n"]
-        steps = "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(5))
-        cols.append(f'''
-    <li class="fd-col">
-     <p class="fd-lv">Level {n}</p>
-     <h3>{esc(L["name"])}</h3>
-     <div class="fd-meter" aria-hidden="true">{steps}</div>
-     <p class="fd-team"><span class="fd-k">Team member</span>{esc(t)}</p>
-     <p class="fd-aic"><span class="fd-k">AI can</span>{esc(L["short_ai"])}</p>
-    </li>''')
-    return "".join(cols)
+def level_overview():
+    return "".join(f'<li class="fd-ov"><span class="fd-ovn" aria-hidden="true">{L["n"]}</span><div><h3>{esc(L["name"])}</h3><p>{esc(L["line"])}</p></div></li>' for L in LEVELS)
 
 
 def ladder_rungs():
@@ -146,7 +140,7 @@ def ladder_rungs():
       <h3>{esc(L["name"])}</h3>
       <p class="fd-rl">{esc(L["line"])}</p>
       <h4>Human oversight</h4><p>{esc(L["oversight"])}</p>
-      <h4>Business example</h4><p>{esc(L["example"])}</p>
+      <h4>Example</h4><p>{esc(L["example"])}</p>
      </div>
     </li>''')
     return "".join(out)
@@ -157,62 +151,68 @@ def ladder_factors():
 
 
 EXAMPLES = [
-    ("Strategic planning", "Level 3, Consult", "Recommend",
-     "The CEO asks the leadership team for options and decides after hearing every view. AI prepares market summaries, builds scenarios and challenges the assumptions in the plan.",
-     "Choosing the strategy and the trade-offs. These are leadership judgements.",
-     "Asking AI to write the strategy and adopting it because it reads well."),
-    ("Financial reporting", "Level 5, Delegate", "Draft",
-     "The finance lead owns the monthly close within agreed limits and escalates exceptions. AI drafts the variance commentary and flags unusual entries.",
-     "Signing off the numbers. The finance lead stays accountable for what is reported.",
-     "AI posting entries or sending figures to investors with nobody reviewing them."),
-    ("Recruitment", "Level 4, Co-decide", "Assist",
-     "The CEO and hiring manager agree the shortlist and the hire together. AI helps draft the role description, schedule interviews and tidy notes.",
-     "Judging people. Hiring decisions stay with accountable humans and need a compliance check.",
-     "AI screening candidates out or ranking people with no human review. Recruitment systems can fall into the high-risk category of the EU AI Act, so check your use."),
-    ("Customer operations", "Level 5, Delegate", "Execute within boundaries",
-     "The support lead decides how to handle cases within a refund limit and escalation rules. AI sorts tickets, sends standard replies and flags unusual cases.",
-     "Complaints, exceptions and goodwill decisions.",
-     "AI promising refunds or contract changes with no limit and no escalation route."),
-    ("Cross-functional project", "Level 4, Co-decide", "Draft",
-     "The project lead and the functional heads agree priorities together. AI drafts status summaries, keeps the risk log and prepares meeting notes.",
-     "Resolving conflicts between functions and choosing what gives way.",
-     "AI re-prioritising other teams' work without the owners agreeing."),
+    ("Strategic planning", 3, 3,
+     "The CEO asks the team to explore new markets. AI compares market information and scenarios. The CEO decides after discussion.",
+     "Adopting a strategy simply because AI presents it convincingly."),
+    ("Financial reporting", 5, 2,
+     "The finance lead manages the monthly close within agreed limits. AI drafts commentary and flags unusual entries for review. The finance lead signs off the figures.",
+     "Unreviewed postings or investor communications."),
+    ("Customer operations", 5, 5,
+     "The support lead sets permitted replies and escalation rules. An approved, tested AI system handles routine replies within those rules. People deal with complaints and exceptions.",
+     "Unbounded refunds or contract changes."),
+    ("Recruitment", 4, 2,
+     "The CEO and hiring manager agree the hire. AI drafts a job description for review. People make hiring decisions.",
+     "Unreviewed automated screening. Check applicable employment, data protection and AI rules."),
+    ("Cross-functional project", 4, 2,
+     "The project lead and department heads agree priorities. AI drafts progress summaries. People resolve conflicts.",
+     "AI changing another team's priorities without authority."),
 ]
 
 
-def examples_rows():
-    out = []
-    for name, lvl, ai, how, human, bad in EXAMPLES:
-        out.append(f'''
+def example_card(name, h, a, how, avoid):
+    return f'''
     <li class="fd-exrow">
      <h3>{esc(name)}</h3>
-     <p class="fd-exlv"><span>{esc(lvl)}</span><span>AI: {esc(ai)}</span></p>
-     <h4>How it works</h4><p>{esc(how)}</p>
-     <h4>Where human judgement stays</h4><p>{esc(human)}</p>
-     <h4>Inappropriate version</h4><p class="fd-badp">{esc(bad)}</p>
-    </li>''')
-    return "".join(out)
+     <p class="fd-exlv"><span>Human {h} · {esc(LEVELS[h - 1]["name"])}</span><span>AI {a} · {esc(LADDER[a - 1]["name"])}</span></p>
+     <p>{esc(how)}</p>
+     <p class="fd-avoid"><strong>Avoid:</strong> {esc(avoid)}</p>
+    </li>'''
 
 
+GOV_SHORT = [
+    "Keep people accountable.",
+    "Protect confidential and personal information.",
+    "Give AI only the access it needs.",
+    "Verify its work and monitor its actions.",
+    "Know when to intervene and stop it.",
+]
 GOV = [
-    ("Human accountability", "A named person owns every delegated responsibility and every AI use. Accountability cannot be delegated to a tool."),
-    ("Confidentiality and data protection", "Decide which information may enter which tool. Use approved tools. Keep confidential and personal data out of tools nobody has assessed."),
-    ("GDPR considerations", "Where personal data is involved, check the lawful basis, data minimisation and the rules on solely automated decisions with significant effects on people (Article 22). Ask your data protection officer or adviser."),
-    ("EU AI Act", "Check whether your use falls under the high-risk rules, for example some employment uses. Organisations that use AI systems also have AI literacy duties under Article 4, and high-risk systems need effective human oversight (Article 14). This page is not legal advice."),
-    ("Access permissions", "Give AI the least access it needs. Separate read, draft and act permissions, and review them on a schedule."),
-    ("Reliability and verification", "Test AI on your own cases before relying on it. Check outputs against sources, especially numbers and quotations."),
-    ("Bias and discrimination", "Look for unequal outcomes between groups, particularly in decisions about people. Keep a human able to explain and change the result."),
-    ("Monitoring and auditability", "Keep records of what AI did, who approved it and what changed. Sample them on a fixed cycle."),
-    ("Escalation and human intervention", "Agree in advance when AI output must go to a person, who that person is and how the workflow is stopped."),
+    ("Use approved tools", "Decide which tools are approved and which information may enter them. Keep confidential and personal data out of tools nobody has assessed."),
+    ("Lawful basis and data minimisation", "Where personal data is involved, assess the lawful basis and use only the data the task needs."),
+    ("Automated decisions about people", "Check Article 22 of the GDPR where it applies, which limits decisions based solely on automated processing that significantly affect people. Ask your data protection officer or adviser."),
+    ("EU AI Act", "Check how your use is classified, what AI literacy measures you need and what human oversight applies. The Act was amended in 2026 and some application dates changed, so check the current timetable."),
+    ("Reliability and unequal outcomes", "Test AI on your own cases before relying on it. Check outputs against sources and look for unequal outcomes between groups."),
+    ("Records and approvals", "Record who approved what, what AI did and what changed. Sample the records regularly."),
+    ("Intervention and stopping", "Agree in advance when AI output must go to a person, who that person is and how the workflow is stopped."),
 ]
 
 SOURCES = [
     ("Tannenbaum and Schmidt, How to Choose a Leadership Pattern", "Harvard Business Review. First published 1958, reprinted as an HBR Classic.", "https://store.hbr.org/product/how-to-choose-a-leadership-pattern-hbr-classic/73311?searchid=0"),
     ("Management 3.0, Delegation Poker", "Seven levels of delegation: Tell, Sell, Consult, Agree, Advise, Inquire and Delegate.", "https://management30.com/product/delegation-poker"),
-    ("Regulation (EU) 2024/1689, the AI Act", "Official text on EUR-Lex.", "https://eur-lex.europa.eu/eli/reg/2024/1689/en"),
+    ("Regulation (EU) 2024/1689, the AI Act", "Official text on EUR-Lex. Amended in 2026, so check the current consolidated version.", "https://eur-lex.europa.eu/eli/reg/2024/1689/en"),
     ("AI Act, Article 14: human oversight", "European Commission AI Act Service Desk.", "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14"),
     ("AI literacy, questions and answers (Article 4)", "European Commission.", "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"),
+    ("EU AI Omnibus enters into force, amending the AI Act", "White & Case summary of the July 2026 amendments.", "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act"),
     ("GDPR, Article 22: automated individual decision-making", "Text of Regulation (EU) 2016/679 as adopted.", "https://www.legislation.gov.uk/eur/2016/679/article/22/adopted"),
+]
+
+REFS = [
+    ("Tubre, T. C. and Collins, J. M. (2000). Jackson and Schuler (1985) Revisited: A Meta-Analysis of the Relationships Between Role Ambiguity, Role Conflict, and Job Performance. Journal of Management, 26(1), 155-169.",
+     "https://doi.org/10.1177/014920630002600104"),
+    ("Edmondson, A. (1999). Psychological Safety and Learning Behavior in Work Teams. Administrative Science Quarterly, 44(2), 350-383.",
+     "https://doi.org/10.2307/2666999"),
+    ("Google, The five dynamics of effective teams.",
+     "https://business.google.com/en-all/think/future-of-marketing/five-dynamics-effective-team/"),
 ]
 
 
@@ -231,45 +231,78 @@ def dl_card(title, text, thumb, links, meta):
 
 
 INFO = [
-    {"key": "inf", "web": "five-levels-of-delegation-infographic-web.webp", "name": "Five Levels of Delegation in the Age of AI: infographic",
-     "alt": "Infographic of the five levels of delegation as an isometric staircase: Level 1 Direct, Level 2 Explain, Level 3 Consult, Level 4 Co-decide and Level 5 Delegate, with what the leader owns, what the team member owns and how AI can help at each level. Kuma Partners, www.kuma.partners.",
-     "caption": "The five levels of delegation, from Direct to Delegate, with the AI contribution at each level. Level 5 is the most autonomy, not the default target.",
-     "text": "Each step moves decision authority from the leader to the team member. At every level the leader stays accountable and AI supports the work without owning the decision.",
-     "pdf": "inf_pdf", "png": "inf_png", "svg": "inf_svg"},
-    {"key": "lad", "web": "ai-delegation-ladder-infographic-web.webp", "name": "The AI Delegation Ladder: infographic",
-     "alt": "Infographic of the AI Delegation Ladder with five rungs: Assist, Draft, Recommend, Execute with approval and Execute within boundaries, showing the human oversight and a business example for each rung. Kuma Partners, www.kuma.partners.",
-     "caption": "The AI Delegation Ladder: five levels of AI autonomy and the human oversight each one needs. A proposed Kuma Partners framework.",
-     "text": "The rung depends on the consequence of an error, reversibility, reliability, confidentiality and your ability to monitor the system. More AI autonomy needs more control, not less.",
-     "pdf": "lad_pdf", "png": "lad_png", "svg": "lad_svg"},
+    {"key": "inf", "web": "five-levels-of-delegation-infographic-web.webp", "name": "Five Levels of Delegation",
+     "purpose": "Understand who makes which decisions",
+     "alt": "Infographic of the five levels of delegation as an isometric staircase: Level 1 Direct, Level 2 Explain, Level 3 Consult, Level 4 Co-decide and Level 5 Delegate, with the leader's role, the team member's role and where AI could help at each level. Kuma Partners, www.kuma.partners.",
+     "caption": "The five levels of delegation, from Direct to Delegate, with where AI could help at each level.",
+     "text": "Each step moves decision authority from the leader to the team member. At every level the leader stays accountable.",
+     "pdf": "inf_pdf", "png": "inf_png", "svg": "inf_svg", "pdfl": "PDF, A3", "w": 1188, "h": 1680, "pw": 3564, "ph": 5040, "cls": "tall"},
+    {"key": "lad", "web": "ai-delegation-ladder-infographic-web.webp", "name": "AI Delegation Ladder",
+     "purpose": "Agree how much freedom AI should have to act",
+     "alt": "Infographic of the AI Delegation Ladder with five levels: Assist, Draft, Recommend, Act with approval and Act within agreed limits, showing the human oversight and an example for each level. Kuma Partners, www.kuma.partners.",
+     "caption": "The AI Delegation Ladder: five levels of freedom for AI to act and the human oversight each one needs. A proposed Kuma Partners framework.",
+     "text": "Choose the level by the consequences of errors, reversibility, reliability, confidentiality, legal requirements, permissions and the ability to monitor and stop the system.",
+     "pdf": "lad_pdf", "png": "lad_png", "svg": "lad_svg", "pdfl": "PDF, A3", "w": 1188, "h": 1680, "pw": 3564, "ph": 5040, "cls": "tall"},
+    {"key": "loop", "web": "delegation-communication-loop-kuma-partners-web.webp", "name": "The delegation loop",
+     "purpose": "Spot how unclear expectations lead to more control",
+     "alt": "Diagram of the delegation loop: 1 An unclear request, 2 Different interpretations, 3 Disappointment and 4 More control, with an arrow back to step 1 and an exit to a better conversation: agree the outcome, check understanding, give authority and review together. Kuma Partners, www.kuma.partners.",
+     "caption": LOOP_CAPTION,
+     "text": LOOP_NOTE,
+     "pdf": "loop_pdf", "png": "loop_png", "svg": "loop_svg", "pdfl": "PDF, A4", "w": 1400, "h": 990, "pw": 4200, "ph": 2970, "cls": "wide"},
 ]
 CREDIT = "Kuma Partners, www.kuma.partners. Adapted from established decision-authority thinking; see the sources on this page."
+CREDIT_LOOP = "Kuma Partners, www.kuma.partners. A proposed coaching model, informed by the research note on this page."
+
+
+def dl_buttons(i):
+    return "".join(f'<a class="b b-s" href="{P}{FILES[k]}" download>{esc(lbl)} ({size(FILES[k])})</a>' for lbl, k in ((i["pdfl"], i["pdf"]), ("PNG", i["png"]), ("SVG", i["svg"])))
 
 
 def fig_card(i):
-    ls = "".join(f'<a class="b b-s" href="{P}{FILES[k]}" download>{esc(lbl)} ({size(FILES[k])})</a>' for lbl, k in (("PDF, A3", i["pdf"]), ("PNG", i["png"]), ("SVG", i["svg"])))
+    credit = CREDIT_LOOP if i["key"] == "loop" else CREDIT
     return f'''
-    <li class="fd-fig-li"><figure class="fd-fig">
-     <a href="{P}{FILES[i["png"]]}"><img src="{P}{i["web"]}" width="1188" height="1680" alt="{esc(i["alt"])}" loading="lazy" decoding="async"></a>
-     <figcaption><span class="fd-fig-t">{esc(i["name"])}</span> {esc(i["caption"])} <span class="fd-fig-s">{esc(i["text"])}</span> <span class="fd-fig-c">Source: {esc(CREDIT)}</span></figcaption>
-     <p class="fd-dl-b">{ls}</p>
+    <li class="fd-fig-li fd-fig-{i["cls"]}"><figure class="fd-fig">
+     <a href="{P}{FILES[i["png"]]}"><img src="{P}{i["web"]}" width="{i["w"]}" height="{i["h"]}" alt="{esc(i["alt"])}" loading="lazy" decoding="async"></a>
+     <figcaption><span class="fd-fig-t">{esc(i["name"])}</span> <span class="fd-fig-p">{esc(i["purpose"])}.</span> {esc(i["caption"])} <span class="fd-fig-s">{esc(i["text"])}</span> <span class="fd-fig-c">Source: {esc(credit)}</span></figcaption>
+     <p class="fd-dl-b">{dl_buttons(i)}</p>
     </figure></li>'''
+
+
+def quick_dl(i):
+    label = {"inf": "five levels infographic", "lad": "AI delegation ladder"}[i["key"]]
+    return f'<p class="fd-quick"><span>Download the {label}:</span> {dl_buttons(i)}</p>'
+
+
+def radios(name, opts):
+    return "".join(f'<label><input type="radio" name="{name}" value="{v}"> {esc(t)}</label>' for v, t in opts)
+
+
+def check_fs(name, legend):
+    return f'<fieldset class="fd-fs"><legend>{esc(legend)}</legend>{radios(name, [("yes", "Yes"), ("no", "No"), ("unknown", "Not sure")])}</fieldset>'
 
 
 def build():
     figs = "".join(fig_card(i) for i in INFO)
     dl = "".join([
-        dl_card("Executive Delegation Agreement", "A printable worksheet: responsibility, decision owner, level, boundaries, AI use, approvals, escalation, success indicators and review date.",
+        dl_card("Executive Delegation Agreement", "Turn a decision into a shared commitment. A printable worksheet with the human level, AI level, approvals, escalation triggers and review date. This is the blank version.",
                 "thumb-agreement.webp",
                 [(f"PDF, A4 ({size(FILES['agr'])})", FILES["agr"])],
                 f"A4 PDF, {pages(FILES['agr'])} pages"),
-        dl_card("Leadership Team Workshop", "A 60-minute facilitator's guide for executive teams, with timings, prompts and outputs.",
+        dl_card("Leadership Team Workshop", "Run a 60-minute delegation workshop. A facilitator's guide with timings, prompts and a commitments sheet.",
                 "thumb-workshop.webp",
                 [(f"PDF, A4 ({size(FILES['ws'])})", FILES["ws"])],
                 f"A4 PDF, {pages(FILES['ws'])} pages"),
     ])
     faq_items = "".join(f'<details class="fd-q"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)
+    gov_short = "".join(f"<li>{esc(t)}</li>" for t in GOV_SHORT)
     gov_items = "".join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for t, d in GOV)
     src_items = "".join(f'<li><a href="{u}" target="_blank" rel="noopener noreferrer">{esc(t)}</a><span> {esc(d)}</span></li>' for t, d, u in SOURCES)
+    ref_items = "".join(f'<li><a href="{u}" target="_blank" rel="noopener noreferrer">{esc(t)}</a></li>' for t, u in REFS)
+    examples_main = "".join(example_card(*e) for e in EXAMPLES[:3])
+    examples_more = "".join(example_card(*e) for e in EXAMPLES[3:])
+    loop_steps = "".join(f'<li><span class="fd-ls-n" aria-hidden="true">{n}</span><div><h4>{esc(t)}</h4><p>{esc(d)}</p></div></li>' for n, (t, d) in enumerate(LOOP_STEPS, 1))
+    prompts = "".join(f'<li><span class="fd-k">{esc(t)}</span><p>{esc(q)}</p></li>' for t, q in PROMPTS)
+    loop = INFO[2]
 
     schema = {
         "@context": "https://schema.org",
@@ -285,26 +318,27 @@ def build():
                 "mainEntityOfPage": URL,
                 "url": URL,
                 "image": [OG] + [URL_BASE + P + i["web"] for i in INFO],
-                "keywords": "five levels of delegation, levels of delegation, AI delegation framework, what to delegate to AI, delegation in leadership, AI delegation, executive delegation, decision-making authority, leadership autonomy, AI and leadership, organisational effectiveness",
-                "author": {"@type": "Person", "name": "Dr. Sven Mulfinger", "url": "https://www.kuma.partners/partners#sven-mulfinger", "jobTitle": "Founding Partner",
+                "keywords": "five levels of delegation, levels of delegation, AI delegation framework, what to delegate to AI, how to delegate effectively, delegation in leadership, AI delegation, executive delegation, decision-making authority, delegation loop, leadership autonomy",
+                "author": {"@type": "Person", "name": "Sven Mulfinger", "honorificPrefix": "Dr", "url": "https://www.kuma.partners/partners#sven-mulfinger", "jobTitle": "Founding Partner",
                            "worksFor": {"@type": "Organization", "name": "Kuma Partners", "url": "https://www.kuma.partners/"}},
                 "publisher": {"@type": "Organization", "name": "Kuma Partners", "url": "https://www.kuma.partners/",
                               "logo": {"@type": "ImageObject", "url": "https://www.kuma.partners/assets/logo-icon.png"}},
-                "disclaimer": "A practical decision aid and a Kuma Partners adaptation of established decision-authority thinking. Not a validated assessment and not legal advice.",
+                "citation": [{"@type": "ScholarlyArticle", "name": t, "url": u} for t, u in REFS[:2]],
+                "disclaimer": "A practical decision aid and a Kuma Partners adaptation of established decision-authority thinking. Not a validated assessment, not a compliance determination and not legal advice.",
                 "isPartOf": {"@type": "CollectionPage", "name": "Executive resources", "url": "https://www.kuma.partners/resources/"},
             },
             *[{
                 "@type": "ImageObject",
                 "@id": URL + "#image-" + i["key"],
-                "name": i["name"],
+                "name": i["name"] + ": " + ("diagram" if i["key"] == "loop" else "infographic"),
                 "caption": i["caption"],
                 "description": i["alt"],
                 "contentUrl": URL_BASE + P + FILES[i["png"]],
                 "url": URL_BASE + P + FILES[i["png"]],
                 "thumbnailUrl": URL_BASE + P + i["web"],
                 "encodingFormat": "image/png",
-                "width": 3564, "height": 5040,
-                "creditText": CREDIT,
+                "width": i["pw"], "height": i["ph"],
+                "creditText": CREDIT_LOOP if i["key"] == "loop" else CREDIT,
                 "creator": {"@type": "Organization", "name": "Kuma Partners", "url": "https://www.kuma.partners/"},
                 "copyrightHolder": {"@type": "Organization", "name": "Kuma Partners"},
                 "acquireLicensePage": URL,
@@ -373,14 +407,15 @@ def build():
    <div class="fd-hero-copy">
     <p class="ne-kicker">Kuma Partners Executive Resources</p>
     <h1 class="ne-h1" id="fd-h1">Five Levels of Delegation in the Age of AI</h1>
-    <p class="ne-sub">Building autonomous teams, making better decisions and creating executive capacity in an AI-enabled organisation.</p>
-    <p class="fd-question">If every important decision still needs your approval, are you building a business or becoming its bottleneck?</p>
-    <p class="lead">Delegation is not about handing out tasks. It is about transferring decision authority, developing people and creating the capacity to work on what needs your attention. AI adds a second question: whether a piece of work goes to a person, to an AI-enabled workflow or to both.</p>
+    <p class="ne-sub">Build a team that can think, decide and act without everything coming back to you.</p>
+    <p class="fd-question">What should you delegate to your people, and what should you delegate to AI?</p>
+    <p class="lead">A practical guide for founders, CEOs and leadership teams, with business examples, an interactive decision tool and free resources for your next leadership meeting.</p>
     <p class="fd-cta">
-     <a class="b b-p" href="#five-levels">Explore the five levels</a>
-     <a class="b b-s" href="#decision-tool">Assess your delegation approach</a>
+     <a class="b b-p" href="#decision-tool">Assess a delegation decision</a>
+     <a class="b b-s" href="#five-levels">Explore the five levels</a>
+     <a class="fd-tl-link" href="#downloads">Download the infographics</a>
     </p>
-    <p class="ne-by">Curated by Dr. Sven Mulfinger · Kuma Partners · Updated 11 December 2026</p>
+    <p class="ne-by">Developed by Dr Sven Mulfinger · Kuma Partners · Updated 11 December 2026</p>
    </div>
    <div class="fd-hero-art" aria-hidden="true">{hero_svg()}</div>
   </div>
@@ -389,25 +424,69 @@ def build():
 
 <nav class="fd-subnav" aria-label="On this page">
  <div class="fd-subnav-in">
-  <a href="#why">Why it matters</a><a href="#five-levels">Five levels</a><a href="#ai-ladder">AI ladder</a><a href="#decision-tool">Decision tool</a><a href="#calculator">Calculator</a><a href="#examples">Examples</a><a href="#stop-delegate-automate">With Necessary Endings</a><a href="#governance">Governance</a><a href="#downloads">Downloads</a><a href="#faq">FAQ</a>
+  <a href="#five-levels">Five levels</a><a href="#ai-ladder">AI delegation</a><a href="#examples">Examples</a><a href="#decision-tool">Decision tool</a><a href="#downloads">Downloads</a><a href="#faq">FAQ</a>
  </div>
 </nav>
 
-<section class="st st-white" id="why" aria-labelledby="why-h">
+<section class="st st-white" id="make-time" aria-labelledby="mt-h">
  <div class="st-in">
+  <h2 class="h2s" id="mt-h">Make more time for the work that matters</h2>
+  <p class="lead">Before deciding how to delegate a responsibility, ask whether it still needs doing at all.</p>
+  <ol class="fd-sda">
+   <li><p class="fd-lv">Stop</p><h3>Does this still need doing?</h3><p>Not everything deserves a more efficient way of being done. <a href="/resources/necessary-endings/">Read Necessary Endings <span aria-hidden="true">→</span></a></p></li>
+   <li><p class="fd-lv">Delegate</p><h3>Who should decide?</h3><p>Give people the authority they need, not just more work.</p></li>
+   <li><p class="fd-lv">Use AI</p><h3>Where could AI help?</h3><p>Use AI where it improves the work without weakening human judgement.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="st st-cream" id="leadership" aria-labelledby="ld-h">
+ <div class="st-in">
+  <p class="fd-lv">What if the problem is how you delegate?</p>
+  <h2 class="h2s fd-wide-h" id="ld-h">Before questioning someone's ability to deliver, have you questioned your ability to delegate?</h2>
   <div class="prose">
-   <h2 class="h2s" id="why-h">Delegation is a transfer of authority, not a list of tasks</h2>
-   <p>Most leaders delegate work and keep the decisions. The team executes, then waits for approval. Speed drops, good people stop thinking for themselves and the leader becomes the place where everything queues.</p>
-   <p>Delegating well means deciding, for each responsibility, how much of the decision moves to someone else. It develops people, creates organisational capacity and frees the leader for the work only the leader can do.</p>
+   <p>When work comes back differently from what we expected, it is tempting to conclude that the person lacked initiative, judgement or competence. Sometimes that is true. But before drawing that conclusion, we should examine the conditions we created.</p>
+   <p>Did we explain why the work matters? Did we agree what a good result looks like? Did we give the person the authority, information and time to deliver? Did we make it safe to ask questions or challenge our assumptions?</p>
+   <p>A request that seems perfectly clear to the person making it may mean something quite different to the person receiving it. And if we repeatedly take decisions back, we teach people to wait for our approval.</p>
+   <p>AI brings this into sharp focus. An unclear brief can produce a polished but unsuitable answer. The same discipline of clarifying purpose, context and limits helps when working with people, although people are not tools: they bring judgement, experience and their own perspectives.</p>
   </div>
-  <div class="fd-three">
-   <div class="card"><h3>Decision authority</h3><p>Who has the right to choose. This is what the five levels describe.</p></div>
-   <div class="card"><h3>Execution responsibility</h3><p>Who carries the work out. It can sit with a different person from the one who decides.</p></div>
-   <div class="card"><h3>Ultimate accountability</h3><p>Who answers for the result. It stays with the leader who delegates, and with the organisation, at every level.</p></div>
+  <p class="fd-note fd-first">The first step towards better delegation may be changing how we lead.</p>
+
+  <div class="fd-evidence" id="research-note">
+   <h3 class="h3s">Evidence, not blame</h3>
+   <p>Research links unclear roles with poorer job performance. Research on psychological safety also links a climate where people can speak up with team learning. Neither finding proves that managers are usually at fault. Both give leaders a reason to examine clarity and the conditions for speaking up before attributing failure to an individual.</p>
+   <blockquote class="fd-quote"><p>"a shared belief held by members of a team that the team is safe for interpersonal risk taking"</p><footer>Amy Edmondson, defining team psychological safety (<a href="https://doi.org/10.2307/2666999" target="_blank" rel="noopener noreferrer">Administrative Science Quarterly, 1999</a>)</footer></blockquote>
+   <div class="fd-rnote">
+    <h4>Why clarity and trust matter</h4>
+    <p>A meta-analysis by Tubre and Collins (2000) found a negative association between role ambiguity and job performance. Edmondson's study of 51 work teams (1999) found that psychological safety was associated with learning behaviour. Google's internal team research also identified clear goals, roles and plans as important features of effective teams. These findings support a practical question for leaders: have we made expectations clear and made it possible for people to speak up?</p>
+    <ul class="fd-src fd-refs">{ref_items}</ul>
+   </div>
   </div>
-  <div class="inset">
-   <p>AI adds a second delegation decision. A leader can delegate a responsibility to a person whilst that person delegates parts of the work to AI. These are two different decisions, and each needs its own boundaries.</p>
-   <p>AI can accelerate analysis and execution. It does not remove human accountability.</p>
+
+  <div class="fd-loop" id="delegation-loop">
+   <h3 class="h3s">The delegation loop</h3>
+   <p>One pattern that can appear when expectations stay implicit. It is a proposed coaching model, not a validated causal model, and not every failure follows it.</p>
+   <figure class="fd-loop-fig">
+    <a href="{P}{FILES['loop_png']}"><img src="{P}{loop['web']}" width="{loop['w']}" height="{loop['h']}" alt="{esc(loop['alt'])}" loading="lazy" decoding="async"></a>
+    <figcaption>{esc(LOOP_CAPTION)} <span class="fd-fig-c">Source: {esc(CREDIT_LOOP)}</span></figcaption>
+   </figure>
+   <ol class="fd-loop-steps">{loop_steps}</ol>
+   <p class="fd-break">After step 4 the pattern tends to return to step 1. {esc(LOOP_BREAK)}</p>
+   <p class="fd-quick fd-quick-s"><span>Download the diagram:</span> {dl_buttons(loop)}</p>
+  </div>
+
+  <div class="fd-better" id="better-conversation">
+   <p class="fd-lv">The conversation that changes the outcome</p>
+   <h3 class="h3s">A better way to ask</h3>
+   <p>Imagine asking your Head of Marketing to improve lead generation. Both of you may leave the conversation thinking you have agreed, whilst imagining very different outcomes.</p>
+   <div class="fd-ask">
+    <div class="fd-ask-a"><h4>Instead of this</h4><p>"Can you improve our lead generation? Keep me updated."</p></div>
+    <div class="fd-ask-b"><h4>Try this</h4><p>"We need more qualified enquiries from our target customers this quarter. Let's agree what qualifies as an enquiry, the target and the budget. You can choose the channels within that budget. Come to me if the agreed limits need to change. Let's review progress in two weeks. How do you see it?"</p></div>
+   </div>
+   <h3 class="h3s">Before you question performance, ask yourself</h3>
+   <ul class="fd-prompts">{prompts}</ul>
+   <p>If any answer is no, start with a conversation rather than a judgement. If expectations and support are clear but performance remains poor, address capability, workload or conduct fairly and directly.</p>
+   <p class="fd-cta"><a class="b b-p" href="#decision-tool">Assess a delegation decision</a></p>
   </div>
  </div>
 </section>
@@ -415,217 +494,182 @@ def build():
 <section class="st st-teal" id="five-levels" aria-labelledby="fl-h">
  <div class="st-in">
   <h2 class="h2s" id="fl-h">The five levels of delegation</h2>
-  <p class="lead">Choose a level to see what each side owns, how AI contributes, where human judgement stays and what can go wrong. One example runs through all five: a CEO delegating the quarterly marketing budget. The example is hypothetical.</p>
+  <p class="lead">Delegation means giving someone responsibility for a piece of work and agreeing how much authority they have to make decisions about it.</p>
+  <ol class="fd-ovlist" aria-label="The five levels at a glance">{level_overview()}</ol>
+  <p class="fd-aim">Aim for the right level for each responsibility, not for Level 5.</p>
+  <p>Levels 1 to 3 retain the final decision with the leader. Level 4 shares it. Level 5 transfers it within agreed limits. The right level depends on the responsibility, the person's experience and the circumstances. Delegation does not remove the leader's accountability. The recipient is also accountable for decisions within their authority.</p>
+  {quick_dl(INFO[0])}
+  <h3 class="h3s fd-mt">Explore each level</h3>
+  <p>One example runs through all five levels: a CEO and a Head of Marketing deciding the marketing budget.</p>
   <div class="fd-tabs" role="tablist" aria-label="Delegation level">{level_tabs()}</div>
   <div class="fd-panels">{level_panels()}
   </div>
-  <h3 class="h3s fd-mt">How the levels relate</h3>
-  <p>As the level rises, the team member holds more of the decision. Human accountability does not move. The AI contribution changes with the level, from structuring instructions to monitoring exceptions.</p>
-  <ol class="fd-cols">{authority_diagram()}
-  </ol>
-  <p class="fd-acc"><span>Accountability stays with the leader at every level</span></p>
-  <div class="fd-principles">
-   <h3 class="h3s">Four principles to keep in mind</h3>
-   <ul>{"".join(f"<li>{esc(p)}</li>" for p in PRINCIPLES)}</ul>
-  </div>
+  <p class="small">{esc(LEVELS_NOTE)}</p>
   <div class="inset fd-origin" id="origins">
    <h3 class="h3s">Where the framework comes from</h3>
    <p>Decision-authority continuums are well established. Tannenbaum and Schmidt described a range of leadership behaviour from a manager who decides alone to one who lets the group decide within limits, in Harvard Business Review. Management 3.0 uses seven levels in Delegation Poker, from Tell to Delegate.</p>
-   <p>The five-level formulation on this page, its terms, the AI contribution at each level and the AI Delegation Ladder are the Kuma Partners adaptation. We do not attribute this exact formulation to Tannenbaum and Schmidt or to Management 3.0. The sources are listed in the references below.</p>
+   <p>The five-level formulation on this page and its terms are a Kuma Partners adaptation of these established approaches. We do not attribute this exact formulation to Tannenbaum and Schmidt or to Management 3.0. The AI ladder below is a proposed Kuma Partners framework. The sources are listed in the references.</p>
   </div>
- </div>
-</section>
-
-<section class="st st-white" id="examples" aria-labelledby="ex-h">
- <div class="st-in">
-  <h2 class="h2s" id="ex-h">Five more executive examples</h2>
-  <p class="lead">All examples are hypothetical. Each shows where leadership, decision authority and AI support meet, and what an inappropriate version looks like.</p>
-  <ul class="fd-exlist">{examples_rows()}
-  </ul>
-  <div class="band"><p>Where a decision affects a person's job, pay, evaluation or access to a service, or commits money, or falls under a regulated activity, keep a human reviewer and run the compliance check first.</p></div>
  </div>
 </section>
 
 <section class="st st-cream" id="ai-ladder" aria-labelledby="ai-h">
  <div class="st-in">
   <h2 class="h2s" id="ai-h">The AI Delegation Ladder</h2>
-  <p class="lead">A second framework for a second question: how much autonomy should AI have for this piece of work? It is a proposed Kuma Partners practical framework. It is not a scientifically validated assessment.</p>
+  <p class="lead">{esc(LADDER_INTRO)}</p>
   <div class="fd-ladder-wrap">
-   <ol class="fd-ladder" aria-label="AI Delegation Ladder, from rung 5 at the top to rung 1 at the bottom">{ladder_rungs()}
+   <ol class="fd-ladder" aria-label="AI Delegation Ladder, from level 5 at the top to level 1 at the bottom">{ladder_rungs()}
    </ol>
    <div class="fd-factors">
-    <h3 class="h3s">What sets the rung</h3>
-    <p>The right rung depends on the consequences of errors, how reversible the action is, how reliable the system has proved, confidentiality, regulatory requirements and your ability to monitor it.</p>
+    <h3 class="h3s">How to choose the right level</h3>
+    <p>{esc(LADDER_HOW)}</p>
     <ul>{ladder_factors()}</ul>
-    <p class="fd-note">More AI autonomy needs more control, not less.</p>
+    <p class="fd-note">{esc(LADDER_RULE)}</p>
    </div>
   </div>
-  <p class="small">The ladder and the five levels answer different questions. The five levels describe what a leader hands to a person. The ladder describes what that person, or the organisation, hands to AI.</p>
+  <p class="small">{esc(LADDER_STATUS)}</p>
+  {quick_dl(INFO[1])}
+ </div>
+</section>
+
+<section class="st st-white" id="examples" aria-labelledby="ex-h">
+ <div class="st-in">
+  <h2 class="h2s" id="ex-h">What this looks like in practice</h2>
+  <p class="lead">These illustrative examples show how the two frameworks can be used independently.</p>
+  <ul class="fd-exlist">{examples_main}
+  </ul>
+  <details class="fd-more">
+   <summary>More examples</summary>
+   <ul class="fd-exlist">{examples_more}
+   </ul>
+  </details>
  </div>
 </section>
 
 <section class="st st-navy" id="decision-tool" aria-labelledby="dt-h">
  <div class="st-in">
-  <h2 class="h2 h2d" id="dt-h">Delegation decision tool</h2>
-  <p class="lead">Assess one responsibility or decision. Answer seven questions and get a suggested delegation level, the AI involvement that fits, oversight, boundaries, escalation conditions and a review arrangement.</p>
-  <p class="fd-priv">Everything runs in your browser. Nothing you type is sent, saved or logged. This is a practical decision aid. It is not a validated psychological or organisational assessment. The rules are published in the repository and summarised below.</p>
+  <div class="fd-pre">
+   <h3 class="h3d">What could you stop deciding?</h3>
+   <p>Think about the past seven days. Identify three decisions that reached your desk unnecessarily. Choose one responsibility. Agree what success looks like, who decides and when you will review progress.</p>
+  </div>
+  <h2 class="h2 h2d" id="dt-h">What should you delegate, and to whom?</h2>
+  <p class="lead">Think of one responsibility or decision that currently takes up your time. Answer seven questions to explore how much authority you could delegate and where AI might help.</p>
+  <p class="fd-priv">Your answers stay in this browser and are not sent or stored. This is a practical starting point, not a validated assessment or compliance determination.</p>
   <form class="fd-form" id="fd-form" novalidate>
-   <div class="fd-f fd-f-wide"><label for="fd-resp">Responsibility or decision (optional)</label><input type="text" id="fd-resp" autocomplete="off" maxlength="140" placeholder="For example: the quarterly marketing budget"></div>
-   <fieldset class="fd-fs"><legend>Competence for this specific responsibility</legend>
-    <label><input type="radio" name="competence" value="low"> Low</label><label><input type="radio" name="competence" value="developing"> Developing</label><label><input type="radio" name="competence" value="solid"> Solid</label><label><input type="radio" name="competence" value="strong"> Strong</label></fieldset>
-   <fieldset class="fd-fs"><legend>Previous experience with it</legend>
-    <label><input type="radio" name="experience" value="none"> None yet</label><label><input type="radio" name="experience" value="some"> Some</label><label><input type="radio" name="experience" value="substantial"> Substantial</label></fieldset>
-   <fieldset class="fd-fs"><legend>Clarity of the expected outcome</legend>
-    <label><input type="radio" name="clarity" value="unclear"> Unclear</label><label><input type="radio" name="clarity" value="partly"> Partly clear</label><label><input type="radio" name="clarity" value="clear"> Clear</label></fieldset>
-   <fieldset class="fd-fs"><legend>Consequence of a wrong decision</legend>
-    <label><input type="radio" name="risk" value="low"> Low</label><label><input type="radio" name="risk" value="moderate"> Moderate</label><label><input type="radio" name="risk" value="high"> High</label><label><input type="radio" name="risk" value="severe"> Severe</label></fieldset>
-   <fieldset class="fd-fs"><legend>Can the decision be reversed?</legend>
-    <label><input type="radio" name="reversibility" value="easy"> Easily</label><label><input type="radio" name="reversibility" value="effort"> With effort</label><label><input type="radio" name="reversibility" value="hard"> Hard or impossible</label></fieldset>
-   <fieldset class="fd-fs"><legend>Potential for AI assistance</legend>
-    <label><input type="radio" name="ai" value="none"> None</label><label><input type="radio" name="ai" value="some"> Some</label><label><input type="radio" name="ai" value="high"> High</label></fieldset>
-   <fieldset class="fd-fs fd-f-wide"><legend>Confidentiality or regulatory constraints</legend>
-    <label><input type="radio" name="constraints" value="none"> None</label><label><input type="radio" name="constraints" value="confidential"> Confidential business information</label><label><input type="radio" name="constraints" value="personal"> Personal data or a regulated activity</label><label><input type="radio" name="constraints" value="individuals"> Decisions about individuals (hiring, evaluation, pay, access)</label></fieldset>
+   <div class="fd-f fd-f-wide"><label for="fd-resp">Responsibility or decision (optional)</label><input type="text" id="fd-resp" autocomplete="off" maxlength="140" placeholder="For example: the marketing budget"></div>
+   <fieldset class="fd-fs"><legend>1. How capable is the person of taking this on?</legend>
+    {radios("competence", [("low", "Low"), ("developing", "Developing"), ("solid", "Solid"), ("strong", "Strong")])}</fieldset>
+   <fieldset class="fd-fs"><legend>2. How much experience do they have?</legend>
+    {radios("experience", [("none", "None yet"), ("some", "Some"), ("substantial", "Substantial")])}</fieldset>
+   <fieldset class="fd-fs"><legend>3. How clear is the outcome you want?</legend>
+    {radios("clarity", [("unclear", "Unclear"), ("partly", "Partly clear"), ("clear", "Clear")])}</fieldset>
+   <fieldset class="fd-fs"><legend>4. What happens if the decision is wrong?</legend>
+    {radios("risk", [("low", "Low consequence"), ("moderate", "Moderate"), ("high", "High"), ("severe", "Severe")])}</fieldset>
+   <fieldset class="fd-fs"><legend>5. How easily could the decision be reversed?</legend>
+    {radios("reversibility", [("easy", "Easily"), ("effort", "With effort"), ("hard", "Hard or impossible")])}</fieldset>
+   <fieldset class="fd-fs"><legend>6. How useful could AI be here?</legend>
+    {radios("ai", [("none", "Not useful"), ("some", "Somewhat useful"), ("high", "Very useful")])}</fieldset>
+   <fieldset class="fd-fs fd-f-wide"><legend>7. Does this involve sensitive information or regulated decisions?</legend>
+    {radios("constraints", [("none", "No"), ("confidential", "Confidential business information"), ("personal", "Personal data or a regulated activity"), ("individuals", "Decisions about individuals (hiring, evaluation, pay, access)")])}</fieldset>
+   <div class="fd-checks fd-f-wide" id="fd-checks" hidden>
+    <h3 class="h3s">Before AI could act</h3>
+    <p>Your answers would allow AI to act on its own. Answer four more questions. "Not sure" counts as a no, so that AI does not act on an unconfirmed assumption.</p>
+    {check_fs("approved", "Is the AI system approved for this use in your organisation?")}
+    {check_fs("tested", "Has it been tested for this specific task?")}
+    {check_fs("permissions", "Are its permissions and access defined?")}
+    {check_fs("monitor", "Can people monitor it and stop it at any time?")}
+   </div>
    <div class="fd-f fd-f-wide fd-ctl">
-    <button type="submit" class="b b-p">Show suggestion</button>
-    <button type="reset" class="b b-s fd-reset">Start again</button>
+    <button type="submit" class="b b-p">Show my recommendation</button>
+    <button type="reset" class="b b-s fd-reset">Clear answers</button>
    </div>
    <p class="fd-err" role="alert" data-fd-err hidden></p>
   </form>
   <div class="fd-result" id="fd-result" tabindex="-1" aria-live="polite" hidden>
    <div class="fd-r-head">
-    <p class="fd-lv" data-r-kicker>Suggested human delegation level</p>
-    <h3 class="h3d" data-r-level></h3>
-    <p data-r-line></p>
+    <p class="fd-lv">Your recommendation</p>
+    <p class="fd-r-resp" data-r-resp hidden></p>
+    <div class="fd-r-two">
+     <div><p class="fd-k">Human delegation</p><h3 class="h3d" data-r-level></h3><p data-r-line></p></div>
+     <div><p class="fd-k">AI delegation</p><h3 class="h3d" data-r-ai></h3><p data-r-ai-line></p></div>
+    </div>
    </div>
    <div class="fd-r-grid">
-    <section><h4>Why this level</h4><ul data-r-reasons></ul><ul class="fd-r-warn" data-r-warnings></ul></section>
-    <section><h4>Suggested AI involvement</h4><p class="fd-r-ai" data-r-ai></p><p data-r-ai-line></p></section>
-    <section><h4>Required human oversight</h4><ul data-r-oversight></ul></section>
-    <section><h4>Recommended boundaries</h4><ul data-r-boundaries></ul></section>
-    <section><h4>Escalate when</h4><ul data-r-escalation></ul></section>
-    <section><h4>Suggested review</h4><ul data-r-review></ul></section>
-    <section class="fd-r-wide"><h4>What would allow a higher level</h4><ul data-r-lifts></ul></section>
+    <section class="fd-r-wide"><h4>Why this combination?</h4><ul data-r-reasons></ul></section>
+    <section><h4>Your next conversation</h4><p class="fd-conv" data-r-conversation></p></section>
+    <section><h4>Agree before you start</h4><ul data-r-agree></ul></section>
+    <section class="fd-r-wide">
+     <details class="fd-r-more"><summary>Limits, oversight, escalation and review</summary>
+      <div class="fd-r-more-g">
+       <div><h4>Human oversight</h4><ul data-r-oversight></ul></div>
+       <div><h4>Limits</h4><ul data-r-boundaries></ul></div>
+       <div><h4>Escalate when</h4><ul data-r-escalation></ul></div>
+       <div><h4>Review</h4><ul data-r-review></ul></div>
+       <div class="fd-r-wide"><h4>What would allow a higher level</h4><ul data-r-lifts></ul></div>
+      </div>
+     </details>
+    </section>
    </div>
    <div class="fd-r-agree">
-    <h4>Delegation agreement</h4>
-    <p>Add names if you wish, then download or print the agreement. It is generated on this page and never uploaded.</p>
+    <h4>Your personalised agreement</h4>
+    <p>Add names if you wish. The download is generated on this page from your answers and is never uploaded. The blank worksheet is a separate PDF in the downloads below.</p>
     <div class="fd-agr-f">
      <label>Delegated by<input type="text" data-a="leader" maxlength="80" autocomplete="off"></label>
-     <label>Decision owner<input type="text" data-a="owner" maxlength="80" autocomplete="off"></label>
-     <label class="fd-wide">Expected outcome and success indicators<input type="text" data-a="outcome" maxlength="200" autocomplete="off"></label>
+     <label>Named decision-maker<input type="text" data-a="owner" maxlength="80" autocomplete="off"></label>
+     <label class="fd-wide">Why it matters<input type="text" data-a="why" maxlength="200" autocomplete="off"></label>
+     <label>Agreed outcome and deadline<input type="text" data-a="outcome" maxlength="200" autocomplete="off"></label>
+     <label>Success indicators<input type="text" data-a="indicators" maxlength="200" autocomplete="off"></label>
     </div>
     <p class="fd-ctl">
-     <button type="button" class="b b-p" data-fd-copy>Copy result</button>
-     <button type="button" class="b b-s" data-fd-print>Print result</button>
-     <button type="button" class="b b-s" data-fd-download>Download agreement (text)</button>
+     <button type="button" class="b b-p" data-fd-download>Download my delegation agreement</button>
+     <button type="button" class="b b-s" data-fd-copy>Copy recommendation</button>
+     <button type="button" class="b b-s" data-fd-print>Print</button>
+     <button type="button" class="b b-s" data-fd-again>Assess another responsibility</button>
     </p>
     <p class="ws-status" role="status" aria-live="polite" data-fd-status></p>
     <pre class="fd-print-only" data-fd-printable aria-hidden="true"></pre>
+    <p class="fd-sched">Ready to hold the conversation? <button type="button" class="inv-b" data-open="scan">Schedule a conversation with us</button></p>
    </div>
-   <p class="small fd-disc">A practical decision aid by Kuma Partners. Not a validated psychological or organisational assessment and not legal advice. The suggestion is the highest level your answers support, not a target.</p>
+   <p class="small fd-disc">This is a practical starting point, not a validated assessment or compliance determination. Not legal advice. The recommendation is the highest arrangement your answers support at present, not a target.</p>
   </div>
   <details class="fd-logic">
-   <summary>How the suggestion is worked out</summary>
-   <p>There is no score. Each answer sets a ceiling on the delegation level, and the suggestion is the lowest ceiling. One weak answer therefore always holds the level down.</p>
+   <summary>How the recommendation is worked out</summary>
+   <p>There is no score. Each answer sets a ceiling on the delegation level, and the recommendation is the lowest ceiling. One weak answer therefore always holds the level down.</p>
    <table>
     <caption class="fd-sr">Ceiling on the human delegation level for each answer</caption>
     <thead><tr><th scope="col">Question</th><th scope="col">Answer and highest level allowed</th></tr></thead>
     <tbody>
-     <tr><th scope="row">Competence</th><td>Low 2 · Developing 3 · Solid 4 · Strong 5</td></tr>
+     <tr><th scope="row">Capability</th><td>Low 2 · Developing 3 · Solid 4 · Strong 5</td></tr>
      <tr><th scope="row">Experience</th><td>None 3 · Some 4 · Substantial 5</td></tr>
      <tr><th scope="row">Clarity of outcome</th><td>Unclear 3 · Partly 4 · Clear 5</td></tr>
-     <tr><th scope="row">Consequence of error</th><td>Low 5 · Moderate 5 · High 4 · Severe 3</td></tr>
+     <tr><th scope="row">If the decision is wrong</th><td>Low 5 · Moderate 5 · High 4 · Severe 3</td></tr>
      <tr><th scope="row">Reversibility</th><td>Easy 5 · With effort 5 · Hard 4</td></tr>
-     <tr><th scope="row">Constraints</th><td>None 5 · Confidential 5 · Personal data or regulated 4 · Decisions about individuals 4</td></tr>
+     <tr><th scope="row">Sensitive or regulated</th><td>None 5 · Confidential 5 · Personal data or regulated 4 · Decisions about individuals 4</td></tr>
     </tbody>
    </table>
-   <p>The AI level has its own ceilings and is also held to the human level. AI never goes above Draft for decisions about individuals or personal data, never above Execute with approval unless the human level is 5, and Execute within boundaries needs a low-risk, reversible, clear, unconstrained task. If you rate the potential for AI as none, no AI use is suggested.</p>
-   <p>The full rules and the tests are in the repository at <code>tools/delegation-resource/DECISION-LOGIC.md</code>.</p>
+   <p>The AI level has its own ceilings and is also held to the human level. It never goes above Draft for decisions about individuals or personal data, and never above Act with approval unless the human level is 5. Act within agreed limits needs a clear, low-risk, reversible, unconstrained task. If you say AI would not be useful, the recommendation is no AI.</p>
+   <p>Where AI could act (Level 4 or 5), four further checks apply: an approved system, tested for this task, permissions defined, and the ability to monitor and stop it. If the system is not approved, the recommendation is no AI for now. If any other check is a no or not known, AI is held at Level 3 or below. Level 4 means each specific action is approved by a named person.</p>
+   <p>These rules are a starting point. They do not replace a legal or compliance assessment, and a vendor's product safeguards are not a legal requirement being met. The full rules and tests are in the repository at <code>tools/delegation-resource/DECISION-LOGIC.md</code>.</p>
   </details>
- </div>
-</section>
-
-<section class="st st-white" id="calculator" aria-labelledby="calc-h">
- <div class="st-in">
-  <h2 class="h2s" id="calc-h">Delegation opportunity calculator</h2>
-  <p class="lead">Estimate how much executive capacity better delegation and appropriate AI support could release, and what that time might be worth. Use it to start a conversation about where executive time creates the most value.</p>
-  <p class="fd-priv fd-priv-l">All numbers are your own assumptions, calculated in your browser. Nothing is sent or saved. The example values are hypothetical.</p>
-  <div class="fd-calc">
-   <form class="fd-cform" id="fd-calc" novalidate>
-    <div class="fd-f"><label for="c-n">Number of executives</label><input id="c-n" inputmode="decimal" type="number" min="0" step="1" value="5"></div>
-    <div class="fd-f"><label for="c-h">Potentially delegable hours per executive per week</label><input id="c-h" inputmode="decimal" type="number" min="0" max="80" step="0.5" value="4"></div>
-    <div class="fd-f"><label for="c-w">Working weeks per year</label><input id="c-w" inputmode="decimal" type="number" min="0" max="52" step="1" value="46"></div>
-    <div class="fd-f"><label for="c-r">Estimated hourly executive cost</label><input id="c-r" inputmode="decimal" type="number" min="0" step="5" value="150"></div>
-    <div class="fd-f"><label for="c-s">Estimated share of that time you could recover (%)</label><input id="c-s" inputmode="decimal" type="number" min="0" max="100" step="5" value="30"></div>
-    <div class="fd-f"><label for="c-v">Hourly cost of the people who take the work over (optional)</label><input id="c-v" inputmode="decimal" type="number" min="0" step="5" value="60"></div>
-    <div class="fd-f"><label for="c-i">One-off implementation cost (optional)</label><input id="c-i" inputmode="decimal" type="number" min="0" step="500" value="5000"></div>
-    <div class="fd-f"><label for="c-o">Ongoing oversight cost per year (optional)</label><input id="c-o" inputmode="decimal" type="number" min="0" step="500" value="2000"></div>
-    <p class="fd-err" role="alert" data-c-err hidden></p>
-   </form>
-   <div class="fd-cres" aria-live="polite">
-    <h3 class="h3d">Estimate for one year</h3>
-    <dl>
-     <div><dt>Executive hours released</dt><dd data-c-hours>0</dd></div>
-     <div><dt>Equivalent working days (8 hours)</dt><dd data-c-days>0</dd></div>
-     <div><dt>Value of released executive capacity</dt><dd data-c-gross>0</dd></div>
-     <div><dt>Cost of the work that moves to others</dt><dd data-c-transfer>0</dd></div>
-     <div class="fd-net"><dt>Estimated net capacity value, after implementation and oversight costs</dt><dd data-c-net>0</dd></div>
-    </dl>
-   </div>
-  </div>
-  <div class="inset">
-   <h3 class="h3s">What this does and does not say</h3>
-   <p>Released hours are capacity, not cash. They only have value if they are used on work that matters more. Delegation moves some work to other people and AI brings its own costs, so the net figure subtracts both. The result is an estimate built from your assumptions. It is not a guaranteed saving or a guaranteed return on investment.</p>
-   <p>Calculation: hours released = executives × hours per week × weeks × share recovered. Value = hours × executive hourly cost. Net = value minus the cost of the work that moves to others, the implementation cost and the oversight cost. Amounts are in your own currency.</p>
-  </div>
- </div>
-</section>
-
-<section class="st st-teal" id="stop-delegate-automate" aria-labelledby="sda-h">
- <div class="st-in">
-  <h2 class="h2s" id="sda-h">Create capacity by stopping, delegating and automating</h2>
-  <div class="prose">
-   <p>Executive capacity does not come only from working more efficiently. It comes from deliberately stopping some work, transferring some of it and redesigning what is left. Three questions help, in this order.</p>
-  </div>
-  <ol class="fd-sda">
-   <li><p class="fd-lv">Stop</p><h3>What should no longer be done?</h3><p>Some work no longer earns its place. Ending it frees time, attention and capital.</p></li>
-   <li><p class="fd-lv">Delegate</p><h3>What should someone else own?</h3><p>Work that remains but does not need you. Use the five levels to decide how much authority moves.</p></li>
-   <li><p class="fd-lv">Automate</p><h3>What could AI safely support?</h3><p>Work that can be supported by AI at a rung of the ladder that fits the risk. Safely is the operative word.</p></li>
-  </ol>
-  <p class="fd-cur">The Stop question comes from our Necessary Endings resource. <a href="/resources/necessary-endings/">Read Necessary Endings <span aria-hidden="true">→</span></a></p>
-  <p class="small">This is the start of a wider Kuma Partners executive resource collection. <a href="/resources/">See all resources</a></p>
- </div>
-</section>
-
-<section class="st st-white" id="governance" aria-labelledby="gov-h">
- <div class="st-in">
-  <h2 class="h2s" id="gov-h">Responsible AI and governance</h2>
-  <p class="lead">Nine practical points for executives. They are not legal advice. Check your own situation with your data protection officer, legal adviser or compliance function.</p>
-  <ul class="fd-gov">{gov_items}</ul>
-  <h3 class="h3s fd-mt" id="sources">Sources and references</h3>
-  <ul class="fd-src">{src_items}</ul>
-  <p class="small">Links open in a new tab. The Necessary Endings resource draws on Henry Cloud's book of the same name and is linked above.</p>
  </div>
 </section>
 
 <section class="st st-cream" id="downloads" aria-labelledby="dl-h">
  <div class="st-in">
-  <h2 class="h2s" id="dl-h">Free downloads</h2>
-  <p class="lead">No registration. Print them, share them with your team or use them in your own workshop.</p>
-  <h3 class="h3s">Infographics</h3>
-  <ul class="fd-figs">{figs}
-  </ul>
-  <h3 class="h3s">Worksheets and guides</h3>
-  <ul class="fd-dls">{dl}
-  </ul>
+  <h2 class="h2s" id="dl-h">Put delegation into practice</h2>
+  <p class="lead">Use these resources in your next leadership meeting, share them with your team or run your own delegation workshop. Everything is free to download. No registration required.</p>
   <div class="fd-pack">
    <div>
-    <h3>Complete resource pack</h3>
-    <p>All four resources, the QR code and a short readme in one ZIP.</p>
+    <h3>The complete toolkit</h3>
+    <p>The infographics, the delegation loop, the agreement, the workshop guide and the QR code in one ZIP.</p>
     <p class="small">ZIP, {size(FILES['zip'])}</p>
    </div>
-   <a class="b b-p" href="{P}{FILES['zip']}" download>Download the resource pack (ZIP)</a>
+   <a class="b b-p" href="{P}{FILES['zip']}" download>Download the complete toolkit</a>
   </div>
+  <ul class="fd-figs">{figs}
+  </ul>
+  <ul class="fd-dls">{dl}
+  </ul>
   <section class="share" aria-labelledby="fd-qr-h">
    <img class="ne-qr" src="{P}{FILES['qr_png']}" width="112" height="112" alt="QR code linking to {URL}" loading="lazy" decoding="async">
    <div>
@@ -638,7 +682,22 @@ def build():
  </div>
 </section>
 
-<section class="st st-white" id="faq" aria-labelledby="faq-h">
+<section class="st st-white" id="governance" aria-labelledby="gov-h">
+ <div class="st-in">
+  <h2 class="h2s" id="gov-h">Responsible AI and governance</h2>
+  <ul class="fd-govs">{gov_short}</ul>
+  <details class="fd-more">
+   <summary>Expand for details</summary>
+   <ul class="fd-gov">{gov_items}</ul>
+  </details>
+  <p class="fd-note-l">Human review alone does not guarantee compliance. This is not legal advice. Check your own situation with your data protection officer, legal adviser or compliance function.</p>
+  <h3 class="h3s fd-mt" id="sources">Sources and references</h3>
+  <ul class="fd-src">{src_items}</ul>
+  <p class="small">Links open in a new tab. The research references for the leadership section are listed under Evidence, not blame, above. The Necessary Endings resource draws on Henry Cloud's book of the same name.</p>
+ </div>
+</section>
+
+<section class="st st-cream" id="faq" aria-labelledby="faq-h">
  <div class="st-in">
   <h2 class="h2s" id="faq-h">Frequently asked questions</h2>
   <div class="fd-faq">{faq_items}</div>
@@ -647,19 +706,17 @@ def build():
 
 <section class="st st-navy" id="work-with-us" aria-labelledby="cta-h">
  <div class="st-in">
-  <h2 class="h2 h2d" id="cta-h">Is your leadership team creating capacity or consuming it?</h2>
+  <h2 class="h2 h2d" id="cta-h">What would happen if fewer decisions depended on you?</h2>
   <div class="prose fd-cta-t">
-   <p>Many organisations do not have a talent problem. They have a decision-making and delegation problem.</p>
-   <p>Kuma Partners is made up of current and former CEOs, founders and serial entrepreneurs who have built, scaled and led businesses themselves. We combine that experience with strategic advisory, executive coaching, leadership development and facilitation.</p>
-   <p>At Kuma Partners, we work alongside founders, CEOs and executive teams to clarify decision authority, strengthen leadership autonomy and integrate AI where it creates genuine organisational value.</p>
+   <p>We know how difficult it can be to let go. As current and former CEOs, founders and serial entrepreneurs, we have faced many of these challenges ourselves.</p>
+   <p>At Kuma Partners, we combine that experience with executive coaching, leadership development and strategic advisory to help leadership teams think differently, make better decisions and build businesses that depend less on any one individual.</p>
+   <p>If this resource has raised questions about how your leadership team works, we would be happy to explore them with you.</p>
   </div>
+  <p class="fd-cta"><button type="button" class="b b-p fd-btn" data-open="scan">Let's have a conversation</button></p>
   <ul class="fd-links">
-   <li><a href="/alignment-sprint">Executive Alignment Sprint <span aria-hidden="true">→</span></a></li>
-   <li><a href="/friction-scan">The 14-Day Leadership Friction Diagnostic <span aria-hidden="true">→</span></a></li>
-   <li><a href="/offsite/">Executive offsites <span aria-hidden="true">→</span></a></li>
-   <li><a href="/partners">Meet the partners <span aria-hidden="true">→</span></a></li>
+   <li><a href="/alignment-sprint">Executive advisory <span aria-hidden="true">→</span></a></li>
+   <li><a href="/offsite/">Leadership offsites <span aria-hidden="true">→</span></a></li>
   </ul>
-  <p class="invite-l"><a class="inv-a" href="/">Discover how we work <span aria-hidden="true">→</span></a><span class="ne-sep" aria-hidden="true"> | </span><button type="button" class="inv-b" data-open="scan">Book a diagnostic call</button></p>
  </div>
 </section>
 
@@ -673,7 +730,6 @@ def build():
 </body>
 </html>
 '''
-    # breadcrumb for people: the back link in the hero is the visible trail
     return head + shell_top + main + shell_bottom + tail
 
 
@@ -681,5 +737,5 @@ if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     text = build()
     OUT.write_text(text, encoding="utf-8")
-    assert "—" not in text, "em dash found"
+    assert "\u2014" not in text, "em dash found"
     print("wrote", OUT, len(text))

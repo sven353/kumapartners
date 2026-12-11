@@ -116,13 +116,18 @@
     <lastmod>2026-12-11</lastmod>
     <image:image>
       <image:loc>https://www.kuma.partners/assets/resources/five-levels-of-delegation/five-levels-of-delegation-infographic.png</image:loc>
-      <image:title>Five Levels of Delegation in the Age of AI: infographic</image:title>
-      <image:caption>The five levels of delegation, from Direct to Delegate, with the AI contribution at each level. Kuma Partners.</image:caption>
+      <image:title>Five Levels of Delegation: infographic</image:title>
+      <image:caption>The five levels of delegation, from Direct to Delegate, with where AI could help at each level. Kuma Partners.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.kuma.partners/assets/resources/five-levels-of-delegation/ai-delegation-ladder.png</image:loc>
-      <image:title>The AI Delegation Ladder: infographic</image:title>
-      <image:caption>Five levels of AI autonomy, from Assist to Execute within boundaries, and the human oversight each one needs. Kuma Partners.</image:caption>
+      <image:title>AI Delegation Ladder: infographic</image:title>
+      <image:caption>Five levels of freedom for AI to act, from Assist to Act within agreed limits, and the human oversight each one needs. Kuma Partners.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.kuma.partners/assets/resources/five-levels-of-delegation/delegation-communication-loop-kuma-partners.png</image:loc>
+      <image:title>The delegation loop: diagram</image:title>
+      <image:caption>The delegation loop: unclear expectations can lead to rework and greater dependence on the leader. A better conversation can interrupt the pattern.</image:caption>
     </image:image>
   </url>
 </urlset>

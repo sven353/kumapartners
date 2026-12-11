@@ -11,7 +11,8 @@ from pathlib import Path
 import segno
 from fontTools.ttLib import TTFont
 
-from content import LEVELS, LADDER, LADDER_FACTORS, PRINCIPLES, URL, URL_SHORT, EDITION, TITLE
+from content import (LEVELS, LADDER, LADDER_FACTORS, LADDER_RULE, PRINCIPLES, URL, URL_SHORT, EDITION, TITLE,
+                     LOOP_STEPS, LOOP_BREAK, LOOP_CAPTION, LOOP_NOTE)
 
 ROOT = Path(__file__).resolve().parents[2]
 FONT_PATH = ROOT / "assets/offsite-v2/fonts/inter-latin.woff2"
@@ -240,8 +241,8 @@ def infographic_svg():
         e = s.para(cx0 + 74, cy + 60, L["line"], 16, 215, TEAL, 700, lh=1.25)
         s.para(cx0 + 24, max(e, cy + 96) + 4, L["intro"], 13.5, 262, INK, 400, lh=1.32)
         # AI chip
-        s.rect(cx0 + 300, cy + 18, 140, 30, TEAL, rx=15)
-        s.text(cx0 + 370, cy + 38, "AI can help", 14.5, "#FFFFFF", 700, "middle")
+        s.rect(cx0 + 292, cy + 18, 152, 30, TEAL, rx=15)
+        s.text(cx0 + 368, cy + 38, "Where AI could help", 13, "#FFFFFF", 700, "middle")
         s.para(cx0 + 300, cy + 76, L["short_ai"] + ".", 14.5, 140, NAVY, 500, lh=1.32)
     # accountability band
     s.rect(40, 1504, W - 80, 62, "url(#g1)", rx=14)
@@ -254,7 +255,7 @@ def infographic_svg():
     s.para(180, fy + 78, "Kuma Partners adaptation of established decision-authority thinking. Not a validated assessment. " + EDITION + ".", 13.5, 800, MUTED, 400, lh=1.3)
     s.add(kuma_logo_group(W - 56 - 160, fy + 40, 160, NAVY))
     return s.render(mm=(297, 420), title=TITLE + ": the five human delegation levels and AI contribution",
-                    desc="Infographic. A staircase of five steps. Level 1 Direct: I decide, you execute. Level 2 Explain: I decide and explain why. Level 3 Consult: you advise, I decide. Level 4 Co-decide: we decide together. Level 5 Delegate: you decide and act within agreed boundaries. Each level shows how AI can help. A leader can delegate to a person who delegates parts of the work to AI, and accountability stays with the leader.")
+                    desc="Infographic. A staircase of five steps. Level 1 Direct: I decide. You carry it out. Level 2 Explain: I decide and explain why. Level 3 Consult: I ask for your views, then decide. Level 4 Co-decide: We decide together. Level 5 Delegate: You decide within agreed limits. Each level shows where AI could help. A leader can delegate to a person who delegates parts of the work to AI, and accountability stays with the leader.")
 
 
 # ---------------------------------------------------------------- infographic: AI ladder
@@ -269,7 +270,7 @@ def ladder_svg():
     s.text(W - 60, 70, "Executive resources", 17, "#BFE4E9", 600, "end", ls=1.6, up=True)
     s.text(60, 142, "The AI delegation", 62, "#FFFFFF", 700, family="Inter Tight")
     s.text(60, 206, "ladder", 62, "#FFFFFF", 700, family="Inter Tight")
-    s.para(640, 118, "How much autonomy to give AI, and the human oversight each rung needs.", 24, 488, "#E9EEF2", 500)
+    s.para(640, 118, "How much autonomy to give AI, and the human oversight each level needs.", 24, 488, "#E9EEF2", 500)
     # ladder: rails and rungs, level 5 at the top
     rx0, rx1 = 70, 800
     top, rh, gap = 300, 214, 16
@@ -290,7 +291,7 @@ def ladder_svg():
     # arrow label
     # factors
     fx = 846
-    s.text(fx, top - 6, "What sets the rung", 15, TEAL, 700, ls=1.4, up=True)
+    s.text(fx, top - 6, "How to choose the right level", 14, TEAL, 700, ls=1.4, up=True)
     fy = top + 24
     for t, d in LADDER_FACTORS:
         s.rect(fx, fy, 282, 4, TURQ, rx=2)
@@ -298,11 +299,11 @@ def ladder_svg():
         e = s.para(fx, fy + 54, d, 15.5, 282, INK, 400, lh=1.3)
         fy = e + 22
     s.rect(fx, fy + 6, 282, 4, TURQ, rx=2)
-    s.para(fx, fy + 40, "More AI autonomy needs more control, not less.", 19, 282, TEAL, 700, lh=1.3, family="Inter Tight")
+    s.para(fx, fy + 40, LADDER_RULE, 19, 282, TEAL, 700, lh=1.3, family="Inter Tight")
     # band + footer
     by = top + 5 * rh + 4 * gap + 24
     s.rect(60, by, 1068, 76, "url(#g1)", rx=14)
-    s.para(92, by + 33, "Human accountability stays at every rung. A named person owns each AI use, can explain it and can stop it.", 19, 1010, "#FFFFFF", 600, lh=1.3)
+    s.para(92, by + 33, "Human accountability stays at every level. A named person owns each AI use, can explain it and can stop it.", 19, 1010, "#FFFFFF", 600, lh=1.3)
     fy = H - 118
     s.rect(0, fy - 22, W, 140, "#F6F1E7")
     s.add(qr_matrix_path(60, fy - 4, 100))
@@ -311,7 +312,73 @@ def ladder_svg():
     s.para(184, fy + 78, "A proposed Kuma Partners practical framework. Not scientifically validated and not legal advice. " + EDITION + ".", 14, 760, MUTED, 400, lh=1.3)
     s.add(kuma_logo_group(W - 60 - 150, fy + 28, 150, NAVY))
     return s.render(mm=(297, 420), title="The AI Delegation Ladder: five levels of AI autonomy",
-                    desc="Infographic. Rung 1 Assist: AI performs a clearly defined task. Rung 2 Draft: AI prepares an output for human review. Rung 3 Recommend: AI evaluates alternatives and recommends. Rung 4 Execute with approval: AI acts after human authorisation. Rung 5 Execute within boundaries: AI runs authorised workflows within permissions, monitoring and escalation rules. Human oversight and an example are shown for each rung.")
+                    desc="Infographic. Level 1 Assist: AI helps with part of the work. Level 2 Draft: AI prepares a proposed deliverable. Level 3 Recommend: AI compares options. Level 4 Act with approval: AI acts only after a person authorises the action. Level 5 Act within agreed limits: AI acts independently within permissions while people monitor and intervene. Human oversight and an example are shown for each level.")
+
+
+# ---------------------------------------------------------------- infographic: the delegation loop
+def _arrow(s, x1, y1, x2, y2, col=TEAL, w=5):
+    import math
+    ang = math.atan2(y2 - y1, x2 - x1)
+    hx, hy = x2 - 14 * math.cos(ang), y2 - 14 * math.sin(ang)
+    s.add(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{hx:.1f}" y2="{hy:.1f}" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
+    px, py = -math.sin(ang), math.cos(ang)
+    s.add(f'<polygon points="{x2:.1f},{y2:.1f} {hx + 9 * px:.1f},{hy + 9 * py:.1f} {hx - 9 * px:.1f},{hy - 9 * py:.1f}" fill="{col}"/>')
+
+
+def loop_svg():
+    W, H = 1400, 990
+    s = Svg(W, H)
+    s.add(f'<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{NAVY}"/><stop offset="1" stop-color="{TEAL}"/></linearGradient></defs>')
+    s.rect(0, 0, W, H, "#FFFFFF")
+    s.rect(0, 0, W, 92, "url(#g1)")
+    s.add(kuma_logo_group(56, 34, 190, "#FFFFFF"))
+    s.text(W - 56, 58, "Executive resources", 16, "#BFE4E9", 600, "end", ls=1.8, up=True)
+    s.text(56, 170, "The delegation loop", 52, NAVY, 700, family="Inter Tight")
+    s.rect(56, 188, 100, 5, TURQ, rx=2.5)
+    s.para(56, 232, "Unclear expectations can lead to rework and greater dependence on the leader. A better conversation can interrupt the pattern.", 20, 800, MUTED, 500, lh=1.35)
+    cw, ch = 350, 196
+    pos = [(56, 290), (466, 290), (466, 556), (56, 556)]
+    for i, ((x, y), (t, d)) in enumerate(zip(pos, LOOP_STEPS), 1):
+        s.rect(x, y, cw, ch, CREAM, rx=16, stroke="#E3D8C0", sw=1.5)
+        s.add(f'<circle cx="{x + 44}" cy="{y + 46}" r="26" fill="url(#g1)"/>')
+        s.text(x + 44, y + 56, str(i), 28, "#FFFFFF", 700, "middle", family="Inter Tight")
+        s.para(x + 84, y + 40, t, 26, cw - 100, NAVY, 700, lh=1.15, family="Inter Tight")
+        s.para(x + 26, y + 112, d, 18, cw - 52, INK, 400, lh=1.35)
+    _arrow(s, 410, 388, 462, 388)
+    _arrow(s, 641, 490, 641, 552)
+    _arrow(s, 462, 654, 410, 654)
+    _arrow(s, 231, 552, 231, 494)
+    s.text(247, 530, "The pattern repeats", 15, MUTED, 600)
+    # exit
+    _arrow(s, 820, 388, 884, 388, TURQ, 5)
+    s.text(852, 366, "Exit", 14, TEAL, 700, "middle", ls=1.2, up=True)
+    px, py, pw, ph = 892, 290, 452, 462
+    s.rect(px, py, pw, ph, MINT, rx=18, stroke=TURQ, sw=2.5)
+    s.text(px + 28, py + 44, "A better conversation", 14, TEAL, 700, ls=1.4, up=True)
+    s.text(px + 28, py + 92, "Break the loop", 36, NAVY, 700, family="Inter Tight")
+    acts = [("Agree the outcome", "What good looks like, and by when."),
+            ("Check understanding", "Ask for it in their own words."),
+            ("Give authority", "What they can decide, and what comes back."),
+            ("Review together", "A date, and room to adjust.")]
+    yy = py + 132
+    for a, d in acts:
+        s.add(f'<circle cx="{px + 46}" cy="{yy + 22}" r="16" fill="{TEAL}"/><polyline points="{px + 38},{yy + 22} {px + 44},{yy + 28} {px + 55},{yy + 15}" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
+        s.text(px + 76, yy + 20, a, 22, NAVY, 700, family="Inter Tight")
+        s.text(px + 76, yy + 46, d, 16, INK, 400)
+        yy += 78
+    # band and caption
+    s.rect(56, 790, W - 112, 66, "url(#g1)", rx=14)
+    s.para(84, 830, LOOP_BREAK, 23, W - 170, "#FFFFFF", 600, lh=1.3)
+    s.para(56, 888, LOOP_NOTE, 15, W - 112, MUTED, 400, lh=1.3)
+    fy = H - 84
+    s.rect(0, fy - 6, W, 90, CREAM)
+    s.add(qr_matrix_path(56, fy - 2, 78))
+    s.text(152, fy + 26, "Free to download and share", 16, NAVY, 700)
+    s.text(152, fy + 50, URL_SHORT, 16, TEAL, 600)
+    s.text(152, fy + 70, "Kuma Partners. " + EDITION + ".", 13, MUTED, 400)
+    s.add(kuma_logo_group(W - 56 - 150, fy + 24, 150, NAVY))
+    return s.render(mm=(297, 210), title="The delegation loop: unclear expectations and a better conversation",
+                    desc="Diagram. A loop of four steps: 1 An unclear request, where the outcome, authority or limits are left implicit. 2 Different interpretations, where the colleague makes assumptions or waits for guidance. 3 Disappointment, where the result differs from what the leader expected. 4 More control, where the leader takes decisions back and the colleague waits. An arrow returns from step 4 to step 1. An exit leads to a better conversation: agree the outcome, check understanding, give authority and review together. A proposed coaching model, not a validated causal model.")
 
 
 if __name__ == "__main__":
@@ -319,5 +386,6 @@ if __name__ == "__main__":
     out.mkdir(exist_ok=True)
     (out / "infographic.svg").write_text(infographic_svg(), encoding="utf-8")
     (out / "ladder.svg").write_text(ladder_svg(), encoding="utf-8")
+    (out / "loop.svg").write_text(loop_svg(), encoding="utf-8")
     (out / "hero.svg").write_text(hero_svg(), encoding="utf-8")
     print("ok")

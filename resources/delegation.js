@@ -1,4 +1,4 @@
-/* Five Levels of Delegation in the Age of AI: level explorer, decision tool, calculator, copy link.
+/* Five Levels of Delegation in the Age of AI: level explorer, decision tool, copy link.
  * Everything runs in the browser. No network requests, no storage, no cookies, no analytics.
  * Needs delegation-logic.js (FiveLevels) loaded first. */
 (function () {
@@ -83,7 +83,19 @@
   var form = $('#fd-form');
   var out = $('#fd-result');
   var current = null;
-  var QUESTIONS = { competence: 'Competence', experience: 'Previous experience', clarity: 'Clarity of the expected outcome', risk: 'Consequence of a wrong decision', reversibility: 'Reversibility', ai: 'Potential for AI assistance', constraints: 'Confidentiality or regulatory constraints' };
+  var QUESTIONS = {
+    competence: 'How capable is the person of taking this on?',
+    experience: 'How much experience do they have?',
+    clarity: 'How clear is the outcome you want?',
+    risk: 'What happens if the decision is wrong?',
+    reversibility: 'How easily could the decision be reversed?',
+    ai: 'How useful could AI be here?',
+    constraints: 'Does this involve sensitive information or regulated decisions?',
+    approved: 'AI check: approved system',
+    tested: 'AI check: tested for this task',
+    permissions: 'AI check: permissions defined',
+    monitor: 'AI check: monitoring and stopping'
+  };
 
   function readInputs() {
     var v = {};
@@ -95,35 +107,35 @@
   }
   function responsibility() { var r = $('#fd-resp'); return r ? r.value.trim() : ''; }
   function agreementFields() {
-    return {
-      responsibility: responsibility(),
-      leader: ($('[data-a="leader"]') || {}).value,
-      owner: ($('[data-a="owner"]') || {}).value,
-      outcome: ($('[data-a="outcome"]') || {}).value
-    };
+    function v(n) { return (($('[data-a="' + n + '"]') || {}).value || ''); }
+    return { responsibility: responsibility(), leader: v('leader'), owner: v('owner'), outcome: v('outcome'), why: v('why'), indicators: v('indicators') };
   }
   function resultText() {
     var r = current; if (!r) { return ''; }
     var L = [];
-    L.push('Delegation suggestion · Kuma Partners · www.kuma.partners/resources/five-levels-of-delegation/');
+    L.push('Delegation recommendation · Kuma Partners · www.kuma.partners/resources/five-levels-of-delegation/');
     if (responsibility()) { L.push('Responsibility: ' + responsibility()); }
-    L.push('Suggested human delegation level: ' + r.level + ' ' + r.levelInfo.name + ' (' + r.levelInfo.line + ')');
-    L.push('Suggested AI involvement: ' + (r.ai === 0 ? 'No AI' : 'Level ' + r.ai + ' ' + r.aiInfo.name + ' at most (' + r.aiInfo.line + ')'));
-    [['Why this level', r.reasons.concat(r.warnings)], ['Required human oversight', r.oversight], ['Recommended boundaries', r.boundaries], ['Escalate when', r.escalation], ['Suggested review', r.review], ['What would allow a higher level', r.lifts]].forEach(function (s) {
-      L.push(''); L.push(s[0]); s[1].forEach(function (t) { L.push('- ' + t); });
-    });
-    L.push(''); L.push('A practical decision aid by Kuma Partners. Not a validated psychological or organisational assessment and not legal advice. Ultimate accountability stays with the leader.');
+    L.push('Human delegation: Level ' + r.level + ' ' + r.levelInfo.name + '. ' + r.humanLine);
+    L.push('AI delegation: ' + (r.ai === 0 ? 'No AI. ' : 'Level ' + r.ai + ' ' + r.aiInfo.name + '. ') + r.aiLine);
+    L.push('');
+    L.push('Why this combination?');
+    r.reasons.concat(r.aiReasons, r.warnings).forEach(function (t) { L.push('- ' + t); });
+    L.push(''); L.push('Your next conversation'); L.push(r.conversation);
+    L.push(''); L.push('Agree before you start'); r.agree.forEach(function (t) { L.push('- ' + t); });
+    L.push(''); L.push('A practical starting point, not a validated assessment or compliance determination. Not legal advice. Ultimate accountability stays with the leader.');
     return L.join('\n');
   }
 
   function render(r) {
-    $('[data-r-level]', out).textContent = 'Level ' + r.level + ': ' + r.levelInfo.name;
-    var line = r.levelInfo.line + (responsibility() ? ' · ' + responsibility() : '');
-    $('[data-r-line]', out).textContent = line;
-    fillList($('[data-r-reasons]', out), r.reasons);
-    fillList($('[data-r-warnings]', out), r.warnings);
-    $('[data-r-ai]', out).textContent = r.ai === 0 ? 'No AI use' : 'Up to rung ' + r.ai + ': ' + r.aiInfo.name;
-    $('[data-r-ai-line]', out).textContent = r.aiInfo.line;
+    $('[data-r-level]', out).textContent = 'Level ' + r.level + ' · ' + r.levelInfo.name;
+    $('[data-r-line]', out).textContent = r.humanLine;
+    $('[data-r-ai]', out).textContent = r.ai === 0 ? 'No AI' : 'Level ' + r.ai + ' · ' + r.aiInfo.name;
+    $('[data-r-ai-line]', out).textContent = r.aiLine;
+    var rs = $('[data-r-resp]', out);
+    if (rs) { rs.textContent = responsibility(); rs.hidden = !responsibility(); }
+    fillList($('[data-r-reasons]', out), r.reasons.concat(r.aiReasons, r.warnings));
+    $('[data-r-conversation]', out).textContent = r.conversation;
+    fillList($('[data-r-agree]', out), r.agree);
     fillList($('[data-r-oversight]', out), r.oversight);
     fillList($('[data-r-boundaries]', out), r.boundaries);
     fillList($('[data-r-escalation]', out), r.escalation);
@@ -133,12 +145,24 @@
 
   if (form && out && FL) {
     var err = $('[data-fd-err]');
+    var checks = $('#fd-checks');
+    var status = $('[data-fd-status]');
+    function hideResult() { if (!out.hidden) { out.hidden = true; } current = null; if (status) { status.textContent = ''; } }
+    function syncChecks() {
+      if (!checks) { return; }
+      var p = FL.preliminary(readInputs());
+      var show = !!(p.ok && p.needsChecks);
+      checks.hidden = !show;
+      $$('input', checks).forEach(function (i) { i.disabled = !show; });
+    }
+    syncChecks();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      syncChecks();
       var res = FL.evaluate(readInputs());
       if (!res.ok) {
         var names = res.missing.map(function (k) { return QUESTIONS[k]; });
-        err.textContent = 'Please answer every question so the suggestion is based on all of them. Missing: ' + names.join('; ') + '.';
+        err.textContent = 'Please answer every question so the recommendation is based on all of them. Missing: ' + names.join('; ') + '.';
         err.hidden = false; out.hidden = true; current = null;
         return;
       }
@@ -148,14 +172,17 @@
       out.focus({ preventScroll: true });
       out.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
     });
-    form.addEventListener('reset', function () { out.hidden = true; err.hidden = true; err.textContent = ''; current = null; });
-    // Changing an answer invalidates the shown suggestion rather than leaving a stale one on screen.
-    form.addEventListener('change', function () { if (!out.hidden) { out.hidden = true; current = null; var st = $('[data-fd-status]'); if (st) { st.textContent = ''; } } });
+    function resetAll() {
+      form.reset(); hideResult(); err.hidden = true; err.textContent = ''; syncChecks();
+      $$('[data-a]').forEach(function (i) { i.value = ''; });
+    }
+    form.addEventListener('reset', function () { setTimeout(function () { hideResult(); err.hidden = true; err.textContent = ''; syncChecks(); }, 0); });
+    // Changing an answer removes the shown recommendation rather than leaving a stale one on screen.
+    form.addEventListener('change', function () { syncChecks(); hideResult(); });
 
-    var status = $('[data-fd-status]');
     $('[data-fd-copy]').addEventListener('click', function () {
       if (!current) { return; }
-      copyText(resultText(), function (ok) { say(status, ok ? 'Result copied.' : 'Copy failed. Use Print result instead.'); });
+      copyText(resultText(), function (ok) { say(status, ok ? 'Recommendation copied.' : 'Copy failed. Use Print instead.'); });
     });
     $('[data-fd-print]').addEventListener('click', function () {
       if (!current) { return; }
@@ -170,40 +197,20 @@
       var blob = new Blob([FL.agreementText(current, agreementFields())], { type: 'text/plain;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
-      a.href = url; a.download = 'executive-delegation-agreement.txt';
+      a.href = url; a.download = 'my-delegation-agreement-kuma-partners.txt';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      say(status, 'Agreement downloaded as a text file.');
+      say(status, 'Your personalised agreement was downloaded as a text file.');
     });
-  }
-
-  /* ---------------------------------------------------------- calculator */
-  var calc = $('#fd-calc');
-  if (calc && FL) {
-    var nf = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
-    var nf1 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
-    var cerr = $('[data-c-err]');
-    function val(id) { var el = document.getElementById(id); return el ? el.value : ''; }
-    function setAll(t) { ['hours', 'days', 'gross', 'transfer', 'net'].forEach(function (k) { $('[data-c-' + k + ']').textContent = t; }); }
-    function run() {
-      var raw = { executives: val('c-n'), hours: val('c-h'), weeks: val('c-w'), rate: val('c-r'), share: val('c-s'), receiverRate: val('c-v'), implementation: val('c-i'), oversight: val('c-o') };
-      ['receiverRate', 'implementation', 'oversight'].forEach(function (k) { if (raw[k] === '') { raw[k] = 0; } });
-      var r = FL.capacity(raw);
-      if (!r.ok) {
-        cerr.hidden = false;
-        cerr.textContent = r.range ? 'Check the ranges: up to 80 hours a week, 52 weeks and 100 per cent.' : 'Enter zero or positive numbers in the first five fields.';
-        setAll('n/a'); return;
-      }
-      cerr.hidden = true; cerr.textContent = '';
-      $('[data-c-hours]').textContent = nf.format(r.hours);
-      $('[data-c-days]').textContent = nf1.format(r.days);
-      $('[data-c-gross]').textContent = nf.format(r.gross);
-      $('[data-c-transfer]').textContent = nf.format(r.transfer);
-      $('[data-c-net]').textContent = (r.net < 0 ? '-' : '') + nf.format(Math.abs(r.net));
+    var again = $('[data-fd-again]');
+    if (again) {
+      again.addEventListener('click', function () {
+        resetAll();
+        var first = $('#fd-resp'); var top = $('#decision-tool');
+        if (top) { top.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); }
+        if (first) { first.focus({ preventScroll: true }); }
+      });
     }
-    calc.addEventListener('input', run);
-    calc.addEventListener('submit', function (e) { e.preventDefault(); });
-    run();
   }
 
   /* ---------------------------------------------------------- copy link */

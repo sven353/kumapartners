@@ -1,5 +1,17 @@
 # Changelog
 
+## 11 Dec 2026 (Resources: Five Levels of Delegation, WP2 revision)
+
+- Same URL, shell and palette. The page is reorganised as Understand (hero, stop / delegate / use AI, leadership self-reflection), Apply (five levels, AI ladder, examples, decision tool) and Act (downloads, governance, FAQ, closing).
+- New leadership self-reflection section: "Before questioning someone's ability to deliver, have you questioned your ability to delegate?", the Edmondson quotation, the research note with three clickable references, the delegation loop diagram with real HTML text, "A better way to ask" and six prompts. The diagram is a proposed coaching model and is labelled as such.
+- Removed: the opportunity calculator (page section, nav entry, script, styles and `capacity()` in `delegation-logic.js`; source archived in `tools/delegation-resource/archive/calculator/`, not served), the "why" section, the relationship diagram and the four principles on the page.
+- AI rungs are now AI levels: Assist, Draft, Recommend, Act with approval, Act within agreed limits. Five levels explorer, ladder, examples and PDFs use the brief's wording and the marketing budget example. Hero, headings, FAQ (11 questions) and closing follow the brief.
+- Decision tool: seven reworded questions. When AI could act (Level 4 or 5), four checks apply (approved system, tested for this task, permissions defined, monitor and stop). No approved system gives no AI. Any other answer that is not yes holds AI at Level 3 or below. Level 4 means action-specific approval. Unclear outcomes recommend clarifying the brief. New result layout, buttons (Show my recommendation, Assess another responsibility, Download my delegation agreement, Copy recommendation, Print) and privacy copy.
+- Print stylesheet fixed: every level panel prints and no blank pages (checked with a real print to PDF).
+- Downloads: "Put delegation into practice" with the delegation loop added (PDF A4, PNG, SVG). Agreement PDF has the 17 fields and six prompts. Workshop guide has the new 0 to 10, 10 to 20, 20 to 30, 30 to 45, 45 to 55 and 55 to 60 minute plan and the facilitator note. ZIP now has 14 files.
+- SEO and GEO: meta description from the brief, Article, three ImageObject, BreadcrumbList and FAQPage JSON-LD, loop diagram in `sitemap.xml` (image entry), `llms.txt` updated, `resources/` card text updated.
+- Design lock holds. No other pages changed.
+
 ## 11 Dec 2026 (Resources: Five Levels of Delegation in the Age of AI)
 
 - New indexable resource at `/resources/five-levels-of-delegation/`, built on the Necessary Endings shell (nav, footer, dialogs, cookie notice). New files: `resources/delegation.css`, `resources/delegation.js`, `resources/delegation-logic.js`.

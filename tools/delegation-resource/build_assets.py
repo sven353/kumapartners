@@ -15,7 +15,8 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content import LEVELS, LADDER, URL, URL_SHORT, EDITION, TITLE  # noqa: E402
+from content import (LEVELS, LADDER, URL, URL_SHORT, EDITION, TITLE, PROMPTS, WORKSHOP_NOTE,  # noqa: E402
+                     LOOP_CAPTION)
 import art  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 from pypdf import PdfReader, PdfWriter  # noqa: E402
@@ -36,6 +37,7 @@ NAME = {
     "lad": "ai-delegation-ladder",
     "agr": "executive-delegation-agreement-a4",
     "ws": "leadership-team-workshop-guide-a4",
+    "loop": "delegation-communication-loop-kuma-partners",
 }
 KUMA_SVG = ""  # filled below
 
@@ -85,16 +87,16 @@ p{margin:0 0 2mm}
 .soft{background:#E4EFED;border-color:#9fc3c8}
 .cream{background:#F6F1E7;border-color:#d8cfb8}
 .cols{display:flex;gap:5mm}.cols>*{flex:1}
-.ln{margin-top:1mm}.ln i{display:block;height:7.2mm;border-bottom:.6pt solid #9aa8b0}
+.ln{margin-top:1mm}.ln i{display:block;height:6.4mm;border-bottom:.6pt solid #9aa8b0}
 .fields{display:flex;gap:6mm;margin:0 0 4mm}.fields div{flex:1;font-size:10.5pt;color:#4C5A66}.fields i{display:block;border-bottom:.8pt solid #6b7a85;height:7mm}
 .cb{display:inline-block;width:4.2mm;height:4.2mm;border:.9pt solid #10263B;border-radius:.8mm;vertical-align:-.9mm;margin-right:1.8mm}
 .opt{display:flex;gap:2mm;align-items:baseline;margin:0 0 1.6mm}
 .opt b{color:#10263B}
 table{border-collapse:collapse;width:100%%}
-th,td{border:.7pt solid #9aa8b0;padding:2mm 2.5mm;text-align:left;vertical-align:top;font-size:10.5pt}
+th,td{border:.7pt solid #9aa8b0;padding:1.5mm 2.5mm;text-align:left;vertical-align:top;font-size:10.5pt}
 th{background:#E4EFED;font-weight:700;color:#10263B}
 .qr{display:flex;align-items:center;gap:4mm;font-size:10.5pt}
-.qr img{width:24mm;height:24mm;background:#fff;display:block}
+.qr img{width:18mm;height:18mm;background:#fff;display:block}
 .qr p{margin:0;max-width:120mm}
 .band{background:linear-gradient(135deg,#10263B,#136073);color:#fff;border-radius:2.5mm;padding:3.5mm 4.5mm;font-weight:600}
 .band *{color:#fff}
@@ -132,78 +134,85 @@ def qrblock(text):
 def agreement():
     levels = "".join(f'<div class="opt"><span class="cb"></span><span><b>{L["n"]} {L["name"]}</b>: {html.escape(L["line"])}</span></div>' for L in LEVELS)
     ai = ['<div class="opt"><span class="cb"></span><span><b>No AI</b></span></div>'] + [
-        f'<div class="opt"><span class="cb"></span><span><b>{L["n"]} {L["name"]}</b></span></div>' for L in LADDER]
+        f'<div class="opt"><span class="cb"></span><span><b>{L["n"]} {html.escape(L["name"])}</b></span></div>' for L in LADDER]
+    prompts = "".join(f'<div><b>{html.escape(t)}</b>: {html.escape(q)}</div>' for t, q in PROMPTS)
     p1 = f'''
 <p class="small" style="margin-bottom:1mm">Worksheet</p>
 <h1>Executive delegation agreement</h1>
-<p class="lead">Agree who decides what, within which limits, with which AI support. Complete it together and keep a copy each.</p>
-<div class="fields"><div>Delegated by<i></i></div><div>Decision owner<i></i></div></div>
-<h2>1. Responsibility and expected outcome</h2>
-{lines(3)}
-<p class="small" style="margin:2mm 0 0">What does good look like, and how will you both know?</p>
-<h2 style="margin-top:4mm">2. Delegation level</h2>
+<p class="lead">Agree who decides what, within which limits, with which AI support. Complete it together and keep a copy each. This is the blank worksheet. The decision tool on the web page can produce a personalised version.</p>
+<div class="fields"><div>Delegated by<i></i></div><div>Named decision-maker<i></i></div></div>
+<h2>1. Responsibility and why it matters</h2>
+{lines(2)}
+<h2 style="margin-top:3mm">2. Agreed outcome and deadline</h2>
+{lines(1)}
+<h2 style="margin-top:3mm">3. Success indicators</h2>
+{lines(1)}
+<h2 style="margin-top:3mm">4. Human delegation level</h2>
 <p class="small" style="margin-bottom:2mm">Tick one. The level belongs to this responsibility, not to the person.</p>
 {levels}
-<h2 style="margin-top:3mm">3. Decision authority</h2>
-<p class="small" style="margin-bottom:0">What can the owner decide alone? What stays with the leader? What is decided together?</p>
-{lines(3)}
-<h2 style="margin-top:4mm">4. Financial and operational boundaries</h2>
-<div class="cols"><div><p class="small" style="margin-bottom:0">Financial limit</p>{lines(2)}</div><div><p class="small" style="margin-bottom:0">Operational limits (time, scope, customers, suppliers)</p>{lines(2)}</div></div>
+<h2 style="margin-top:3mm">5. Decisions retained and decisions transferred</h2>
+<div class="cols"><div><p class="small" style="margin-bottom:0">Decisions retained by the leader</p>{lines(3)}</div><div><p class="small" style="margin-bottom:0">Decisions transferred</p>{lines(3)}</div></div>
+<h2 style="margin-top:3mm">6. Resources and support</h2>
+<p class="small" style="margin-bottom:0">Time, budget, information, people and coaching.</p>
+{lines(2)}
 '''
     p2 = f'''
-<h2>5. Permitted AI use</h2>
-<p class="small" style="margin-bottom:2mm">Tick the highest rung of the AI Delegation Ladder you allow. Rung 1 Assist, 2 Draft, 3 Recommend, 4 Execute with approval, 5 Execute within boundaries.</p>
+<h2>7. AI level, or no AI</h2>
+<p class="small" style="margin-bottom:2mm">Tick the highest level of the AI Delegation Ladder you allow. This is separate from the human level above.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 4mm">{"".join(ai)}</div>
-<p class="small" style="margin:1mm 0 0">Approved tools and data sources</p>
+<h2 style="margin-top:2mm">8. Approved tools and data</h2>
 {lines(1)}
-<h2 style="margin-top:3mm">6. Human approval requirements</h2>
-<p class="small" style="margin-bottom:0">Who reviews or approves what, before it is used or acted on? Who can stop an AI workflow?</p>
+<h2 style="margin-top:2mm">9. Actions requiring approval</h2>
+<p class="small" style="margin-bottom:0">Who approves which specific action before it happens? Who can stop an AI workflow?</p>
+{lines(1)}
+<h2 style="margin-top:2mm">10. Escalation triggers</h2>
+<p class="small" style="margin-bottom:0">For example: the outcome or deadline is at risk, a limit would be exceeded, an AI output cannot be verified, or something unexpected happens.</p>
+{lines(1)}
+<h2 style="margin-top:2mm">11. Review date</h2>
+<div class="fields" style="margin-bottom:2mm"><div>First review<i></i></div><div>Then every<i></i></div></div>
+<h2>12. The colleague\u2019s understanding, in their own words</h2>
 {lines(2)}
-<h2 style="margin-top:3mm">7. Escalation conditions</h2>
-<p class="small" style="margin-bottom:0">Escalate when: outcome or deadline at risk, a limit would be exceeded, an AI output cannot be verified, someone else is materially affected, or something unexpected happens. Add your own.</p>
-{lines(3)}
-<h2 style="margin-top:3mm">8. Success indicators</h2>
-{lines(2)}
-<h2 style="margin-top:3mm">9. Review date</h2>
-<div class="fields"><div>First review<i></i></div><div>Then every<i></i></div></div>
-<div class="fields" style="margin-top:5mm"><div>Delegated by (signature)<i></i></div><div>Decision owner (signature)<i></i></div><div style="flex:.6">Date<i></i></div></div>
-<p class="small" style="margin:0 0 3mm">Ultimate accountability stays with the leader who delegates. AI supports the work and does not hold accountability.</p>
+<h2 style="margin-top:2mm">13. Unresolved questions</h2>
+{lines(1)}
+<div class="box soft" style="margin-top:1mm;padding:2.5mm 3.5mm"><h3>Before you question performance, ask yourself</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:1mm 5mm;font-size:9pt;line-height:1.3">{prompts}</div></div>
+<div class="fields" style="margin-top:3mm"><div>Agreed by (leader)<i></i></div><div>Agreed by (colleague)<i></i></div><div style="flex:.6">Date<i></i></div></div>
+<p class="small" style="margin:0 0 1mm;font-size:9pt">Ultimate accountability stays with the leader who delegates. The colleague is accountable for decisions within their authority. AI supports the work and does not hold accountability.</p>
 {qrblock("Guidance, the decision tool and the other resources:")}
 '''
-    return doc("Executive delegation agreement | Kuma Partners", "A printable worksheet to agree delegation level, decision authority, boundaries, AI use, approvals, escalation, success indicators and a review date.",
+    return doc("Executive delegation agreement | Kuma Partners", "A printable worksheet to agree delegation level, decision authority, AI use, approvals, escalation triggers and a review date.",
                [page("Executive delegation agreement", p1, 1, 2), page("Executive delegation agreement", p2, 2, 2)])
 
 
 def workshop():
     blocks = [
-        ("0 to 5", "5 minutes", "Introduce the framework",
-         "Everyone shares the same words for the five levels and the two delegation decisions.",
-         ["Show the A3 infographic. Read the five levels aloud.", "Name the three things that are easy to confuse: decision authority, execution responsibility and ultimate accountability.", "State two ground rules: the level belongs to the responsibility, not the person, and Level 5 is not the goal."],
-         "Which level do we use most by default? Which one do we say we use?",
+        ("0 to 10", "10 minutes", "A delegation that did not work",
+         "Start from a real experience, not from theory.",
+         ["Working alone, each person identifies a recent delegation that did not work.", "Write three short answers: what was unclear, what authority was missing and what support was available."],
+         "What did I assume the other person knew?",
+         "One honest example per person."),
+        ("10 to 20", "10 minutes", "Request and understanding",
+         "See how far a request can travel from what was meant.",
+         ["In pairs, compare the original request with what the recipient understood.", "Avoid naming or blaming absent colleagues. Talk about the request, not the person."],
+         "Where did the request and the understanding part company?",
+         "Two or three common gaps."),
+        ("20 to 30", "10 minutes", "The two frameworks",
+         "Share the vocabulary: five human levels and a separate AI ladder.",
+         ["Show the A3 infographic and read the five levels aloud.", "Show the AI Delegation Ladder. Make the point that the two decisions are separate: what a colleague may decide and how much freedom AI has to act."],
+         "Which level do we use most by default?",
          "A shared vocabulary."),
-        ("5 to 15", "10 minutes", "Identify current delegation bottlenecks",
-         "Find where decisions queue up.",
-         ["3 minutes alone: each person writes decisions that wait for them or for one other person, one per note.", "4 minutes: cluster the notes on the wall.", "3 minutes: each person puts three dots on the clusters that cost the most time."],
-         "Where do good people wait for approval? What gets decided twice?",
-         "The top three bottlenecks."),
-        ("15 to 30", "15 minutes", "Assess existing decision authority",
-         "Make visible who really decides today and who should.",
-         ["For each bottleneck, place the current level and the level you would like on the grid on page 4.", "Use the six questions: competence, experience, clarity of outcome, consequence of error, reversibility and constraints.", "Where views differ, ask what would need to be true to move one level up."],
-         "What is the cost of a wrong decision here, and can it be undone?",
-         "Current and target level for each bottleneck."),
-        ("30 to 45", "15 minutes", "Explore human delegation and AI support",
-         "Separate the two delegation decisions: person first, then AI.",
-         ["For each bottleneck, confirm the human level. Name the owner.", "Then choose the highest rung of the AI Delegation Ladder you would allow, using the A3 ladder. Check consequences, reversibility, reliability, confidentiality, regulation and monitoring.", "Write down what AI must not do and who can stop it."],
+        ("30 to 45", "15 minutes", "Choose a real responsibility",
+         "Apply the frameworks to one live example per pair.",
+         ["Each pair chooses one real responsibility.", "Use the decision tool on the web page to agree the human level and the AI level. Check consequences, reversibility, reliability, confidentiality and your ability to monitor and stop the system."],
          "If the AI is wrong, who notices, and how fast?",
-         "Human level, AI rung and a named owner for each bottleneck."),
-        ("45 to 55", "10 minutes", "Agree new responsibilities and boundaries",
-         "Turn the best one or two candidates into agreements.",
-         ["Pair up. Fill in the Executive delegation agreement for the first candidate: owner, level, limits, permitted AI use, approvals and escalation.", "Read each agreement back to the room. Ask only: is it clear, and can it be reversed?"],
-         "What would make you escalate? What are you not allowed to decide?",
-         "One or two draft agreements."),
-        ("55 to 60", "5 minutes", "Define commitments and review dates",
+         "A human level, an AI level and a named decision-maker."),
+        ("45 to 55", "10 minutes", "Agreement and conversation",
+         "Turn the choice into an agreement and practise saying it.",
+         ["Complete the Executive delegation agreement.", "Practise the conversation. The colleague describes their understanding in their own words, and the leader invites disagreement."],
+         "What would you need from me to make this work?",
+         "A draft agreement and a rehearsed conversation."),
+        ("55 to 60", "5 minutes", "Commitments",
          "Leave with owners and dates.",
-         ["Each person names one commitment and a date.", "Agree the first review date, ideally within 30 days.", "Decide who sends the notes."],
+         ["Each participant names one conversation they will hold.", "Agree a review date, ideally within 30 days."],
          "What will be different in a month if this works?",
          "Commitments and a review date."),
     ]
@@ -218,37 +227,40 @@ def workshop():
     p1 = f'''
 <p class="small" style="margin-bottom:1mm">Facilitator's guide</p>
 <h1>Leadership team workshop</h1>
-<p class="lead">Sixty minutes for an executive team. The team leaves knowing where decisions queue up, which level and which AI rung fit each one, and who owns the next step.</p>
+<p class="lead" style="margin-bottom:2.5mm">Sixty minutes for an executive team. The team leaves with one real arrangement changed: the human level, the AI level and the conversation to hold next.</p>
 <div class="cols">
  <div class="box soft"><h3>Who</h3><p style="margin:0">An executive team of 4 to 10 people, with the CEO in the room.</p></div>
- <div class="box soft"><h3>You need</h3><p style="margin:0">The A3 infographic and ladder, one agreement per pair, sticky notes, pens, three dots each and a timer.</p></div>
+ <div class="box soft"><h3>You need</h3><p style="margin:0">The A3 infographic and ladder, one agreement per pair, access to the decision tool on the web page, pens and a timer.</p></div>
 </div>
-<h2 style="margin-top:5mm">Before you start</h2>
+<h2 style="margin-top:3mm">Before you start</h2>
 <ul class="t">
-<li>Ask each person to bring two or three responsibilities they hold that someone else could own.</li>
-<li>Print the two A3 sheets and one agreement per pair, and share the link: <a href="{URL}">{URL_SHORT}</a>.</li>
-<li>Agree with the CEO that Level 5 is not the aim and that no one will be labelled. The level belongs to the responsibility.</li>
-<li>If the room will discuss AI in recruitment, evaluation, financial commitments or regulated work, invite your data protection or compliance contact for the AI step.</li>
+<li>Ask each person to think of one recent delegation that did not go as hoped.</li>
+<li>Print the two A3 sheets and one agreement per pair. Share the link: <a href="{URL}">{URL_SHORT}</a>.</li>
+<li>Agree with the CEO that no one will be labelled. The level belongs to the responsibility, and Level 5 is not the aim.</li>
+<li>If the room will discuss AI in recruitment, evaluation, money or regulated work, invite your data protection or compliance contact.</li>
 </ul>
-<h2 style="margin-top:4mm">The hour at a glance</h2>
+<h2 style="margin-top:3mm">The hour at a glance</h2>
 <table><thead><tr><th style="width:24mm">Minutes</th><th>Step</th><th>Output</th></tr></thead><tbody>{glance}</tbody></table>
-<p class="small" style="margin:2mm 0 0">Total: 60 minutes. Page references: the agenda is on pages 2 and 3, the working grid and commitments are on page 4.</p>
+<p class="small" style="margin:2mm 0 0">Total: 60 minutes. The agenda is on pages 2 and 3. Facilitator notes and commitments are on page 4.</p>
+<div class="box cream" style="margin-top:2.5mm;padding:2.5mm 4mm"><h3>Facilitator note</h3><p style="margin:0">''' + html.escape(WORKSHOP_NOTE) + f'''</p></div>
 '''
     p2 = "<h2 style=\"margin-bottom:2mm\">Agenda, part one</h2>" + "".join(blk(*b) for b in blocks[:3])
     p3 = "<h2 style=\"margin-bottom:2mm\">Agenda, part two</h2>" + "".join(blk(*b) for b in blocks[3:])
-    rows = "".join('<tr style="height:15mm"><td></td><td></td><td></td><td></td><td></td></tr>' for _ in range(4))
-    crow = "".join('<tr style="height:11mm"><td></td><td></td><td></td></tr>' for _ in range(4))
+    prompts = "".join(f'<tr><td style="width:32mm"><b>{html.escape(t)}</b></td><td>{html.escape(q)}</td></tr>' for t, q in PROMPTS)
+    crow = "".join('<tr style="height:12mm"><td></td><td></td><td></td></tr>' for _ in range(5))
     p4 = f'''
-<h2>Working grid: bottlenecks, levels and AI rungs</h2>
-<table><thead><tr><th>Bottleneck decision</th><th style="width:20mm">Level now</th><th style="width:22mm">Level target</th><th style="width:26mm">AI rung</th><th style="width:30mm">Owner</th></tr></thead><tbody>{rows}</tbody></table>
+<h2>Before you question performance, ask yourself</h2>
+<table><tbody>{prompts}</tbody></table>
+<p class="small" style="margin:2mm 0 0">If any answer is no, start with a conversation rather than a judgement. If expectations and support are clear but performance remains poor, address capability, workload or conduct fairly and directly.</p>
 <h2 style="margin-top:5mm">Commitments and review</h2>
-<table><thead><tr><th>Commitment</th><th style="width:40mm">Owner</th><th style="width:32mm">By when</th></tr></thead><tbody>{crow}</tbody></table>
+<table><thead><tr><th>The conversation I will hold</th><th style="width:40mm">With whom</th><th style="width:32mm">By when</th></tr></thead><tbody>{crow}</tbody></table>
 <div class="fields" style="margin-top:4mm"><div>First review date<i></i></div><div>Notes sent by<i></i></div></div>
 <div class="box cream" style="margin-bottom:4mm"><h3>Watch for</h3><ul class="t" style="margin:0">
 <li>Everything lands on Level 5. Ask about risk and reversibility.</li>
 <li>AI used as a reason to leave accountability unclear. Name the person.</li>
+<li>Clarity treated as the only cause. Explore capability, resources and conflicting priorities too.</li>
 <li>People being described as beginners or experts. Bring it back to the specific responsibility.</li></ul></div>
-{qrblock("Resources, the decision tool and the calculator:")}
+{qrblock("Resources and the decision tool:")}
 '''
     return doc("Leadership team workshop: facilitator's guide | Kuma Partners", "A 60-minute facilitator's guide for executive teams on the five levels of delegation and AI support.",
                [page("Leadership team workshop", p1, 1, 4), page("Leadership team workshop", p2, 2, 4), page("Leadership team workshop", p3, 3, 4), page("Leadership team workshop", p4, 4, 4)])
@@ -275,13 +287,15 @@ h1{{font:700 68px/1.04 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0
 
 
 def main():
-    from art import infographic_svg, ladder_svg, write_qr
+    from art import infographic_svg, ladder_svg, loop_svg, write_qr
     write_qr(OUT)
 
     inf = infographic_svg()
     lad = ladder_svg()
     (OUT / f"{NAME['inf']}.svg").write_text(inf, encoding="utf-8")
     (OUT / f"{NAME['lad']}.svg").write_text(lad, encoding="utf-8")
+    loop = loop_svg()
+    (OUT / f"{NAME['loop']}.svg").write_text(loop, encoding="utf-8")
 
     docs = {NAME["agr"]: agreement(), NAME["ws"]: workshop()}
     for n, h in docs.items():
@@ -301,6 +315,18 @@ def main():
             page_.pdf(path=str(pdf), width="297mm", height="420mm", print_background=True, prefer_css_page_size=True, tagged=True)
             page_.close()
             finish_pdf(pdf, title, "A3 printable infographic", 1)
+        # delegation loop: A4 landscape PDF (vector) and PNG (3x)
+        lp = b.new_page(viewport={"width": 1400, "height": 990}, device_scale_factor=3)
+        ltitle = "The delegation loop: unclear expectations and a better conversation"
+        lp.set_content(f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{html.escape(ltitle)}</title><style>@page{{size:297mm 210mm;margin:0}}html,body{{margin:0}}svg{{display:block;width:297mm;height:210mm}}</style></head><body>{loop}</body></html>')
+        lp.wait_for_timeout(700)
+        lp.evaluate("()=>{const s=document.querySelector('svg');s.style.width='1400px';s.style.height='990px'}")
+        lp.screenshot(path=str(OUT / f"{NAME['loop']}.png"), full_page=False, clip={"x": 0, "y": 0, "width": 1400, "height": 990})
+        lp.evaluate("()=>{const s=document.querySelector('svg');s.style.width='297mm';s.style.height='210mm'}")
+        lpdf = OUT / f"{NAME['loop']}.pdf"
+        lp.pdf(path=str(lpdf), width="297mm", height="210mm", print_background=True, prefer_css_page_size=True, tagged=True)
+        lp.close()
+        finish_pdf(lpdf, ltitle, "A4 landscape diagram", 1)
         # A4 documents
         for n, h in docs.items():
             pg = b.new_page()
@@ -328,7 +354,7 @@ def main():
 
     # thumbnails from page 1 of each PDF
     thumbs = {"thumb-infographic.webp": OUT / f"{NAME['inf']}-a3.pdf", "thumb-ladder.webp": OUT / f"{NAME['lad']}-a3.pdf",
-              "thumb-agreement.webp": OUT / f"{NAME['agr']}.pdf", "thumb-workshop.webp": OUT / f"{NAME['ws']}.pdf"}
+              "thumb-loop.webp": OUT / f"{NAME['loop']}.pdf", "thumb-agreement.webp": OUT / f"{NAME['agr']}.pdf", "thumb-workshop.webp": OUT / f"{NAME['ws']}.pdf"}
     for t, src in thumbs.items():
         with tempfile.TemporaryDirectory() as d:
             subprocess.run(["pdftoppm", "-r", "50", "-f", "1", "-l", "1", "-png", str(src), f"{d}/t"], check=True, stderr=subprocess.DEVNULL)
@@ -341,6 +367,9 @@ def main():
         with Image.open(OUT / f"{NAME[key]}.png") as im:
             im.convert("RGB").resize((1188, 1680), Image.LANCZOS).save(OUT / out, quality=82, method=6)
 
+    with Image.open(OUT / f"{NAME['loop']}.png") as im:
+        im.convert("RGB").resize((1400, 990), Image.LANCZOS).save(OUT / f"{NAME['loop']}-web.webp", quality=84, method=6)
+
     # resource pack
     readme = ("Five Levels of Delegation in the Age of AI: resource pack\n"
               "Kuma Partners · " + EDITION + "\n\n"
@@ -348,12 +377,14 @@ def main():
               "2. ai-delegation-ladder-a3.pdf (PNG and SVG versions included)\n"
               "3. executive-delegation-agreement-a4.pdf\n"
               "4. leadership-team-workshop-guide-a4.pdf\n"
+              "5. delegation-communication-loop-kuma-partners (A4 PDF, PNG and SVG)\n"
               "QR code (PNG and SVG) always links to " + URL + "\n\n"
-              "Free to use and share with attribution to Kuma Partners. The framework is a practical decision aid and a Kuma Partners adaptation of established decision-authority thinking. It is not a validated assessment and not legal advice.\n")
+              "Free to use and share with attribution to Kuma Partners. The frameworks are practical decision aids. The human model is a Kuma Partners adaptation of established decision-authority thinking and the AI ladder is a proposed Kuma Partners framework. Neither is a validated assessment and neither is legal advice.\n")
     members = [(OUT / f, f) for f in (
         f"{NAME['inf']}-a3.pdf", f"{NAME['inf']}.png", f"{NAME['inf']}.svg",
         f"{NAME['lad']}-a3.pdf", f"{NAME['lad']}.png", f"{NAME['lad']}.svg",
         f"{NAME['agr']}.pdf", f"{NAME['ws']}.pdf",
+        f"{NAME['loop']}.pdf", f"{NAME['loop']}.png", f"{NAME['loop']}.svg",
         "five-levels-of-delegation-qr-code.png", "five-levels-of-delegation-qr-code.svg")]
     z = OUT / "five-levels-of-delegation-resource-pack.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
