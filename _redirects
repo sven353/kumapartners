@@ -138,6 +138,14 @@ http://www.kumapartners.eu/*     https://www.kuma.partners/:splat    301!
 /ppi-engagement/admin   /poll-admin.html     200!
 /ppi-engagement/moderator /poll-mod.html     200!
 
+# Across Legal engagement poll (Jungle Sessions, 17 Dec 2026). Unlisted, noindex, not in the sitemap, not in the nav.
+# Audience page, big-screen results, facilitator admin and moderator. The API is netlify/functions/across.mjs (/api/across/*).
+/across-legal-engagement         /across.html         200!
+/across-legal-engagement/        /across.html         200!
+/across-legal-engagement/screen  /across-screen.html  200!
+/across-legal-engagement/admin   /across-admin.html   200!
+/across-legal-engagement/moderator /across-mod.html   200!
+
 # constellr debrief (private, unlisted, noindex): new design. The address and the personalised links
 # (/constellr-review?name=...&role=...&coach=...) stay the same. constellr-review.html is the old file, kept for rollback.
 /constellr-review-v2.html /constellr-review         301!

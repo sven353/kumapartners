@@ -213,3 +213,7 @@ Kuma Partners is presented as an international executive advisory brand, not an 
 ## 7. Deployment
 
 Netlify deploys straight from the `main` branch of this repository. There is no CI step and no build command: whatever is on `main` is what ships. The usual flow is to commit locally, then push to `main` once changes have been checked in a browser (both viewport ranges and the DOM tag balance, since there is no linter running on save). After a push, Netlify's edge deploy is typically live within a minute.
+
+## Across Legal engagement poll (`/across-legal-engagement/`)
+
+Unlisted Spanish poll for the Jungle Session on 17 Dec 2026, a second event on the PPI poll code. Own function (`netlify/functions/across.mjs`, `/api/across/*`) and own store. Facilitator guide, architecture, tests and the delete procedure are in `tools/across-legal-engagement/README.md`. Environment variables: `ACROSS_ADMIN_KEY` (falls back to `POLL_ADMIN_KEY`), optional `ACROSS_MOD_KEY`.

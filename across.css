@@ -1,0 +1,28 @@
+/* Across Legal engagement poll: small additions on top of poll.css (same tokens, same components). */
+.ac-eyebrow{display:block;font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav-deep);margin:0 0 .7em}
+.pl-hero .ac-eyebrow,.ps .ac-eyebrow{color:var(--lav)}
+.pl-hero .ac-eyebrow{margin:-14px 0 10px}
+.ps .ac-eyebrow{font-size:clamp(14px,1.5vw,22px);margin-bottom:1em}
+.pa-head .ac-eyebrow{display:inline-block;margin:0 0 6px;font-size:12px}
+.ac-meta{color:var(--muted-l);font-size:14px;margin-top:.4em}
+.ps .ac-meta{color:var(--muted-d);font-size:clamp(16px,1.6vw,24px);margin-top:.5em}
+.ps-left .ac-meta:first-of-type{margin-top:1.6em}
+.ac-welcome{display:grid;gap:14px;padding:6px 2px 2px}
+.ac-welcome p{font-size:17px;line-height:1.55}
+.ac-hello{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.015em}
+.ac-strong{font-weight:700;color:var(--ink)}
+.ac-welcome .btn{margin-top:6px;justify-self:start}
+.ac-offline{position:fixed;z-index:50;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));display:grid;gap:2px;padding:12px 16px;border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 8px 28px rgba(11,21,35,.35);font-size:15px;line-height:1.35}
+.ac-offline[hidden]{display:none}
+.ac-offline strong{font-family:var(--font-display);font-weight:700}
+.ac-offline span{color:var(--muted-d)}
+.pr-multi{margin-top:4px;font-size:.85em;opacity:.85}
+.ps .pr-multi{font-size:clamp(14px,1.4vw,20px)}
+/* big screen: larger secondary text for projection from the back of a room */
+.ps .chip{font-size:clamp(16px,1.5vw,28px);min-height:0;padding:.3em .9em}
+.ps .pr-n{font-size:clamp(16px,1.5vw,28px)}
+.ps .ps-status{font-size:clamp(16px,1.5vw,28px)}
+.ps .ps-bottom .ps-url{font-size:clamp(16px,1.5vw,28px)}
+.ps .ps-count span{font-size:clamp(22px,2.2vw,40px)}
+.ps .ps-sub{font-size:clamp(18px,1.7vw,32px)}
+.ps .qa-card .qa-text{font-size:clamp(20px,2vw,36px)}

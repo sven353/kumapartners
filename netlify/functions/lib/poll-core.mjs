@@ -14,6 +14,15 @@
 // Environment variable (set in Netlify, never in the repo): POLL_ADMIN_KEY, the presenter passphrase.
 
 import { createHash, timingSafeEqual, randomBytes } from 'node:crypto';
+import { AsyncLocalStorage } from 'node:async_hooks';
+
+// Event options. The PPI poll passes none, so nothing below changes for it. Another event (see across.mjs) passes:
+//   defaults  the starting questions     stop      stop words for the word cloud
+//   moderate  new live Q&A items start hidden until the moderator shows them
+//   quietFeed live Q&A and open text are never pushed to the phones automatically
+//   file      prefix of the CSV file name   meta  { id, title } shown in the admin header
+const als = new AsyncLocalStorage();
+const ev = () => als.getStore() || {};
 
 export const MODES = ['rehearsal', 'live'];
 export const TYPES = ['single', 'multiple', 'scale', 'cloud', 'text', 'qa', 'wall'];
@@ -98,6 +107,8 @@ export const secsOf = (q) => {
   const n = q && Number.isFinite(q.secs) ? q.secs : (q && DEFAULT_SECS[q.type]) || 0;
   return Math.max(0, Math.min(n, 600));
 };
+const clr = () => (ev().meta ? { ended: false } : {});
+const autoPhonesOn = (state, q) => state.autoPhones !== false && q.type !== 'text' && !(ev().quietFeed && isFeed(q));
 const autoOf = (q) => !q || q.auto !== false;
 const deadline = (q) => (secsOf(q) ? Date.now() + secsOf(q) * 1000 : null);
 
@@ -147,7 +158,15 @@ export function sanitizeQuestions(list) {
       out.low = clean(q.low, 30);
       out.high = clean(q.high, 30);
     }
-    if (q.type === 'cloud') out.words = 3;
+    if (q.type === 'cloud') {
+      const w = parseInt(q.words, 10);
+      out.words = Number.isFinite(w) ? Math.min(Math.max(w, 1), 3) : 3;
+      if (q.phrases === true) out.phrases = true;
+    }
+    const ml = parseInt(q.maxlen, 10);
+    if (Number.isFinite(ml) && q.type !== 'single' && q.type !== 'multiple' && q.type !== 'scale') out.maxlen = Math.min(Math.max(ml, 10), 280);
+    const hint = clean(q.hint, 200);
+    if (hint) out.hint = hint;
     const secs = parseInt(q.secs, 10);
     if (Number.isFinite(secs)) out.secs = Math.min(Math.max(secs, 0), 600);
     if (q.auto === false) out.auto = false;
@@ -174,15 +193,15 @@ export function validateAnswer(q, a) {
       if (!Array.isArray(a)) return null;
       const words = [];
       for (const w of a.slice(0, 6)) {
-        const v = clean(w, 40).toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+        const v = clean(w, q.maxlen || 40).toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
         if (v && !words.includes(v)) words.push(v);
       }
-      return words.length ? words.slice(0, 3) : null;
+      return words.length ? words.slice(0, q.words || 3) : null;
     }
     case 'text':
     case 'qa':
     case 'wall': {
-      const s = clean(a, 280);
+      const s = clean(a, q.maxlen || 280);
       return s || null;
     }
     default:
@@ -212,9 +231,10 @@ const getJSON = (store, key) => store.get(key, { type: 'json', consistency: 'str
 async function loadConfig(store, { seed = false } = {}) {
   let cfg = await getJSON(store, K.config);
   if (!cfg || !Array.isArray(cfg.questions)) {
-    cfg = { questions: DEFAULT_QUESTIONS, seeded: false, v: 3 };
+    const dq = ev().defaults || DEFAULT_QUESTIONS;
+    cfg = { questions: dq, seeded: false, v: 3 };
     if (seed) {
-      cfg = { questions: DEFAULT_QUESTIONS, seeded: true, v: 3 };
+      cfg = { questions: dq, seeded: true, v: 3 };
       await store.setJSON(K.config, cfg);
     }
   } else if (!(cfg.v >= 3)) {
@@ -281,12 +301,17 @@ async function clearPrefix(store, prefix) {
 
 export const STOP = new Set(['a', 'an', 'the', 'it', 'its', 'of', 'to', 'and', 'or', 'is', 'are', 'am', 'was', 'be', 'in', 'on', 'at', 'for', 'with', 'as', 'by', 'i', 'me', 'my', 'we', 'you', 'your', 'this', 'that', 'so', 'too', 'very', 'just', 'but']);
 // one person counts a word once, however often they type it
-function wordsOf(entries) {
+function wordsOf(entries, phrases = false) {
   const out = new Set();
+  const stop = ev().stop || STOP;
+  if (phrases) {
+    for (const e of entries) { const w = String(e).toLowerCase().trim().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''); if (w) out.add(w); }
+    return out;
+  }
   for (const e of entries) {
     for (const raw of String(e).toLowerCase().split(/\s+/)) {
       const w = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
-      if (w.length > 1 && !STOP.has(w)) out.add(w);
+      if (w.length > 1 && !stop.has(w)) out.add(w);
     }
   }
   if (!out.size) for (const e of entries) { const w = String(e).toLowerCase().trim(); if (w) out.add(w); }
@@ -311,7 +336,7 @@ function aggregate(q, votes, hidden = new Set(), { admin = false } = {}) {
   if (q.type === 'cloud') {
     // every answer is split into single words, so "it sure" and "not sure" both count for "sure"
     const m = new Map();
-    for (const v of votes) for (const w of wordsOf(v.a)) m.set(w, (m.get(w) || 0) + 1);
+    for (const v of votes) for (const w of wordsOf(v.a, q.phrases === true)) m.set(w, (m.get(w) || 0) + 1);
     let words = [...m].map(([w, c]) => ({ w, c, hidden: hidden.has('w:' + w) }));
     if (!admin) words = words.filter((x) => !x.hidden);
     words.sort((a, b) => b.c - a.c || a.w.localeCompare(b.w));
@@ -338,7 +363,7 @@ async function tick(store, cfg, state) {
   const fresh = await loadState(store);
   if (fresh.phase !== 'open' || fresh.oid !== state.oid || fresh.endsAt !== state.endsAt) return fresh;
   if (!isFeed(q)) await freezeResults(store, fresh.mode, q);
-  Object.assign(fresh, { phase: 'shown', phones: fresh.autoPhones !== false && q.type !== 'text', endsAt: null });
+  Object.assign(fresh, { phase: 'shown', phones: autoPhonesOn(fresh, q), endsAt: null });
   await saveState(store, fresh);
   return fresh;
 }
@@ -383,7 +408,7 @@ function publicState(cfg, state) {
   const q = state.qid ? cfg.questions.find((x) => x.id === state.qid) : null;
   const out = {
     rev: state.rev, phase: q ? state.phase : 'idle', phones: !!state.phones && state.phase === 'shown',
-    oid: state.oid || null, index: q ? cfg.questions.indexOf(q) + 1 : 0, total: cfg.questions.length,
+    oid: state.oid || null, ...(ev().meta ? { ended: !!state.ended && !q } : {}), index: q ? cfg.questions.indexOf(q) + 1 : 0, total: cfg.questions.length,
     now: Date.now(), endsAt: q && state.phase === 'open' && state.endsAt ? state.endsAt : null, secs: q ? secsOf(q) : 0
   };
   if (q && (state.phase === 'open' || state.phase === 'shown')) out.question = q;
@@ -405,7 +430,7 @@ async function overview(store, seed) {
   const state = await tick(store, cfg, await loadState(store));
   const counts = {};
   await Promise.all(cfg.questions.map(async (q) => { counts[q.id] = await countFor(store, state.mode, q); }));
-  return { config: { questions: cfg.questions }, state, counts, now: Date.now() };
+  return { config: { questions: cfg.questions }, state, counts, now: Date.now(), event: ev().meta || null };
 }
 
 // Live Q&A moderation. Used by the presenter page and by the optional moderator page.
@@ -449,6 +474,17 @@ async function qaAction(store, cfg, state, b) {
   }
 }
 
+export async function purgeResponses(store) {
+  let removed = 0;
+  for (const m of MODES) {
+    removed += (await clearPrefix(store, K.votesMode(m))) + (await clearPrefix(store, K.finalMode(m))) + (await clearPrefix(store, K.hiddenMode(m))) + (await clearPrefix(store, K.qaMode(m)));
+  }
+  const state = await loadState(store);
+  Object.assign(state, { phase: state.qid ? 'ready' : 'idle', phones: false, oid: null, qaCur: null, endsAt: null });
+  await saveState(store, state);
+  return { removed };
+}
+
 async function adminAction(store, b) {
   const act = b && b.action;
   const cfg = await loadConfig(store, { seed: true });
@@ -473,7 +509,7 @@ async function adminAction(store, b) {
       return overview(store, false);
     }
     case 'restore': {
-      await store.setJSON(K.config, { questions: DEFAULT_QUESTIONS, seeded: true, v: 3 });
+      await store.setJSON(K.config, { questions: ev().defaults || DEFAULT_QUESTIONS, seeded: true, v: 3 });
       Object.assign(state, { qid: null, phase: 'idle', phones: false, oid: null });
       await saveState(store, state);
       return overview(store, false);
@@ -487,7 +523,7 @@ async function adminAction(store, b) {
     case 'select': {
       const q = qOf(b.qid);
       if (!q) throw bad('Unknown question.');
-      Object.assign(state, { qid: q.id, phase: 'ready', phones: false, oid: null });
+      Object.assign(state, { qid: q.id, phase: 'ready', phones: false, oid: null , ...clr() });
       await saveState(store, state);
       return overview(store, false);
     }
@@ -495,7 +531,7 @@ async function adminAction(store, b) {
       const i = state.qid ? cfg.questions.findIndex((x) => x.id === state.qid) : -1;
       const q = cfg.questions[i + 1];
       if (!q) throw bad('That was the last question.', 409);
-      Object.assign(state, { qid: q.id, phase: 'ready', phones: false, oid: null });
+      Object.assign(state, { qid: q.id, phase: 'ready', phones: false, oid: null , ...clr() });
       await saveState(store, state);
       return overview(store, false);
     }
@@ -509,12 +545,17 @@ async function adminAction(store, b) {
       const q = cfg.questions[i + 1];
       if (!q) throw bad('That was the last question.', 409);
       await store.delete(K.final(mode, q.id));
-      Object.assign(state, { qid: q.id, phase: 'open', phones: false, oid: rid('p'), endsAt: deadline(q) });
+      Object.assign(state, { qid: q.id, phase: 'open', phones: false, oid: rid('p'), endsAt: deadline(q) , ...clr() });
+      await saveState(store, state);
+      return overview(store, false);
+    }
+    case 'end': {
+      Object.assign(state, { qid: null, phase: 'idle', phones: false, oid: null, qaCur: null, endsAt: null, ended: true });
       await saveState(store, state);
       return overview(store, false);
     }
     case 'idle': {
-      Object.assign(state, { qid: null, phase: 'idle', phones: false, oid: null });
+      Object.assign(state, { qid: null, phase: 'idle', phones: false, oid: null, ...clr() });
       await saveState(store, state);
       return overview(store, false);
     }
@@ -532,7 +573,7 @@ async function adminAction(store, b) {
       if (state.phase !== 'open' && state.phase !== 'shown') throw bad('Open the poll first.', 409);
       if (!isFeed(q)) await freezeResults(store, mode, q);
       // results go to the phones at once, except for open text (that stays on the main screen unless published by hand)
-      Object.assign(state, { phase: 'shown', phones: state.autoPhones !== false && q.type !== 'text', endsAt: null });
+      Object.assign(state, { phase: 'shown', phones: autoPhonesOn(state, q), endsAt: null });
       await saveState(store, state);
       return overview(store, false);
     }
@@ -585,6 +626,11 @@ async function adminAction(store, b) {
       if (state.qid === q.id) { Object.assign(state, { phase: 'ready', phones: false, oid: null, qaCur: null }); await saveState(store, state); }
       return { ...(await overview(store, false)), removed: n };
     }
+    case 'wipe': {
+      // every response of this event in both modes. Questions and settings stay. Needs the typed word DELETE.
+      if (b.confirm !== 'DELETE') throw bad('Type DELETE to confirm.', 409);
+      return { ...(await purgeResponses(store)), ...(await overview(store, false)) };
+    }
     case 'qa_keys':
     case 'qa_get':
     case 'qa_hide':
@@ -593,7 +639,7 @@ async function adminAction(store, b) {
       return qaAction(store, cfg, state, b);
     case 'export': {
       const stamp = new Date().toISOString().slice(0, 10);
-      return { csv: await buildCsv(store, mode, cfg), filename: `poll-${mode}-${stamp}.csv` };
+      return { csv: await buildCsv(store, mode, cfg), filename: `${ev().file || 'poll'}-${mode}-${stamp}.csv` };
     }
     default:
       throw bad('Unknown action.');
@@ -602,7 +648,11 @@ async function adminAction(store, b) {
 
 // ---------- request handler ----------
 
-export async function handle(req, store, env = {}) {
+export function handle(req, store, env = {}, options = {}) {
+  return als.run(options, () => handleInner(req, store, env));
+}
+
+async function handleInner(req, store, env) {
   const { method, route, query = {}, body } = req;
   try {
     if (route === 'state' && method === 'GET') {
@@ -652,7 +702,7 @@ export async function handle(req, store, env = {}) {
       if (isFeed(q)) {
         const base = who(b.voter);
         const key = K.qa(state.mode, q.id, base + '~' + Date.now().toString(36) + randomBytes(2).toString('hex'));
-        await store.setJSON(key, { a, t: Date.now() });
+        await store.setJSON(key, ev().moderate ? { a, t: Date.now(), h: 1 } : { a, t: Date.now() });
         // limit per person: the first three keys (in sorted order) stay, a later one is taken back
         const mine = (await keysUnder(store, K.qa(state.mode, q.id, base + '~'))).sort();
         const at = mine.indexOf(key);

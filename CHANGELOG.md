@@ -1,5 +1,12 @@
 # Changelog
 
+## 12 Dec 2026 (Across Legal engagement poll, Jungle Sessions 17 Dec 2026)
+
+- New unlisted Spanish audience poll at `/across-legal-engagement/` (screen, admin and moderator below it), built on the PPI poll. Separate function `netlify/functions/across.mjs` at `/api/across/*` with its own store, so the PPI poll and its data are not touched.
+- `netlify/functions/lib/poll-core.mjs`: optional event options (starting questions, stop words, moderated live questions, no automatic phone push of open text, hint, length limits, one-word and whole-phrase clouds, end-of-session state, delete of all responses). The PPI poll passes none.
+- New files: `across.html`, `across-screen.html`, `across-admin.html`, `across-mod.html`, `across-poll.js`, `across-render.js`, `across-qa.js`, `across-screen.js`, `across-admin.js`, `across-mod.js`, `across.css`, `netlify/functions/across.mjs`, `netlify/functions/across-cleanup.mjs`, `netlify/functions/lib/across-event.mjs`, `tools/across-legal-engagement/`.
+- Five lines added to `_redirects`. No sitemap entry (noindex). Responses are deleted automatically from 18 Dec 2026, 10:00 Madrid.
+
 ## 12 Dec 2026 (Annual review and planning: Step 4 redesigned as a letter to your future self)
 
 - Personal workbook page 4 is now "Dear me", a one-page letter on writing lines: what I am proud of, my promises to you (with three things I hope to celebrate), what I want you to remember, a signature and a date. Pages 1 to 3 are unchanged and the workbook stays four pages. The old "Before you go" cards and the QR block are removed from page 4.
