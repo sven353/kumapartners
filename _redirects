@@ -170,3 +170,5 @@ http://www.kumapartners.eu/*     https://www.kuma.partners/:splat    301!
 /resources/karisma/2026-review-2027-plan/index.html  /resources/karisma/2026-review-2027-plan/  301!
 # Five Levels of Delegation resource (11 Dec 2026): served from a folder, indexable, in the sitemap.
 /resources/five-levels-of-delegation/index.html  /resources/five-levels-of-delegation/  301!
+# Annual review and planning resource (12 Dec 2026): permanent address without a year, served from a folder, indexable, in the sitemap.
+/resources/annual-review-and-planning/index.html  /resources/annual-review-and-planning/  301!
