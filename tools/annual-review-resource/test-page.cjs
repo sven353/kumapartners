@@ -22,11 +22,11 @@ const sh=c=>cp.execSync(c,{maxBuffer:1<<26}).toString();
  t('og image file',fs.existsSync(ROOT+'/assets/og-annual-review-and-planning.jpg')&&/og:image" content="https:\/\/www\.kuma\.partners\/assets\/og-annual-review-and-planning\.jpg/.test(html));
  const ld=JSON.parse(g(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/));const types=ld['@graph'].map(x=>x['@type']);
  t('schema types',['Article','BreadcrumbList','ImageObject','FAQPage'].every(x=>types.includes(x)),types);
- const faqS=ld['@graph'].find(x=>x['@type']==='FAQPage').mainEntity;const faqH=(html.match(/<details class="ar-q">/g)||[]).length;t('faq schema = visible',faqS.length===faqH&&faqH===7);
+ const faqS=ld['@graph'].find(x=>x['@type']==='FAQPage').mainEntity;const faqH=(html.match(/<details class="ar-q">/g)||[]).length;t('faq schema = visible',faqS.length===faqH&&faqH===8);
  t('one h1',(html.match(/<h1/g)||[]).length===1);
  const hs=[...html.matchAll(/<h([1-6])[ >]/g)].map(m=>+m[1]);let ok=true;for(let i=1;i<hs.length;i++)if(hs[i]-hs[i-1]>1)ok=false;t('heading order',ok);
  // ---- brief copy
- const must=['Look back. Learn.','2026 Review &amp; 2027 Plan','Before rushing into another year, take the time to understand what the last one taught you and make deliberate choices about what comes next.','A practical toolkit for individuals, CEOs and leadership teams to reflect, learn and plan the year ahead.','Download your workbook','Run this with your team','Free resources. No registration required.','Who facilitates the facilitator?','When you lead a business, you are also part of the team you are trying to challenge.','Explore our executive offsites','Speak with a Kuma Partners adviser','Keep your letter somewhere safe and set a reminder to open it in December 2027.'];
+ const must=['Look back. Learn.','2026 Review &amp; 2027 Plan','Before rushing into another year, take the time to understand what the last one taught you and make deliberate choices about what comes next.','A practical toolkit for individuals, CEOs and leadership teams to reflect, learn and plan the year ahead.','Download your workbook','Run this with your team','Free resources. No registration required.','Who facilitates the facilitator?','When you lead a business, you are also part of the team you are trying to challenge.','Explore our executive offsites','Speak with a Kuma Partners adviser'];
  for(const m of must)t('copy: '+m.slice(0,40),html.includes(m));
  // ---- sitemap, redirects, hub, robots
  const sm=fs.readFileSync(ROOT+'/sitemap.xml','utf8');t('sitemap entry',sm.includes('<loc>https://www.kuma.partners/resources/annual-review-and-planning/</loc>'));t('sitemap karisma not listed',!/karisma/i.test(sm));
@@ -45,7 +45,9 @@ const sh=c=>cp.execSync(c,{maxBuffer:1<<26}).toString();
   t('pdf raw bytes no karisma '+f,!/karisma/i.test(fs.readFileSync(`${A}/${f}`).toString('latin1')));
   if(f.endsWith('workbook.pdf')||f.includes('sheet')||f.includes('guide')||f.includes('team'))t('pdf has Kuma URL '+f,/kuma\.partners\/resources\/annual-review-and-planning/.test(tx));}
  const wbTx=sh(`pdftotext "${A}/kuma-partners-2026-review-2027-plan-workbook.pdf" -`);
- for(const s of ['Highs and lows','Lessons','My 2027','Dear me','Business','Relationships','Health','Mind','Time and freedom','big audacious goal','cost of not changing','open it in December 2027'])t('workbook has '+s,new RegExp(s,'i').test(wbTx));
+  {const p4=(wbTx.split('\f')[3]||'');for(const b of ['KPI','performance indicator','accountability','SMART','Before you go'])t('page 4 lacks '+b,!new RegExp(b,'i').test(p4));}
+ for(const s of ['A letter to your future self','What might my three measurable outcomes look like?','Spend 12 weekends with my family','They are a way to recognise progress, not a measure of your worth','you do not have to repeat everything you have already written','A year from now, these words will be waiting for you'])t('page has '+s,html.includes(s));
+ for(const s of ['Highs and lows','Lessons','My 2027','Dear me','Business','Relationships','Health','Mind','Time and freedom','big audacious goal','cost of not changing','open it in December 2027','Dear future me','WHAT I AM PROUD OF','MY PROMISES TO YOU','Three things I hope to celebrate with you','WHAT I WANT YOU TO REMEMBER','With love','A small gift to your future self'])t('workbook has '+s,new RegExp(s,'i').test(wbTx));
  // ---- ZIP
  const zl=sh(`unzip -Z1 "${A}/kuma-partners-2026-review-2027-planning-toolkit.zip"`).trim().split('\n');
  t('zip members',zl.length===8&&zl.includes('README.txt'),zl);t('zip names clean',zl.every(n=>!/karisma/i.test(n)));
@@ -82,8 +84,7 @@ const sh=c=>cp.execSync(c,{maxBuffer:1<<26}).toString();
  await c.grantPermissions(['clipboard-read','clipboard-write'],{origin:BASE});await p.click('[data-ar-copy]');await p.waitForTimeout(300);
  t('copy status',/Link copied/.test(await p.textContent('[data-ar-status]')));
  // print agenda
- await p.emulateMedia({media:'print'});const vis=await p.$eval('.ar-stack',e=>getComputedStyle(e).display);t('print hides decorative stack',vis==='none');await p.emulateMedia({media:'screen'});
- const pdfb=await p.pdf({format:'A4',printBackground:true});fs.writeFileSync('/tmp/t/ar/print.pdf',pdfb);const ptx=sh('pdftotext /tmp/t/ar/print.pdf -');t('print has agenda and all sections',/Set the context/.test(ptx)&&/Who facilitates the facilitator/.test(ptx)&&/Frequently asked/.test(ptx));
+ await p.emulateMedia({media:'print'});const vis=await p.$eval('.ar-stack',e=>getComputedStyle(e).display);t('print hides decorative stack',vis==='none');const pdfb=await p.pdf({format:'A4',printBackground:true});fs.writeFileSync('/tmp/t/ar/print.pdf',pdfb);const ptx=sh('pdftotext /tmp/t/ar/print.pdf -');await p.emulateMedia({media:'screen'});t('print has agenda and all sections',/Set the context/.test(ptx)&&/Who facilitates the facilitator/.test(ptx)&&/Frequently asked/.test(ptx));
  const blank=sh('pdfinfo /tmp/t/ar/print.pdf').match(/Pages:\s+(\d+)/)[1];let nb=0;for(let i=1;i<=+blank;i++){if(sh(`pdftotext -f ${i} -l ${i} /tmp/t/ar/print.pdf -`).trim().length<20)nb++}t('print no blank pages',nb===0,nb);
  // axe, overflow, targets, widths
  if(AX){await p.addScriptTag({path:AX});const r=await p.evaluate(async()=>await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa']}));t('axe 1280 violations 0',r.violations.length===0,r.violations.map(v=>v.id+':'+v.nodes.length));}

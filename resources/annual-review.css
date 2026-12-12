@@ -136,6 +136,19 @@ body.ar{--ar-navy:#10263B;--ar-teal:#136073;--ar-turq:#3FB8C4;--ar-mint:#E4EFED;
 .ar-status{min-height:1.6em;font-weight:600;margin-top:8px!important}
 @media(min-width:700px){.ar-share{grid-template-columns:auto 1fr;gap:32px}}
 
+/* letter to your future self */
+.ar-fs{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+.ar-fs p{max-width:68ch}
+.ar-prompts{margin:18px 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:p}
+.ar-prompts li{counter-increment:p;position:relative;padding:14px 18px 14px 54px;border:1px solid var(--ar-line);border-left:4px solid var(--ar-turq);border-radius:12px;background:var(--ar-cream);font-size:18px;font-weight:600;color:var(--ar-navy)}
+.ar-prompts li::before{content:"0" counter(p);position:absolute;left:16px;top:14px;font-size:16px;color:var(--ar-teal)}
+.ar-bridge{margin:20px 0;padding:18px 22px;border-radius:12px;background:var(--ar-mint)}.ar-bridge p{margin:0 0 10px}.ar-bridge p:last-child{margin:0}
+.ar-ex{max-width:68ch;margin:18px 0}.ar-ex ul{margin:4px 0 12px;padding-left:22px}.ar-ex li{margin:0 0 6px;font-size:17.5px}
+.ar-close-t{font-weight:700;color:var(--ar-navy)}
+.ar-fsfig{margin:0;max-width:360px}.ar-fsfig>a{display:block;border:1px solid var(--ar-line);border-radius:10px;overflow:hidden;background:#fff}.ar-fsfig img{display:block;width:100%;height:auto}
+.ar-fsfig figcaption{margin-top:10px;font-size:15px;color:var(--ar-muted);line-height:1.5}
+@media(min-width:900px){.ar-fs{grid-template-columns:minmax(0,1fr) 360px;gap:56px}.ar-fsfig{position:sticky;top:150px}}
+
 /* related, faq, leaders */
 .ar-rel{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:16px}
 .ar-rel a{display:block;height:100%;text-decoration:none;border:1px solid var(--ar-line);border-radius:14px;padding:22px;background:var(--ar-cream)}
@@ -169,6 +182,9 @@ body.ar{--ar-navy:#10263B;--ar-teal:#136073;--ar-turq:#3FB8C4;--ar-mint:#E4EFED;
 
 /* print: the whole page prints plainly; the agenda button prints the agenda alone */
 @media print{
+ footer.foot .wordmark{display:none!important}
+ .ar main>section:last-child{padding-bottom:0!important;margin-bottom:0!important;break-after:avoid}.ar-cta{margin-bottom:0}
+ .ar-fs{display:block}.ar-fsfig{max-width:110pt;position:static;break-inside:avoid}.ar-prompts li{background:#fff!important;break-inside:avoid}.ar-ex[open]{break-inside:avoid}
  .ar .st,.ar .st-navy,.ar .st-teal,.ar .st-cream{background:#fff!important;color:#000!important;padding:10pt 0}
  .ar-subnav,.ar-stack,.ar-dlg,.ar-zoom,.ar-lines,.ar-bar2,.ar button,.ar-journeys,.ar-qr{display:none!important}
  .ar h1,.ar h2,.ar h3,.ar p,.ar li,.ar td,.ar th,.ar span,.ar strong{color:#000!important}

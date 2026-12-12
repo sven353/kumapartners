@@ -62,8 +62,8 @@ steps = [
      "Workbook page 2: Lessons. Space for what this year taught me, the one lesson I take into 2027, and what I heard."),
     (3, "My 2027", "Define what a successful year looks like across the five areas of life. Choose one objective per area to start with, and specify what and by when.",
      "Workbook page 3: My 2027. Five life areas, business, relationships, health, mind, and time and freedom, with a box for my big audacious goal and a box for the cost of not changing."),
-    (4, "Dear me", "Write to your future self as you would to a friend. What are you proud of from 2026? What is your first step towards your big goal, and when will you take it? What should you remember when it gets hard?",
-     "Workbook page 4: Dear me. A letter to December 2027 with prompts to complete, plus three steps to finish and keep the letter."),
+    (4, "Dear me", "Write a letter to the person you will be in December 2027. Recognise what you achieved in 2026, make a few promises to yourself, name three things you hope to celebrate and leave yourself a message of encouragement.",
+     "Workbook page 4: Dear me, a letter to your future self. Three sections on lined paper, what I am proud of, my promises to you with three things I hope to celebrate, and what I want you to remember, then a signature and date."),
 ]
 PV = BASE + "annual-review-workbook-page-{n}-{w}.webp"
 step_html = ""
@@ -118,6 +118,7 @@ FAQ = [
     ("How do I run an annual planning workshop for my leadership team?", "Use the 120-minute agenda and the facilitator’s guide. The session moves from highs and lows and lessons learnt, through a Necessary Endings exercise, to up to three strategic priorities and commitments with owners and dates."),
     ("What should an annual plan include?", "Keep it short. Up to three priorities, each with a desired outcome, a measure, a deadline, an owner and a first action. Add what you will deprioritise to make room, and book review dates."),
     ("What is a 90-day action plan?", "A 90-day action plan turns priorities into first actions with named owners and review points at 30, 60 and 90 days. The one-page commitment sheet in this toolkit is a printable template for it."),
+    ("What is a letter to your future self?", "A letter to your future self is a private letter you write now and open later. In this workbook it is the final step: recognise what you achieved in 2026, make a few promises to yourself, name three things you hope to celebrate in December 2027 and leave yourself a message of encouragement. Keep it somewhere safe and set a reminder to open it."),
     ("Are my answers stored or sent anywhere?", "No. The workbooks are printable PDFs and this page does not collect, transmit or store anything you write. Keep your reflections private unless you choose to share them."),
     ("Is the toolkit free?", "Yes. Every document is free to download and no registration is required."),
 ]
@@ -140,7 +141,7 @@ SCHEMA = {
          "image": [OG, URL.rsplit("/resources/", 1)[0] + BASE + "kuma-partners-necessary-endings-infographic-840.webp"],
          "author": {"@type": "Person", "name": "Sven Mulfinger", "honorificPrefix": "Dr", "jobTitle": "Founding Partner", "worksFor": {"@type": "Organization", "name": "Kuma Partners", "url": "https://www.kuma.partners/"}},
          "publisher": {"@type": "Organization", "name": "Kuma Partners", "url": "https://www.kuma.partners/", "logo": {"@type": "ImageObject", "url": "https://www.kuma.partners/assets/kuma-partners-logo.png"}},
-         "about": ["Year-end review", "Annual planning", "Leadership team workshop", "90-day action plan"],
+         "about": ["Year-end review", "Annual planning", "Letter to your future self", "Leadership team workshop", "90-day action plan"],
          "citation": "Henry Cloud, Necessary Endings"},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Kuma Partners", "item": "https://www.kuma.partners/"},
@@ -219,7 +220,7 @@ main = f'''<main id="main">
 
 <nav class="ar-subnav" aria-label="On this page">
  <div class="ar-subnav-in">
-  <a href="#personal-review">Personal review</a><a href="#team-workshop">Team workshop</a><a href="#necessary-endings">Necessary Endings</a><a href="#downloads">Downloads</a><a href="#faq">FAQ</a>
+  <a href="#personal-review">Personal review</a><a href="#future-self-letter">Future-self letter</a><a href="#team-workshop">Team workshop</a><a href="#necessary-endings">Necessary Endings</a><a href="#downloads">Downloads</a><a href="#faq">FAQ</a>
  </div>
 </nav>
 
@@ -274,7 +275,49 @@ main = f'''<main id="main">
    <div class="ar-panel"><p class="ne-kicker">Your big audacious goal</p><p class="ar-pq">What would you attempt if you stopped negotiating with your own ambition?</p></div>
    <div class="ar-panel"><p class="ne-kicker">The cost of not changing</p><p class="ar-pq">What will it cost you if December {EDITION['plan']} looks exactly like December {EDITION['review']}?</p></div>
   </div>
-  <p class="ar-note">Keep your personal reflections private unless you choose to share them. This page does not collect or submit your answers. Keep your letter somewhere safe and set a reminder to open it in December {EDITION['plan']}.</p>
+  <p class="ar-note">Keep your personal reflections private unless you choose to share them. This page does not collect or submit your answers.</p>
+ </div>
+</section>
+
+<section class="st st-white" id="future-self-letter" aria-labelledby="fs-h">
+ <div class="st-in">
+  <p class="ne-kicker">Step 4 of the personal review</p>
+  <h2 class="h2s" id="fs-h">A letter to your future self</h2>
+  <div class="ar-fs">
+   <div>
+    <p class="lead">A year from now, you will have experienced things you cannot yet imagine. Before you begin that journey, take a moment to write to the person you will be in December {EDITION['plan']}.</p>
+    <p>Recognise what you achieved in {EDITION['review']}, make a few meaningful promises to yourself and identify three things you hope to celebrate a year from now.</p>
+    <p>Above all, leave yourself a message of encouragement.</p>
+    <ol class="ar-prompts">
+     <li>What are you proud of?</li>
+     <li>What promises do you want to make to yourself, and what three measurable outcomes would you like to celebrate?</li>
+     <li>What would you like your future self to remember, whatever the year brings?</li>
+    </ol>
+    <div class="ar-bridge"><p>Look back at the priorities and ambitions you identified in Step 3. Which three outcomes would make the coming year particularly meaningful to you?</p>
+    <p>You can use those ambitions in your letter, but you do not have to repeat everything you have already written.</p>
+    <p>The letter is more personal than the planning worksheet. It is an opportunity to express what those ambitions mean to you and how you want to approach the year ahead.</p></div>
+    <p>Your three outcomes do not need to be business or career goals. They might relate to your health, relationships, personal development, financial situation or something you have always wanted to do.</p>
+    <p>Choose things that genuinely matter to you and describe them clearly enough to recognise your progress a year from now.</p>
+    <details class="ar-q ar-ex"><summary>What might my three measurable outcomes look like?</summary>
+     <ul>
+      <li><strong>Health:</strong> Exercise three times a week.</li>
+      <li><strong>Relationships:</strong> Spend 12 weekends with my family without work commitments.</li>
+      <li><strong>Personal development:</strong> Complete a course I have been postponing.</li>
+      <li><strong>Business:</strong> Reach a clearly defined recurring revenue target.</li>
+      <li><strong>Leadership:</strong> Delegate three major areas of responsibility.</li>
+      <li><strong>Personal time:</strong> Take 20 genuinely work-free days.</li>
+     </ul>
+     <p>These are simply examples. Your outcomes should reflect your own priorities, circumstances and ambitions. They are a way to recognise progress, not a measure of your worth.</p>
+    </details>
+    <p class="ar-close-t">Keep your letter somewhere safe. Set a reminder to open it in December {EDITION['plan']}.</p>
+    <p>A year from now, these words will be waiting for you.</p>
+    <p><a class="b b-p" href="{BASE}{N['personal']}" download>Download your workbook</a></p>
+   </div>
+   <figure class="ar-fsfig">
+    <a href="{BASE}{N['personal']}#page=4" target="_blank" rel="noopener noreferrer"><img src="{PV.format(n=4, w=480)}" srcset="{PV.format(n=4, w=480)} 480w, {PV.format(n=4, w=1100)} 1100w" sizes="(min-width:900px) 340px, 80vw" width="480" height="679" loading="lazy" alt="Workbook page 4, a letter to your future self: Dear me, three lined sections called What I am proud of, My promises to you with three things I hope to celebrate, and What I want you to remember, then With love, a signature and a date."></a>
+    <figcaption>Page 4 of the personal review workbook: a letter to your future self, to be opened in December {EDITION['plan']}. Source: Kuma Partners.</figcaption>
+   </figure>
+  </div>
  </div>
 </section>
 
@@ -300,6 +343,7 @@ main = f'''<main id="main">
    <a class="b b-p" href="{BASE}{N['guide']}" download>Download facilitator’s guide (PDF, {P['guide']} pages)</a>
    <button class="b b-s" type="button" data-ar-print hidden>Print this agenda</button>
   </p>
+  <p class="ar-note">Optional after the workshop: a 12 to 15 minute personal exercise, A letter to your future self, is described in the facilitator’s guide. It is private, separate from the team letter and the 90-day commitments, and does not change the 120-minute agenda.</p>
  </div>
 </section>
 

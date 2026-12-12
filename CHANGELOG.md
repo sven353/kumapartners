@@ -1,5 +1,13 @@
 # Changelog
 
+## 12 Dec 2026 (Annual review and planning: Step 4 redesigned as a letter to your future self)
+
+- Personal workbook page 4 is now "Dear me", a one-page letter on writing lines: what I am proud of, my promises to you (with three things I hope to celebrate), what I want you to remember, a signature and a date. Pages 1 to 3 are unchanged and the workbook stays four pages. The old "Before you go" cards and the QR block are removed from page 4.
+- New Step 4 section on the page (`#future-self-letter`) with the page 4 preview, three reflection prompts, the Step 3 transition, an expandable list of six example outcomes (website only, not in the printed letter), a new FAQ item and a subnav link. The Step 4 card text and alt text are updated.
+- Facilitator's guide gains an optional 12 to 15 minute personal exercise on a new page 6 and the Step 3 transition. The 120-minute agenda has no spare time, so the exercise runs after the workshop and replaces nothing. Commitments and the QR block now share page 5.
+- Regenerated: workbook PDF, facilitator's guide, toolkit ZIP, page 4 preview images. Public URLs unchanged. Karisma files untouched. Print view fixed (no stray last page).
+- Tests: 175 of 175. Design lock holds.
+
 ## 12 Dec 2026 (Resources: annual review and planning, Kuma Partners edition)
 
 - New indexable resource at `/resources/annual-review-and-planning/` (permanent address without a year). A standalone Kuma Partners edition of the workshop toolkit: same structure, exercises and downloads, with no event branding. The original page at `/resources/karisma/2026-review-2027-plan/` and its files are untouched.

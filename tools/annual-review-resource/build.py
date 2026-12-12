@@ -73,10 +73,10 @@ def lines(n):
     return '<div class="ln">' + "<i></i>" * n + "</div>"
 
 
-def page(doc_label, body, n, total, qr=False):
+def page(doc_label, body, n, total, qr=False, compact=False):
     ft = f'<div class="ft"><span>Kuma Partners · {EDITION} · <a href="{URL}">{URL_SHORT}</a></span><span>{n} / {total}</span></div>'
     return (
-        f'<section class="pg"><header class="hd"><img class="m" src="{KUMA_LOGO}" alt="Kuma Partners">'
+        f'<section class="pg{" cp" if compact else ""}"><header class="hd"><img class="m" src="{KUMA_LOGO}" alt="Kuma Partners">'
         f'<span class="t">{html.escape(doc_label)}</span></header>'
         f'<div class="main">{body}</div>{ft}</section>'
     )
@@ -212,7 +212,7 @@ def facilitator_guide():
         '<p>For larger teams or unresolved conflict, allow additional time or seek independent facilitation.</p></div>'
         '<h2 style="margin-top:3mm">The 120 minutes at a glance</h2>'
         f'<table><thead><tr><th>Min</th><th>Agenda</th><th>Where to write</th></tr></thead><tbody>{ag}</tbody></table>'
-        '<p class="note">Total: 120 minutes. The team workbook is a separate PDF (6 pages). The one-page 90-day commitment sheet repeats page 5 of the workbook.</p>'
+        '<p class="note">Total: 120 minutes. The team workbook is a separate PDF (6 pages). The one-page 90-day commitment sheet repeats page 5 of the workbook. An optional 12 to 15 minute personal letter exercise follows the workshop (page 6).</p>'
     ), 1, T))
 
     def block(mins, name, ask, method, watch, out):
@@ -240,23 +240,56 @@ def facilitator_guide():
         '<p class="note">The Necessary Endings framework is adapted from Henry Cloud’s book Necessary Endings. The Kuma Partners leadership resource is an adaptation, not the book. Find it at <a href="https://www.kuma.partners/resources/necessary-endings/">kuma.partners/resources/necessary-endings/</a>.</p>'
     ), 4, T))
     pg.append(page(L, (
-        '<p class="kick">Strategic priorities · 30 minutes</p><h1 style="font-size:23pt">Strategic priorities</h1>'
+        '<p class="kick">Priorities and commitments · 45 minutes</p><h1 style="font-size:23pt">Priorities and commitments</h1>'
         + block(30, "2027 strategic priorities", "If we could achieve only three outcomes in 2027, which would matter most?", "5 minutes individual proposals, 10 minutes comparing impact and feasibility, 10 minutes selecting up to three, 5 minutes recording measures and owners. Ask what will be deprioritised to free capacity. Use team workbook, page 4.", "Too many priorities, vague measures and apparent agreement driven by hierarchy. Invite disagreement before closing.", "Up to three priorities with outcome, measure, deadline, owner and first action. If agreement is impossible, document the decision-maker and next decision date.")
-    ), 5, T))
-    pg.append(page(L, (
-        '<p class="kick">Commitments and follow-up · 15 minutes</p><h1 style="font-size:23pt">Commitments and follow-up</h1>'
+        + '<div class="gap"></div>'
         + block(15, "Commitments and future team letter", "What will we do differently when we return to work?", "5 minutes writing the future team letter, 7 minutes agreeing first actions and owners, 3 minutes booking review dates. Use team workbook, pages 5 and 6, or the one-page 90-day commitment sheet.", None, "Shared letter, commitment sheet and calendar dates.")
+        + '<div style="margin-top:auto">' + qrblock("Scan to open the resource page, or visit") + "</div>"
+    ), 5, T, qr=True))
+    pg.append(page(L, (
+        '<p class="kick">Optional personal exercise · 12 to 15 minutes</p><h1 style="font-size:23pt">A letter to your future self</h1>'
+        '<p class="note" style="margin:0 0 2mm">Page 4 of the personal review workbook. Individual and private. It is separate from the team letter and from the 90-day commitments. The 120-minute agenda has no spare 12 to 15 minutes, so run it after the workshop (about 135 minutes in total) or as individual follow-up. It does not replace any agenda item.</p>'
+        '<div class="g"><p><b>Link to Step 3.</b> Look back at the priorities and ambitions you identified in Step 3. Which three outcomes would make the coming year particularly meaningful to you? You can use those ambitions in your letter, but you do not have to repeat everything you have already written. The letter is more personal than the planning worksheet. It is an opportunity to express what those ambitions mean to you and how you want to approach the year ahead.</p>'
+        '<p><b>Facilitator introduction.</b></p></div>'
+        '<div class="box soft" style="font-size:10pt;line-height:1.4"><p style="margin:0 0 1.5mm">“We have spent time looking back at the past year and thinking about what we want from the next one. For this final exercise, I would like you to put the planning mindset aside for a moment.</p>'
+        '<p style="margin:0 0 1.5mm">Imagine that it is December 2027 and you are opening a letter you wrote to yourself today. What would you like to remind yourself of? What are you proud of? What promises do you want to make to yourself?</p>'
+        '<p style="margin:0 0 1.5mm">Choose three things you would genuinely love to celebrate a year from now. Make them specific enough that you will recognise whether you have achieved them or made meaningful progress.</p>'
+        '<p style="margin:0 0 1.5mm">And finally, write yourself a few words of encouragement. Something you might need to hear, regardless of how the year unfolds.</p>'
+        '<p style="margin:0">This letter is yours. You do not need to share it with anyone.”</p></div>'
+        '<div class="g" style="margin-top:2mm"><p><b>Facilitation notes.</b></p><ul style="font-size:10pt;line-height:1.35;margin:0 0 1mm">'
+        '<li>Create a quiet environment and allow participants to write privately.</li><li>Do not require anyone to share their letter. Do not collect, photograph, transmit or store letters.</li>'
+        '<li>Avoid interrupting the exercise.</li><li>Encourage meaningful outcomes rather than impressive ones. Remind participants that circumstances and priorities can change.</li>'
+        '<li>Invite participants to keep the letter somewhere safe and to set a calendar reminder for December 2027.</li></ul></div>'
         + '<div class="g" style="margin-top:3mm"><p><b>After the workshop.</b> Circulate agreed business decisions within two working days, not private reflections. At 30 days check first actions. At 60 days examine obstacles. At 90 days review outcomes and adjust priorities. Continue quarterly reviews. Reopen the letter in December 2027.</p>'
         '<p>If discussion becomes personal, pause and return to observable behaviour. Invite quieter participants without forcing them to speak. If serious conflict or sensitive personnel matters arise, defer to an appropriate process or independent facilitator.</p></div>'
-        '<p class="note">Guide total: 120 minutes.</p>'
-        '<div style="margin-top:auto">' + qrblock("Scan to open the resource page, or visit") + "</div>"
-    ), 6, T, qr=True))
+        '<p class="note">Guide total: 120 minutes, plus the optional 12 to 15 minute personal exercise.</p>'
+    ), 6, T))
     return doc("Facilitator’s guide: 2026 Review & 2027 Plan | Kuma Partners", "Guide for running a 120-minute leadership team review of 2026 and planning for 2027.", pg)
 
 
 
 def mark_lines(n):
     return '<div class="ml">' + '<div class="mr"><i></i><b></b></div>' * n + '</div>'
+
+
+def letter_page():
+    """Step 4: a personal letter to the future self. Stationery feel: white, ink text, light lines, tinted outcomes area."""
+    def sec(n, title, prompt, body):
+        return (f'<div class="lsec"><div class="lsh"><span>{n}</span><h3>{title}</h3></div><p class="lpr">{prompt}</p>{body}</div>')
+    outs = "".join(f'<div class="loi"><b>{n}</b><div>{lines(2)}</div></div>' for n in ("01", "02", "03"))
+    return (
+        '<div class="lt" style="--p:5.8mm">'
+        '<p class="kick">Step 4 · A letter to your future self</p><div class="lhd"><h1>Dear me</h1><p class="lsub">To be opened in December 2027</p></div>'
+        '<p class="lintro" style="margin-bottom:2.5mm">Imagine yourself reading this letter a year from now. Take a moment to recognise how far you have come, make a few promises to yourself and leave yourself a message of encouragement. Write from the heart, as you would to someone you deeply care about.</p>'
+        '<p class="lsal">Dear future me,</p>'
+        + sec("01", "What I am proud of", "Looking back at 2026, I want you to remember everything you achieved, everything you overcame and how much you grew…", lines(4))
+        + sec("02", "My promises to you", "As I look ahead to 2027, these are the promises I want to make to you. This is what I want to change, protect and make time for…", lines(3)
+              + '<div class="lout"><h4>Three things I hope to celebrate with you</h4><p class="lpr" style="margin:0 0 .5mm">By December 2027, I hope we can look back and say…</p>' + outs
+              + '<p class="lhint">Be specific. How will you know you have achieved each one?</p></div>')
+        + sec("03", "What I want you to remember", "Whatever this year has brought you, there is something I want you to know…", lines(4))
+        + '<div class="lclose"><p class="lsal" style="margin:0 0 1mm">With love,</p><div class="fields" style="margin:0"><div style="flex:1.5">Signature<i style="height:6mm"></i></div><div>Date written<i style="height:6mm"></i></div></div></div>'
+        '<div class="lgift"><h4>A small gift to your future self</h4><p>Keep this letter somewhere safe and set a reminder to open it in December 2027. You don\'t have to achieve everything you planned to be proud of the person you have become.</p></div>'
+        '</div>')
 
 
 def personal_workbook():
@@ -289,16 +322,7 @@ def personal_workbook():
         '<div class="box soft" style="margin-top:3mm"><h3>My big audacious goal for 2027</h3><p class="hint">One goal. One sentence. The one that scares me a little, and the one I say out loud.</p>' + lines(2) +
         '<p style="margin:3mm 0 0"><b>The cost of not changing.</b> <span class="hint">What happens if 2027 looks exactly like 2026?</span></p>' + lines(2) + '</div></div>'
     ), 3, T))
-    pg.append(page(L, (
-        '<div style="--p:6.6mm"><p class="kick">Step 4 · A letter to December 2027</p><h1>Dear me</h1>'
-        '<p class="lead" style="font-size:11pt">Three short answers. Write to yourself the way you would write to a friend. Keep your letter somewhere safe and set a reminder to open it in December 2027.</p>'
-        '<div class="box"><p style="font-weight:700;font-size:12pt;margin:0 0 1mm">Dear me,</p><h3>In 2026, I am proud that you…</h3>' + lines(3) + '<div class="gap"></div><h3>Your first step towards the big goal, and the date you take it…</h3>' + lines(3) + '<div class="gap"></div><h3>When it gets hard, remember…</h3>' + lines(3) +
-        '<div class="fields" style="margin:4mm 0 0"><div style="flex:1.4">Signed<i></i></div><div>Date written<i></i></div></div></div>'
-        '<h2 style="margin:5mm 0 2mm;font-size:10.5pt;letter-spacing:.08em;text-transform:uppercase;color:#4C5A66">Before you go</h2>'
-        '<div class="cols">' + "".join(f'<div class="box soft" style="padding:3mm 3.5mm"><span class="tag" style="margin-bottom:2mm">{n}</span><p style="margin:0">{t}</p></div>' for n, t in [
-            (1, "Take a photo of page 3. That one stays with you all year."), (2, "Keep this workbook somewhere safe."), (3, "Set a reminder to open your letter in December 2027.")]) + '</div>'
-        '</div><div style="margin-top:auto">' + qrblock("Scan to open the resource page, or visit") + "</div>"
-    ), 4, T, qr=True))
+    pg.append(page("2026 Review & 2027 Plan", letter_page(), 4, T, compact=True))
     return doc("2026 Review & 2027 Plan workbook | Kuma Partners", "Four-page personal year-end review workbook: highs and lows, lessons, 2027 plan and a letter to December 2027.", pg)
 
 
@@ -309,6 +333,21 @@ JOBS = [
     ("kuma-partners-90-day-commitment-sheet", commitment_sheet, 1),
 ]
 EXTRA_CSS = """
+
+.lt .ln{margin-top:0}.lt .ln i{border-bottom:.45pt solid #B7C6CC}
+.cp{padding:12mm 15mm}.cp .hd{margin-bottom:3mm}.cp .ft{margin-top:2mm}.lhd{display:flex;align-items:baseline;gap:5mm;margin:0 0 2mm}.lt h1{font-size:21pt;margin:0}.lsub{font-size:11pt;font-weight:300;font-style:italic;color:#136073;margin:0!important}
+.lintro{font-size:9.6pt;line-height:1.38;margin:0 0 1mm;color:#10263B}
+.lsal{font-size:13pt;font-weight:300;font-style:italic;color:#136073;margin:0 0 1mm}
+.lsec{margin:0 0 1.6mm}.lsh{display:flex;align-items:baseline;gap:2.5mm;border-bottom:.8pt solid #74BCCD;padding-bottom:.6mm}
+.lsh span{font-size:9pt;font-weight:600;color:#136073;letter-spacing:.08em}.lsh h3{margin:0;font-size:10.5pt}
+.lpr{font-size:9.3pt;font-style:italic;font-weight:300;color:#4C5A66;margin:1mm 0 0}
+.lout{background:#EEF6F8;border:.6pt solid #74BCCD;border-radius:2.5mm;padding:1.8mm 3.5mm 1.4mm;margin-top:2mm}
+.lout h4{margin:0 0 .4mm;font-size:10.5pt;font-weight:600;color:#10263B}
+.loi{display:flex;gap:3mm;align-items:flex-start}.loi b{font-size:9pt;font-weight:600;color:#136073;padding-top:3mm;width:5mm}.loi>div{flex:1}
+.loi .ln i{border-bottom:.45pt solid #8FB6C0}
+.lhint{font-size:8.6pt;color:#4C5A66;margin:1mm 0 0}
+.lclose{margin-top:1mm}.lgift{margin-top:2.5mm;border-top:.6pt solid #B7C6CC;padding-top:1.6mm;text-align:center}
+.lgift h4{margin:0 0 .5mm;font-size:10pt;font-weight:600;color:#136073}.lgift p{margin:0 0 .6mm;font-size:9.2pt;font-weight:300;color:#10263B}
 .ml .mr{display:flex;align-items:flex-end;gap:2mm;height:7.6mm;border-bottom:.6pt solid #8CA3AB}.ml .mr i{flex:1}.ml .mr b{width:4mm;height:4mm;border:.8pt solid #6E8590;border-radius:50%;margin-bottom:1mm}
 """
 NE_SRC = ROOT / "assets/resources/necessary-endings/necessary-endings-infographic-kuma-partners"
@@ -345,11 +384,14 @@ def make_qr():
     q.save(OUT / f"{QR_NAME}.png", scale=16, border=4, dark="#10263B", light="#FFFFFF")
 
 
+PREVIEW_PAGES = (4,)  # step 4 only; pages 1 to 3 are unchanged since the first edition
+
+
 def previews():
     import subprocess, tempfile
     from PIL import Image
     pdf = OUT / "kuma-partners-2026-review-2027-plan-workbook.pdf"
-    for n in range(1, 5):
+    for n in PREVIEW_PAGES:
         for w, dpi in ((480, 60), (1100, 140)):
             with tempfile.TemporaryDirectory() as d:
                 subprocess.run(["pdftoppm", "-r", str(dpi), "-f", str(n), "-l", str(n), "-png", str(pdf), f"{d}/t"], check=True, stderr=subprocess.DEVNULL)
