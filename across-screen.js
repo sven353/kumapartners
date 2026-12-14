@@ -37,6 +37,13 @@
     var q = el('h1', 'ps-q', text);
     return q;
   }
+  // long result lists (ten options) shrink a little until they fit the panel, so nothing is cut off on the projector
+  function fit(p) {
+    p.style.fontSize = '';
+    if (p.classList.contains('scroll')) return;
+    var f = 1;
+    while (p.scrollHeight > p.clientHeight + 2 && f > 0.55) { f -= 0.05; p.style.fontSize = f.toFixed(2) + 'em'; }
+  }
   function stopScroll() { if (scroller) { clearInterval(scroller); scroller = null; } }
   // slow automatic scroll for long lists of answers, so a full room stays readable without touching the mouse
   function autoScroll(box) {
@@ -141,6 +148,7 @@
       if (panel.dataset.k !== rk) {
         panel.dataset.k = rk;
         PollRender.render(panel, st.result);
+        fit(panel);
         if (panel.classList.contains('scroll')) { panel.scrollTop = 0; autoScroll(panel); }
       }
     }

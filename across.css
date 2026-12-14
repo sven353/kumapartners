@@ -18,11 +18,35 @@
 .ac-offline span{color:var(--muted-d)}
 .pr-multi{margin-top:4px;font-size:.85em;opacity:.85}
 .ps .pr-multi{font-size:clamp(14px,1.4vw,20px)}
-/* big screen: larger secondary text for projection from the back of a room */
-.ps .chip{font-size:clamp(16px,1.5vw,28px);min-height:0;padding:.3em .9em}
-.ps .pr-n{font-size:clamp(16px,1.5vw,28px)}
-.ps .ps-status{font-size:clamp(16px,1.5vw,28px)}
-.ps .ps-bottom .ps-url{font-size:clamp(16px,1.5vw,28px)}
-.ps .ps-count span{font-size:clamp(22px,2.2vw,40px)}
-.ps .ps-sub{font-size:clamp(18px,1.7vw,32px)}
-.ps .qa-card .qa-text{font-size:clamp(20px,2vw,36px)}
+/* big screen: larger type and more of the 1920 by 1080 screen, for reading from the back of a room */
+.ps{font-size:clamp(17px,min(2vw,3.1vh),42px);padding:clamp(18px,2.2vw,44px) clamp(20px,3.2vw,72px)}
+.ps-top img{height:1.7em}
+.ps .chip{font-size:.62em;min-height:0;padding:.35em 1em}
+.ps-main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.4vw,72px);padding:1vh 0}
+.ps-q{font-size:2.5em;line-height:1.04}
+.ps .ps-status{font-size:.62em}
+.ps .ps-sub{font-size:1.05em;max-width:30em}
+.ps-panel{padding:1.1em 1.4em;max-height:calc(100dvh - 8.4em);border-radius:1.3em}
+.ps-panel .pr-bars{gap:.75em}
+.ps-panel .pr-bar-top{font-size:1.28em;margin-bottom:.25em}
+.ps-panel .pr-bar-val{font-weight:650;color:var(--paper)}
+.ps-panel .pr-track{height:.7em}
+.ps-panel .pr-fill{height:100%}
+.ps .pr-n{font-size:.75em;margin-top:.6em}
+.ps-panel .pr-cloud{font-size:1.35em;gap:.05em .5em}
+.ps-panel .pr-card{font-size:1.15em}
+.ps .pr-multi{font-size:.7em}
+.ps-count b{font-size:10em}
+.ps-count span{font-size:1.6em}
+.ps-count.small b{font-size:5.5em}
+.ps-qr svg{width:min(46vh,34vw)}
+.ps-qr.small svg{width:min(17vh,13vw)}
+.ps .ps-bottom{font-size:.72em}
+.ps .ps-bottom .ps-url{font-size:1em}
+.ps .ps-url{font-size:1.2em}
+.ps-timer{font-size:clamp(26px,3vw,52px)}
+.ps-timer .tb{height:14px}
+.ps .ac-eyebrow{font-size:.62em}
+.ps .ac-meta{font-size:.8em}
+.ps .qa-card{font-size:1.05em}
+.ps-panel.qa-list{font-size:1.2em;max-height:calc(100dvh - 9em)}

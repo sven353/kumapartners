@@ -16,7 +16,7 @@ Addresses (once deployed):
 - `netlify/functions/lib/poll-core.mjs` is shared with the PPI poll. It gained optional event options (none for PPI, so PPI behaves as before): starting questions, stop words, moderated live questions, no automatic phone push of open text, question hint, answer length, one-word clouds, whole-phrase clouds, an end-of-session state and a full delete of all responses.
 - `netlify/functions/across-cleanup.mjs` is an hourly scheduled function. From 18 December 2026, 10:00 Madrid it deletes all Across Legal responses (both modes). Questions stay.
 - Front end copies: `across.html`, `across-poll.js`, `across-render.js`, `across-qa.js`, `across-screen.html`, `across-screen.js`, `across-admin.html`, `across-admin.js`, `across-mod.html`, `across-mod.js`, `across.css`. The PPI files are untouched. Shared: `poll.css`, `poll-qr.js`.
-- Passphrase: `ACROSS_ADMIN_KEY` in Netlify, or `POLL_ADMIN_KEY` when that is not set. Optional moderator passphrase: `ACROSS_MOD_KEY`.
+- Passphrase: the same `POLL_ADMIN_KEY` as the PPI poll (a deliberate decision). The optional moderator page uses the existing `POLL_MOD_KEY`. No new environment variable. The moderator key can only moderate the live question list and cannot open, close, reset, export or delete anything. Sharing the passphrase does not share data: the two polls use separate functions, stores, questions, timers, modes, exports and deletion.
 
 ## Tests
 
@@ -38,7 +38,7 @@ Uses an in-memory store. It covers event isolation, authentication, voting rules
 
 Automatic: all responses are deleted by the hourly function from 18 December 2026, 10:00 Madrid.
 
-Manual: admin page, Data and QR code tab, Delete event data, type DELETE, press the button. It deletes rehearsal and live responses of Across Legal only and downloads a CSV of the current mode first. The PPI poll is never touched.
+Manual: admin page, Data and QR code tab, Delete event data, type DELETE, press the button. It deletes rehearsal and live responses of Across Legal only. Nothing is downloaded automatically: use Download CSV first if you want a copy (it covers the current mode only). Deleting responses on the server does not delete CSV files you downloaded earlier or copies saved elsewhere. The PPI poll is never touched.
 
 Single question: Run tab, Reset this question. All answers of one mode: Start from scratch.
 

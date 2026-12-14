@@ -108,7 +108,7 @@ export const secsOf = (q) => {
   return Math.max(0, Math.min(n, 600));
 };
 const clr = () => (ev().meta ? { ended: false } : {});
-const autoPhonesOn = (state, q) => state.autoPhones !== false && q.type !== 'text' && !(ev().quietFeed && isFeed(q));
+const autoPhonesOn = (state, q) => state.autoPhones !== false && q.type !== 'text' && !q.moderate && !(ev().quietFeed && isFeed(q));
 const autoOf = (q) => !q || q.auto !== false;
 const deadline = (q) => (secsOf(q) ? Date.now() + secsOf(q) * 1000 : null);
 
@@ -165,6 +165,7 @@ export function sanitizeQuestions(list) {
     }
     const ml = parseInt(q.maxlen, 10);
     if (Number.isFinite(ml) && q.type !== 'single' && q.type !== 'multiple' && q.type !== 'scale') out.maxlen = Math.min(Math.max(ml, 10), 280);
+    if (q.moderate === true && (q.type === 'cloud' || q.type === 'text')) out.moderate = true;
     const hint = clean(q.hint, 200);
     if (hint) out.hint = hint;
     const secs = parseInt(q.secs, 10);
@@ -317,6 +318,8 @@ function wordsOf(entries, phrases = false) {
   if (!out.size) for (const e of entries) { const w = String(e).toLowerCase().trim(); if (w) out.add(w); }
   return out;
 }
+// A moderated question shows an answer only after the facilitator approved it (token 'ok:' + token). Otherwise an answer shows unless it was hidden.
+const hid = (q, hidden, tok) => (q.moderate ? !hidden.has('ok:' + tok) : hidden.has(tok));
 function aggregate(q, votes, hidden = new Set(), { admin = false } = {}) {
   const n = votes.length;
   if (q.type === 'single' || q.type === 'multiple') {
@@ -337,12 +340,12 @@ function aggregate(q, votes, hidden = new Set(), { admin = false } = {}) {
     // every answer is split into single words, so "it sure" and "not sure" both count for "sure"
     const m = new Map();
     for (const v of votes) for (const w of wordsOf(v.a, q.phrases === true)) m.set(w, (m.get(w) || 0) + 1);
-    let words = [...m].map(([w, c]) => ({ w, c, hidden: hidden.has('w:' + w) }));
+    let words = [...m].map(([w, c]) => ({ w, c, hidden: hid(q, hidden, 'w:' + w) }));
     if (!admin) words = words.filter((x) => !x.hidden);
     words.sort((a, b) => b.c - a.c || a.w.localeCompare(b.w));
     return { type: 'cloud', n, words: words.slice(0, 80).map((x) => (admin ? x : { w: x.w, c: x.c })) };
   }
-  let items = [...votes].sort((a, b) => b.t - a.t).map((v) => ({ id: short(v.voter), text: v.a, hidden: hidden.has('v:' + short(v.voter)) }));
+  let items = [...votes].sort((a, b) => b.t - a.t).map((v) => ({ id: short(v.voter), text: v.a, hidden: hid(q, hidden, 'v:' + short(v.voter)) }));
   if (!admin) items = items.filter((x) => !x.hidden).map((x) => ({ text: x.text }));
   return { type: 'text', n, items: items.slice(0, 200) };
 }
@@ -604,10 +607,24 @@ async function adminAction(store, b) {
     case 'hide': {
       const q = qOf(b.qid);
       if (!q || isFeed(q)) throw bad('Unknown question.');
-      const tok = (q.type === 'cloud' ? 'w:' : 'v:') + clean(b.token, 40).toLowerCase().slice(0, 40);
+      const tok = (q.type === 'cloud' ? 'w:' : 'v:') + clean(b.token, q.maxlen || 40).toLowerCase().slice(0, q.maxlen || 40);
       const token = q.type === 'cloud' ? tok : 'v:' + idOf(b.token, 8);
       const set = await loadHidden(store, mode, q.id);
-      if (b.hidden === false) set.delete(token); else set.add(token);
+      const key = q.moderate ? 'ok:' + token : token;
+      if ((b.hidden === false) === !!q.moderate) set.add(key); else set.delete(key);
+      await store.setJSON(K.hidden(mode, q.id), [...set]);
+      if (state.qid === q.id && state.phase === 'shown') await freezeResults(store, mode, q);
+      return { ok: true };
+    }
+    case 'approve_all': {
+      // moderated question: approve every answer received so far (for a facilitator working alone)
+      const q = qOf(b.qid || state.qid);
+      if (!q || !q.moderate) throw bad('This question is not moderated.', 409);
+      const [votes, set] = await Promise.all([loadVotes(store, mode, q.id), loadHidden(store, mode, q.id)]);
+      for (const v of votes) {
+        if (q.type === 'cloud') for (const w of wordsOf(v.a, q.phrases === true)) set.add('ok:w:' + w);
+        else set.add('ok:v:' + short(v.voter));
+      }
       await store.setJSON(K.hidden(mode, q.id), [...set]);
       if (state.qid === q.id && state.phase === 'shown') await freezeResults(store, mode, q);
       return { ok: true };

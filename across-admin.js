@@ -1,4 +1,4 @@
-/* Across Legal facilitator page (English). Copy of poll-admin.js for the Across Legal event: own API, own storage keys, event header, end-of-session button, hint field and full data deletion. Protected by ACROSS_ADMIN_KEY (or POLL_ADMIN_KEY when that is not set). */
+/* Across Legal facilitator page (English). Copy of poll-admin.js for the Across Legal event: own API, own storage keys, event header, end-of-session button, hint field and full data deletion. Protected by the same POLL_ADMIN_KEY passphrase as the PPI poll. */
 (function () {
   var AUDIENCE = 'https://www.kuma.partners/across-legal-engagement/';
   var app = document.getElementById('app');
@@ -211,6 +211,10 @@
     var drawPeek = function (res) {
       box.textContent = '';
       box.appendChild(h('h3', {}, st.phase === 'shown' ? 'Results, with moderation' : 'Live answers (only you see this)'));
+      if (cur.moderate && res.items !== undefined || cur.moderate && res.words !== undefined) {
+        box.appendChild(h('p', { class: 'pa-note' }, 'Moderated question: an answer appears on the big screen only after you press show next to it.'));
+        box.appendChild(h('div', { class: 'pa-acts' }, h('button', { class: 'btn go sm', type: 'button', onclick: function () { act({ action: 'approve_all', qid: cur.id }); } }, 'Approve all answers')));
+      }
       var holder = h('div');
       box.appendChild(holder);
       PollRender.render(holder, res, { admin: true, onHide: function (token, hid) { act({ action: 'hide', qid: cur.id, token: token, hidden: hid }); } });
@@ -323,6 +327,9 @@
       if (q.type === 'wall') card.appendChild(h('p', { class: 'pa-note' }, 'Each person sends one answer, up to 280 characters. Answers pop up on the big screen one after the other.'));
       if (q.type === 'text') card.appendChild(h('p', { class: 'pa-note' }, 'Answers are limited to 280 characters.'));
       card.appendChild(h('label', {}, ['Participant instruction (shown to participants under the question)', h('input', { type: 'text', maxlength: '200', value: q.hint || '', oninput: function (ev) { var v = ev.target.value; if (v.trim()) q.hint = v; else delete q.hint; mark(); } })]));
+      if (q.type === 'cloud' || q.type === 'text') {
+        card.appendChild(h('label', { class: 'pa-check' }, [h('input', { type: 'checkbox', checked: !!q.moderate, onchange: function (ev) { if (ev.target.checked) q.moderate = true; else delete q.moderate; mark(); } }), ' Review answers before they appear on the big screen (optional). Nothing goes to the phones automatically.']));
+      }
       var secsIn = h('input', { type: 'number', min: '0', max: '600', step: '5', value: String(secsOf(q)), oninput: function (ev) { var n = parseInt(ev.target.value, 10); q.secs = isFinite(n) ? Math.min(Math.max(n, 0), 600) : 0; mark(); } });
       var autoIn = h('input', { type: 'checkbox', checked: q.auto !== false, onchange: function (ev) { if (ev.target.checked) delete q.auto; else q.auto = false; mark(); } });
       card.appendChild(h('div', { class: 'pa-two' }, [
@@ -397,21 +404,21 @@
     var typed = h('input', { type: 'text', class: 'pl-in', placeholder: 'Type RESET', 'aria-label': 'Type RESET to confirm', style: 'max-width:220px;margin:0' });
     var go = h('button', { class: 'btn danger', type: 'button', onclick: function () {
       if (typed.value.trim() !== 'RESET') { toast('Type RESET first.'); return; }
-      exportCsv(function () { act({ action: 'reset', scope: 'all' }, function (b) { typed.value = ''; toast('All answers in this mode deleted (' + b.removed + ' records). A CSV was downloaded first.'); }); });
+      act({ action: 'reset', scope: 'all' }, function (b) { typed.value = ''; toast('All answers in this mode deleted (' + b.removed + ' records).'); });
     } }, 'Delete all answers');
     wrap.appendChild(h('div', { class: 'pa-panel' }, [
       h('h2', { class: 'pa-q' }, 'Start from scratch'),
-      h('p', { class: 'pa-note' }, 'Deletes every answer in the current mode (' + data.state.mode + ') and keeps your questions. A CSV downloads first, so nothing is lost by accident.'),
+      h('p', { class: 'pa-note' }, 'Deletes every answer in the current mode (' + data.state.mode + ') and keeps your questions. Nothing is downloaded automatically: use Download CSV above first if you want to keep the results.'),
       h('div', { class: 'pa-acts' }, [typed, go])
     ]));
     var typed2 = h('input', { type: 'text', class: 'pl-in', placeholder: 'Type DELETE', 'aria-label': 'Type DELETE to confirm', style: 'max-width:220px;margin:0' });
     var go2 = h('button', { class: 'btn danger', type: 'button', onclick: function () {
       if (typed2.value.trim() !== 'DELETE') { toast('Type DELETE first.'); return; }
-      exportCsv(function () { act({ action: 'wipe', confirm: 'DELETE' }, function (b) { typed2.value = ''; toast('All Across Legal responses deleted, rehearsal and live (' + b.removed + ' records). A CSV was downloaded first.'); }); });
+      act({ action: 'wipe', confirm: 'DELETE' }, function (b) { typed2.value = ''; toast('All Across Legal responses deleted, rehearsal and live (' + b.removed + ' records).'); });
     } }, 'Delete all event responses');
     wrap.appendChild(h('div', { class: 'pa-panel' }, [
       h('h2', { class: 'pa-q' }, 'Delete event data'),
-      h('p', { class: 'pa-note' }, 'Deletes every response of Across Legal in both modes (rehearsal and live) and keeps your questions. It never touches any other event. A CSV of the current mode downloads first. The system also deletes all responses automatically on 18 December 2026 at 10:00 (Madrid).'),
+      h('p', { class: 'pa-note' }, 'Deletes every response of Across Legal in both modes (rehearsal and live) and keeps your questions. It never touches any other event. Nothing is downloaded automatically: use Download CSV above first if you want to keep the results. Deleting does not remove CSV files you already downloaded or copies you saved elsewhere. The system also deletes all responses automatically on 18 December 2026 at 10:00 (Madrid).'),
       h('div', { class: 'pa-acts' }, [typed2, go2])
     ]));
     return wrap;

@@ -216,4 +216,4 @@ Netlify deploys straight from the `main` branch of this repository. There is no 
 
 ## Across Legal engagement poll (`/across-legal-engagement/`)
 
-Unlisted Spanish poll for the Jungle Session on 17 Dec 2026, a second event on the PPI poll code. Own function (`netlify/functions/across.mjs`, `/api/across/*`) and own store. Facilitator guide, architecture, tests and the delete procedure are in `tools/across-legal-engagement/README.md`. Environment variables: `ACROSS_ADMIN_KEY` (falls back to `POLL_ADMIN_KEY`), optional `ACROSS_MOD_KEY`.
+Unlisted Spanish poll for the Jungle Session on 17 Dec 2026, a second event on the PPI poll code. Own function (`netlify/functions/across.mjs`, `/api/across/*`) and own store. Facilitator guide, architecture, tests and the delete procedure are in `tools/across-legal-engagement/README.md`. No new environment variables: the admin page uses the same `POLL_ADMIN_KEY` as the PPI poll and the moderator page uses `POLL_MOD_KEY`.

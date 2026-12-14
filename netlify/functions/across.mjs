@@ -2,8 +2,8 @@
 // Same logic as the PPI poll (lib/poll-core.mjs), but a separate Blobs store and a fixed event definition
 // (lib/across-event.mjs), so the two events cannot see each other's questions, votes or state.
 //
-// Environment variables: ACROSS_ADMIN_KEY (presenter passphrase; falls back to POLL_ADMIN_KEY when not set)
-// and optionally ACROSS_MOD_KEY (moderator passphrase).
+// Environment variables: the same ones as the PPI poll. POLL_ADMIN_KEY (presenter passphrase, shared on purpose;
+// the data of the two events stays separate because each has its own store) and optionally POLL_MOD_KEY.
 
 import { getStore } from './lib/vendor/blobs.mjs';
 import { handle } from './lib/poll-core.mjs';
@@ -26,7 +26,7 @@ export default async (req) => {
     }
   }
   const store = getStore({ name: STORE_NAME, consistency: 'strong' });
-  const env = { POLL_ADMIN_KEY: process.env.ACROSS_ADMIN_KEY || process.env.POLL_ADMIN_KEY, POLL_MOD_KEY: process.env.ACROSS_MOD_KEY };
+  const env = { POLL_ADMIN_KEY: process.env.POLL_ADMIN_KEY, POLL_MOD_KEY: process.env.POLL_MOD_KEY };
   const out = await handle(
     { method: req.method, route, query: Object.fromEntries(url.searchParams), body, adminKey: req.headers.get('x-poll-key') || '' },
     store,

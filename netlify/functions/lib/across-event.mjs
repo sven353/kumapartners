@@ -72,6 +72,11 @@ export const QUESTIONS = [
     id: 'q6', type: 'qa', maxlen: 250, secs: 120,
     text: '¿Qué preguntas te gustaría plantearnos?',
     hint: 'Puedes preguntar sobre neurodivergencia, emprendimiento, energía, liderazgo o condiciones de trabajo.'
+  },
+  {
+    // optional closing question: open text, reviewed by the facilitator before it shows, never pushed to the phones
+    id: 'q7', type: 'text', maxlen: 150, secs: 45, moderate: true,
+    text: '¿Qué pequeño cambio vas a introducir en tu forma de trabajar para proteger mejor tu energía?'
   }
 ];
 

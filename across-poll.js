@@ -49,21 +49,45 @@
     ledeEl.textContent = lede || '';
   }
   var DONT = 'No incluyas informaci\u00f3n personal, m\u00e9dica, confidencial o relativa a tus clientes.';
-  function notice() {
-    var c = el('div', 'pl-notice');
-    c.appendChild(el('h2', '', 'Antes de participar'));
-    var ul = el('ul', '');
+  function noticeItems(ul) {
     ul.appendChild(el('li', '', 'No te pediremos tu nombre, correo electr\u00f3nico ni ning\u00fan registro.'));
     ul.appendChild(el('li', '', DONT));
     ul.appendChild(el('li', '', 'Tus respuestas se utilizar\u00e1n para la conversaci\u00f3n durante esta sesi\u00f3n.'));
     ul.appendChild(el('li', '', 'Para que cada persona responda una sola vez por pregunta, tu navegador genera un identificador aleatorio y lo env\u00eda con tus respuestas. No contiene nada sobre ti y no est\u00e1 vinculado a tu nombre ni a ninguna cuenta. Los resultados se muestran siempre agrupados.'));
+    ul.appendChild(el('li', '', 'La aplicaci\u00f3n no guarda tu direcci\u00f3n IP. El servicio de alojamiento web conserva registros t\u00e9cnicos rutinarios, como cualquier sitio web.'));
+    ul.appendChild(el('li', '', 'Las respuestas se eliminan autom\u00e1ticamente el 18 de diciembre de 2026.'));
     var li = el('li', '');
     var a = el('a', '', 'Pol\u00edtica de privacidad');
     a.href = '/privacy'; a.target = '_blank'; a.rel = 'noopener';
     li.appendChild(a);
     ul.appendChild(li);
+  }
+  // complete notice: shown on the welcome screen
+  function notice() {
+    var c = el('div', 'pl-notice');
+    c.appendChild(el('h2', '', 'Antes de participar'));
+    var ul = el('ul', '');
+    noticeItems(ul);
     c.appendChild(ul);
     return c;
+  }
+  // short reminder for every other screen, with the complete notice one tap away (native details element, works with a keyboard and screen readers)
+  function reminder() {
+    var c = el('div', 'ac-remind');
+    c.appendChild(el('p', '', 'No incluyas informaci\u00f3n personal, m\u00e9dica, confidencial o relativa a tus clientes. No pedimos nombre ni registro y los resultados se muestran agrupados.'));
+    var d = el('details', 'ac-more');
+    d.appendChild(el('summary', '', 'Informaci\u00f3n completa sobre privacidad'));
+    var ul = el('ul', '');
+    noticeItems(ul);
+    d.appendChild(ul);
+    c.appendChild(d);
+    return c;
+  }
+  var foot = document.getElementById('privacy');
+  function setFoot(full) {
+    if (!foot) return;
+    foot.textContent = '';
+    if (!full) foot.appendChild(reminder());
   }
   function wait(title, accent, text) {
     setHead(title, accent, text);
@@ -85,6 +109,7 @@
     viewKey = key;
     app.textContent = '';
     app.appendChild(tbar);
+    setFoot(!!st && st.phase === 'idle');
     stepEl.textContent = st && st.index ? 'Pregunta ' + st.index + ' de ' + st.total : '';
     if (!st) { app.appendChild(wait('Conectando', '', '')); return; }
     if (st.phase === 'idle' && st.ended) { drawEnd(); return; }
@@ -114,7 +139,6 @@
     w.appendChild(el('div', 'pl-pulse'));
     w.appendChild(el('p', '', 'La pantalla se actualizar\u00e1 autom\u00e1ticamente.'));
     app.appendChild(w);
-    app.appendChild(notice());
   }
   function drawClosed() {
     setHead('Esta pregunta ya est\u00e1 cerrada.', '', 'En breve continuaremos con la sesi\u00f3n.');

@@ -1,5 +1,14 @@
 # Changelog
 
+## 12 Dec 2026 (Across Legal engagement poll, revision)
+
+- Big screen: larger question and result type, panels use the 1920 x 1080 space, long result lists shrink to fit.
+- Optional answer review for word clouds and the new text question (admin checkbox per question, "Approve all answers"). Off by default for clouds, so it can be run without a moderator.
+- Phones: the full privacy notice shows on the welcome screen only. Later screens show a short reminder with a link to the full information.
+- New optional question 7 (open text, 150 characters, 45 s, reviewed before it shows, never pushed to phones).
+- Authentication: the admin uses the existing `POLL_ADMIN_KEY` and the moderator `POLL_MOD_KEY`. No new environment variables. The moderator key cannot perform admin actions.
+- Data: the automatic CSV download on reset and delete is removed (export is explicit and optional). Notices say that deleting does not remove CSV files already downloaded. Scheduled purge unchanged: 18 Dec 2026, 10:00 Madrid.
+
 ## 12 Dec 2026 (Across Legal engagement poll, Jungle Sessions 17 Dec 2026)
 
 - New unlisted Spanish audience poll at `/across-legal-engagement/` (screen, admin and moderator below it), built on the PPI poll. Separate function `netlify/functions/across.mjs` at `/api/across/*` with its own store, so the PPI poll and its data are not touched.

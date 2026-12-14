@@ -15,36 +15,40 @@ function fakeStore() {
 }
 let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAIL', name, extra || ''); } };
-const ENV = { POLL_ADMIN_KEY: 'secret-ppi' };
-const AENV = { POLL_ADMIN_KEY: 'secret-across', POLL_MOD_KEY: 'mod-across' };
+// the two events share one passphrase on purpose (POLL_ADMIN_KEY); their data must stay separate anyway
+const ENV = { POLL_ADMIN_KEY: 'shared-pass', POLL_MOD_KEY: 'mod-pass' };
+const AENV = ENV;
 const ppi = fakeStore(), across = fakeStore();
 const P = (route, body, key, method) => handle({ method: method || (body ? 'POST' : 'GET'), route, query: {}, body, adminKey: key || '' }, ppi, ENV);
 const A = (route, body, key, method) => handle({ method: method || (body ? 'POST' : 'GET'), route, query: {}, body, adminKey: key || '' }, across, AENV, OPTIONS);
-const AA = (b) => A('admin', b, 'secret-across');
-const PA = (b) => P('admin', b, 'secret-ppi');
+const AA = (b) => A('admin', b, 'shared-pass');
+const PA = (b) => P('admin', b, 'shared-pass');
 const V = (n) => 'voter' + String(n).padStart(14, '0');
 
 // seed
 const ov = await AA({ action: 'overview' });
 t('admin works with its own key', ov.status === 200);
-t('six questions seeded', ov.body.config.questions.length === 6);
+t('seven questions seeded', ov.body.config.questions.length === 7);
 t('seeded questions are Spanish', ov.body.config.questions[0].text.startsWith('Si tu energ'));
 t('event header data', ov.body.event && ov.body.event.title === 'Across Legal · Jungle Sessions · 17 Dec 2026');
 t('starts in rehearsal', ov.body.state.mode === 'rehearsal');
-t('timers as briefed', ov.body.config.questions.map((q) => q.secs).join() === '25,40,45,40,40,120');
+t('timers as briefed', ov.body.config.questions.map((q) => q.secs).join() === '25,40,45,40,40,120,45');
 const pov = await PA({ action: 'overview' });
 t('ppi keeps its own questions', pov.body.config.questions.length === 10 && pov.body.config.questions[0].text === 'Which kind of AI user are you?');
 t('ppi seeds in English with no hints', !pov.body.config.questions.some((q) => q.hint));
 t('ppi has no event meta', pov.body.event === null);
 
 // auth
-t('across wrong key refused', (await A('admin', { action: 'overview' }, 'secret-ppi')).status === 401);
-t('ppi key does not open across', (await A('admin', { action: 'overview' }, 'secret-ppi')).status === 401);
-t('across key does not open ppi', (await P('admin', { action: 'overview' }, 'secret-across')).status === 401);
+t('wrong passphrase refused', (await A('admin', { action: 'overview' }, 'nope')).status === 401);
+t('one passphrase opens both events', (await A('admin', { action: 'overview' }, 'shared-pass')).status === 200 && (await P('admin', { action: 'overview' }, 'shared-pass')).status === 200);
 t('no key refused', (await A('admin', { action: 'export' })).status === 401);
-t('moderator key only moderates', (await A('mod', { action: 'verify' }, 'mod-across')).status === 200 && (await A('admin', { action: 'overview' }, 'mod-across')).status === 401);
+t('moderator key only moderates', (await A('mod', { action: 'verify' }, 'mod-pass')).status === 200 && (await A('admin', { action: 'overview' }, 'mod-pass')).status === 401);
+for (const act of ['wipe', 'reset', 'export', 'save', 'mode', 'open', 'select', 'show', 'approve_all', 'end', 'hide'])
+  t('moderator cannot run ' + act, (await A('admin', { action: act, confirm: 'DELETE', scope: 'all', questions: [] }, 'mod-pass')).status === 401);
+t('moderator can only moderate the live list', (await A('mod', { action: 'wipe', confirm: 'DELETE' }, 'mod-pass')).status === 400 && (await A('mod', { action: 'export' }, 'mod-pass')).status === 400);
 t('public cannot export or wipe', (await A('admin', { action: 'wipe', confirm: 'DELETE' })).status === 401);
 t('unset key disables admin', (await handle({ method: 'POST', route: 'admin', body: { action: 'overview' }, adminKey: 'x' }, fakeStore(), {}, OPTIONS)).status === 503);
+t('moderator page never accepts the admin route key when a separate moderator key is set', (await A('mod', { action: 'verify' }, 'nope')).status === 401);
 
 // open Q1 in rehearsal, vote, results
 await AA({ action: 'select', qid: 'q1' });
@@ -156,19 +160,60 @@ t('selecting a question leaves the end state', (await A('state')).body.ended ===
 t('wipe needs the typed word', (await AA({ action: 'wipe', confirm: 'yes' })).status === 409);
 const w = await AA({ action: 'wipe', confirm: 'DELETE' });
 t('wipe removes responses', w.status === 200 && w.body.removed > 0 && [...across.m.keys()].every((k) => !/^(votes|final|hidden|qa)\//.test(k)));
+// moderated cloud and text (optional per question)
+await across.setJSON('config', { questions: QUESTIONS.map((q) => (q.id === 'q3' ? { ...q, moderate: true } : q)), seeded: true, v: 3 });
+await AA({ action: 'select', qid: 'q3' });
+await AA({ action: 'open' });
+await A('vote', { qid: 'q3', voter: V(1), answer: ['Reuniones con clientes'] });
+await A('vote', { qid: 'q3', voter: V(2), answer: ['Cosa privada'] });
+r = await AA({ action: 'show' });
+t('moderated cloud never auto-pushed to phones', r.body.state.phones === false);
+let pubCloud = await handle({ method: 'GET', route: 'results', query: { scope: 'screen' }, adminKey: '' }, across, AENV, OPTIONS);
+t('moderated cloud shows nothing until approved', pubCloud.status === 200 && pubCloud.body.result.words.length === 0);
+let adminPeek = await AA({ action: 'peek', qid: 'q3' });
+t('facilitator still sees every word', adminPeek.body.result.words.length === 2 && adminPeek.body.result.words.every((w) => w.hidden));
+await AA({ action: 'hide', qid: 'q3', token: 'reuniones con clientes', hidden: false });
+pubCloud = await handle({ method: 'GET', route: 'results', query: { scope: 'screen' }, adminKey: '' }, across, AENV, OPTIONS);
+t('approving one word shows only that word, even after the results are shown', pubCloud.body.result.words.length === 1 && pubCloud.body.result.words[0].w === 'reuniones con clientes');
+await AA({ action: 'hide', qid: 'q3', token: 'reuniones con clientes', hidden: true });
+t('un-approving removes it again', (await handle({ method: 'GET', route: 'results', query: { scope: 'screen' }, adminKey: '' }, across, AENV, OPTIONS)).body.result.words.length === 0);
+await AA({ action: 'approve_all', qid: 'q3' });
+t('approve all shows every word', (await handle({ method: 'GET', route: 'results', query: { scope: 'screen' }, adminKey: '' }, across, AENV, OPTIONS)).body.result.words.length === 2);
+t('approve all refused on unmoderated question', (await AA({ action: 'approve_all', qid: 'q2' })).status === 409);
+await AA({ action: 'select', qid: 'q3' }); await AA({ action: 'open' }); await A('vote', { qid: 'q3', voter: V(8), answer: ['x'.repeat(55)] }); await AA({ action: 'show' }); await AA({ action: 'hide', qid: 'q3', token: 'x'.repeat(55), hidden: false });
+t('moderated phrase over 40 characters can be approved', (await handle({ method: 'GET', route: 'results', query: { scope: 'screen' }, adminKey: '' }, across, AENV, OPTIONS)).body.result.words.some((w) => w.w.length === 55));
+// question 7: open text, 150 characters, 45 s, moderated, never on phones
+await across.setJSON('config', { questions: QUESTIONS, seeded: true, v: 3 });
+await AA({ action: 'select', qid: 'q7' });
+r = await AA({ action: 'open' });
+t('q7 timer 45 s', Math.round((r.body.state.endsAt - Date.now()) / 1000) >= 43 && Math.round((r.body.state.endsAt - Date.now()) / 1000) <= 45);
+t('q7 accepts text', (await A('vote', { qid: 'q7', voter: V(1), answer: 'a'.repeat(400) })).status === 200);
+t('q7 cut to 150 characters', (await AA({ action: 'peek', qid: 'q7' })).body.result.items[0].text.length === 150);
+await A('vote', { qid: 'q7', voter: V(2), answer: 'Dormir mejor' });
+r = await AA({ action: 'show' });
+t('q7 never auto-pushed to phones', r.body.state.phones === false);
+t('q7 shows nothing publicly until approved', (await handle({ method: 'GET', route: 'results', query: { scope: 'screen' }, adminKey: '' }, across, AENV, OPTIONS)).body.result.items.length === 0);
+const peekT = (await AA({ action: 'peek', qid: 'q7' })).body.result;
+const itemId = peekT.items.find((i) => i.text === 'Dormir mejor').id;
+await AA({ action: 'hide', qid: 'q7', token: itemId, hidden: false });
+const pubT = (await handle({ method: 'GET', route: 'results', query: { scope: 'screen' }, adminKey: '' }, across, AENV, OPTIONS)).body.result.items;
+t('q7 approved answer shows alone', pubT.length === 1 && pubT[0].text === 'Dormir mejor');
+t('q7 can be skipped or opened in any order', (await AA({ action: 'select', qid: 'q1' })).status === 200 && (await AA({ action: 'select', qid: 'q7' })).status === 200);
+t('csv marks unapproved answers', (await AA({ action: 'export' })).body.csv.includes('(hidden)'));
+// wipe
 t('wipe keeps the questions', [...across.m.keys()].includes('config'));
 t('ppi store still untouched after across wipe', JSON.stringify([...ppi.m.entries()]) === ppiKeysBefore);
 // ppi wipe does not reach across
 await across.setJSON('votes/live/q1/' + V(7), { a: 'o1', t: 1 });
-await handle({ method: 'POST', route: 'admin', body: { action: 'reset', scope: 'all' }, adminKey: 'secret-ppi' }, ppi, ENV);
+await handle({ method: 'POST', route: 'admin', body: { action: 'reset', scope: 'all' }, adminKey: 'shared-pass' }, ppi, ENV);
 t('ppi reset does not touch across', across.m.has('votes/live/q1/' + V(7)));
 // scheduled purge
 const n = await purgeResponses(across);
 t('purge helper removes both modes', n.removed >= 1 && !across.m.has('votes/live/q1/' + V(7)));
 t('purge date is 18 Dec 2026 morning', new Date(PURGE_AFTER).toISOString() === '2026-12-18T09:00:00.000Z');
 // concurrent events do not leak options
-const [x, y] = await Promise.all([A('admin', { action: 'overview' }, 'secret-across'), P('admin', { action: 'overview' }, 'secret-ppi')]);
-t('concurrent calls keep their own options', x.body.event && !y.body.event && x.body.config.questions.length === 6 && y.body.config.questions.length === 10);
+const [x, y] = await Promise.all([A('admin', { action: 'overview' }, 'shared-pass'), P('admin', { action: 'overview' }, 'shared-pass')]);
+t('concurrent calls keep their own options', x.body.event && !y.body.event && x.body.config.questions.length === 7 && y.body.config.questions.length === 10);
 
 // ppi behaviour unchanged: same results as the original core
 const orig = await import('/tmp/t/poll-core.orig.mjs').catch(() => null);
@@ -177,19 +222,30 @@ if (orig) {
   const run = async (h, s) => {
     const o = [];
     const c = (route, body, key) => h({ method: body ? 'POST' : 'GET', route, query: {}, body, adminKey: key || '' }, s, ENV);
-    o.push((await c('admin', { action: 'select', qid: 'q4' }, 'secret-ppi')).body.state.qid);
-    await c('admin', { action: 'open' }, 'secret-ppi');
+    o.push((await c('admin', { action: 'select', qid: 'q4' }, 'shared-pass')).body.state.qid);
+    await c('admin', { action: 'open' }, 'shared-pass');
     o.push((await c('vote', { qid: 'q4', voter: V(1), answer: ['Hola mundo', 'It sure', 'x', 'y'] })).status);
-    o.push(JSON.stringify((await c('admin', { action: 'peek' }, 'secret-ppi')).body.result));
+    o.push(JSON.stringify((await c('admin', { action: 'peek' }, 'shared-pass')).body.result));
     o.push((await c('vote', { qid: 'q4', voter: V(2), answer: ['a'.repeat(60)] })).status);
-    await c('admin', { action: 'select', qid: 'q6' }, 'secret-ppi'); await c('admin', { action: 'open' }, 'secret-ppi');
+    await c('admin', { action: 'select', qid: 'q6' }, 'shared-pass'); await c('admin', { action: 'open' }, 'shared-pass');
     o.push((await c('vote', { qid: 'q6', voter: V(1), answer: 'z'.repeat(400) })).status);
-    o.push(JSON.stringify((await c('admin', { action: 'peek' }, 'secret-ppi')).body.result.items.map((i) => i.text.length)));
-    await c('admin', { action: 'select', qid: 'q7' }, 'secret-ppi'); await c('admin', { action: 'open' }, 'secret-ppi');
+    await c('vote', { qid: 'q6', voter: V(2), answer: 'otra' });
+    const pk6 = (await c('admin', { action: 'peek' }, 'shared-pass')).body.result;
+    o.push(JSON.stringify(pk6.items.map((i) => i.text.length)));
+    await c('admin', { action: 'hide', qid: 'q6', token: pk6.items[0].id, hidden: true }, 'shared-pass');
+    await c('admin', { action: 'show' }, 'shared-pass');
+    o.push(JSON.stringify((await c('results?scope=screen')).body));
+    await c('admin', { action: 'select', qid: 'q4' }, 'shared-pass'); await c('admin', { action: 'open' }, 'shared-pass');
+    await c('vote', { qid: 'q4', voter: V(5), answer: ['Hola', 'mundo'] });
+    await c('admin', { action: 'hide', qid: 'q4', token: 'hola', hidden: true }, 'shared-pass');
+    await c('admin', { action: 'show' }, 'shared-pass');
+    o.push(JSON.stringify((await c('results?scope=screen')).body.result));
+    await c('admin', { action: 'select', qid: 'q6' }, 'shared-pass'); await c('admin', { action: 'open' }, 'shared-pass');
+    await c('admin', { action: 'select', qid: 'q7' }, 'shared-pass'); await c('admin', { action: 'open' }, 'shared-pass');
     await c('vote', { qid: 'q7', voter: V(1), answer: 'pregunta' });
-    const sh = await c('admin', { action: 'show' }, 'secret-ppi');
+    const sh = await c('admin', { action: 'show' }, 'shared-pass');
     o.push(sh.body.state.phones);
-    const k = (await c('admin', { action: 'qa_keys' }, 'secret-ppi')).body.keys;
+    const k = (await c('admin', { action: 'qa_keys' }, 'shared-pass')).body.keys;
     o.push(JSON.stringify((await c('qa', { keys: k.map((z) => z.k) })).body.items.map((i) => i.a)));
     return o;
   };
