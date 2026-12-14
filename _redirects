@@ -62,11 +62,13 @@ http://www.kumapartners.eu/*     https://www.kuma.partners/:splat    301!
 # The old draft address /offsite/new sends people to /offsite/ for good.
 # To go back to the previous design: point the /offsite/ rules at /new.html and delete the two
 # partners rules, so /offsite/partners.html serves its own file again.
+# One address per page (14 Dec 2026): /offsite/partners and the extensionless article addresses send people and
+# search engines to the .html address for good, which is the canonical and the sitemap address.
 /offsite/new                /offsite/                    301!
 /offsite/new.html           /offsite/                    301!
 /offsite/                   /offsite-v2.html             200!
 /offsite/index.html         /offsite-v2.html             200!
-/offsite/partners           /offsite-partners-v2.html    200!
+/offsite/partners           /offsite/partners.html       301!
 /offsite/partners.html      /offsite-partners-v2.html    200!
 
 # The Round lives at /round/ (moved 28 Oct 2026 from theround.kuma.partners, then from /the-round/
@@ -106,24 +108,25 @@ http://www.kumapartners.eu/*     https://www.kuma.partners/:splat    301!
 # Offsite insights in the new design (go-live 30 Oct 2026). Forced 200 rewrites keep the original addresses, so the
 # articles stay indexed. The files sit at the top level of the repo (insights-index-v2.html and insight-<slug>-v2.html,
 # with insights-v2.css and insights-v2.js). The old files in offsite/insights/ are the rollback: delete these rules to use them again.
+# The extensionless article addresses are 301 to the .html address (14 Dec 2026), so each article has one address.
 /offsite/insights       /insights-index-v2.html    200!
 /offsite/insights/      /insights-index-v2.html    200!
 /offsite/insights/strategic-planning-retreat-ceo-burnout.html    /insight-strategic-planning-retreat-ceo-burnout-v2.html    200!
-/offsite/insights/strategic-planning-retreat-ceo-burnout    /insight-strategic-planning-retreat-ceo-burnout-v2.html    200!
+/offsite/insights/strategic-planning-retreat-ceo-burnout    /offsite/insights/strategic-planning-retreat-ceo-burnout.html    301!
 /offsite/insights/c-suite-friction-mediation.html    /insight-c-suite-friction-mediation-v2.html    200!
-/offsite/insights/c-suite-friction-mediation    /insight-c-suite-friction-mediation-v2.html    200!
+/offsite/insights/c-suite-friction-mediation    /offsite/insights/c-suite-friction-mediation.html    301!
 /offsite/insights/90-day-execution-compact.html    /insight-90-day-execution-compact-v2.html    200!
-/offsite/insights/90-day-execution-compact    /insight-90-day-execution-compact-v2.html    200!
+/offsite/insights/90-day-execution-compact    /offsite/insights/90-day-execution-compact.html    301!
 /offsite/insights/barcelona-executive-offsite-guide.html    /insight-barcelona-executive-offsite-guide-v2.html    200!
-/offsite/insights/barcelona-executive-offsite-guide    /insight-barcelona-executive-offsite-guide-v2.html    200!
+/offsite/insights/barcelona-executive-offsite-guide    /offsite/insights/barcelona-executive-offsite-guide.html    301!
 /offsite/insights/executive-offsite-vs-leadership-retreat.html    /insight-executive-offsite-vs-leadership-retreat-v2.html    200!
-/offsite/insights/executive-offsite-vs-leadership-retreat    /insight-executive-offsite-vs-leadership-retreat-v2.html    200!
+/offsite/insights/executive-offsite-vs-leadership-retreat    /offsite/insights/executive-offsite-vs-leadership-retreat.html    301!
 /offsite/insights/how-to-plan-executive-committee-offsite.html    /insight-how-to-plan-executive-committee-offsite-v2.html    200!
-/offsite/insights/how-to-plan-executive-committee-offsite    /insight-how-to-plan-executive-committee-offsite-v2.html    200!
+/offsite/insights/how-to-plan-executive-committee-offsite    /offsite/insights/how-to-plan-executive-committee-offsite.html    301!
 /offsite/insights/company-momentum-remote-teams.html    /insight-company-momentum-remote-teams-v2.html    200!
-/offsite/insights/company-momentum-remote-teams    /insight-company-momentum-remote-teams-v2.html    200!
+/offsite/insights/company-momentum-remote-teams    /offsite/insights/company-momentum-remote-teams.html    301!
 /offsite/insights/corporate-retreat-teams-in-change.html    /insight-corporate-retreat-teams-in-change-v2.html    200!
-/offsite/insights/corporate-retreat-teams-in-change    /insight-corporate-retreat-teams-in-change-v2.html    200!
+/offsite/insights/corporate-retreat-teams-in-change    /offsite/insights/corporate-retreat-teams-in-change.html    301!
 
 # Live poll for the PPI engagement (18 Nov 2026). Unlisted, noindex, not in the sitemap, not in the nav.
 # Audience page, big-screen results and presenter admin. The API is the function netlify/functions/poll.mjs (/api/poll/*).

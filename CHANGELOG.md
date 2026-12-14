@@ -1,5 +1,10 @@
 # Changelog
 
+## 14 Dec 2026 (SEO: one address per offsite page)
+
+- `_redirects`: `/offsite/partners` and the eight extensionless offsite article addresses now 301 to their `.html` address, which is the canonical and sitemap address. Bing Webmaster Tools flagged these pairs as duplicate titles. The existing 200 rules for the `.html` addresses are unchanged. Rule count unchanged (117). No page content, design or wording changed.
+- Not changed on purpose: `/round/index.html` (canonical already points to `/round/`).
+
 ## 12 Dec 2026 (Across Legal engagement poll, revision)
 
 - Big screen: larger question and result type, panels use the 1920 x 1080 space, long result lists shrink to fit.
