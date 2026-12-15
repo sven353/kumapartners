@@ -38,3 +38,16 @@
 .pq{border-top-color:transparent;box-shadow:0 -.5px 0 0 var(--line-l)}
 }
 /* end hairlines */
+
+/* People brief (15 Dec 2026): superpower and call-me lines, languages, three-column bench */
+.pcall{margin-top:14px;display:grid;gap:10px}
+.pcall p{font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 82%,var(--paper))}
+.pcall .pk{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-l);margin-bottom:2px}
+.bcard .pcall{margin-top:12px}
+.bcard .plinks{margin-top:0}
+.bcard .plang{margin-top:auto;padding-top:12px;text-transform:none;letter-spacing:.01em}
+.pcard .plang{text-transform:none;letter-spacing:.01em}
+#advisors .bgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:960px){#advisors .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){#advisors .bgrid{grid-template-columns:1fr}}
+#advisors .bcard,#partners .pcard{scroll-margin-top:96px}

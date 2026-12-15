@@ -1,5 +1,13 @@
 # Changelog
 
+## 15 Dec 2026 (People: "People who make leaders want to call")
+
+- Homepage team section (`index-v2.html`, `index-v2.css`; landing page task, design lock updated): new hero headline and body, founding partner heading, supporting sentence and taglines, "Let's talk about your business" button (same `#contact` destination and tracking), "Different challenges need different minds." heading and body, new strength line on every practitioner card, Luisa Abalo Pérez as the 15th card (row 5, column 3), and a bottom link "Meet our people. Discover their experience and superpowers". Each card name links to its profile anchor on `/partners` (one link per card, stretched over the card, visible focus). Layout, hero image, palette, portrait size and grid unchanged.
+- `/partners` (`partners-v2.html`, `partners-v2.css`): new hero headline and body, "We have been on your side of the table." heading, "My superpower" and "Call me when..." blocks for all 17 people, languages and LinkedIn where supplied, bench heading "Meet our people." in a three-column grid (two below 960 px, one below 640 px), stable anchors for all 17 people, Luisa card, new closing invitation. Person nodes added to the JSON-LD. URL, title, description and canonical unchanged.
+- New asset `assets/team/luisa-abalo-perez.jpg`: the supplied `Luisa.jpeg` (400 x 400), re-encoded only, no retouching. Shown in grayscale by the existing card styles.
+- Not built: the optional "What are you working through?" filter (tags need confirming with each person).
+- Review items before publishing: Luisa's role label, the "20+ years" line, her biography, languages and portrait permission; the editorial "Call me when..." lines for Farid, Daniel, Marc, Nicolas, Isabelle and Gerald.
+
 ## 14 Dec 2026 (SEO: one address per offsite page)
 
 - `_redirects`: `/offsite/partners` and the eight extensionless offsite article addresses now 301 to their `.html` address, which is the canonical and sitemap address. Bing Webmaster Tools flagged these pairs as duplicate titles. The existing 200 rules for the `.html` addresses are unchanged. Rule count unchanged (117). No page content, design or wording changed.

@@ -217,3 +217,7 @@ Netlify deploys straight from the `main` branch of this repository. There is no 
 ## Across Legal engagement poll (`/across-legal-engagement/`)
 
 Unlisted Spanish poll for the Jungle Session on 17 Dec 2026, a second event on the PPI poll code. Own function (`netlify/functions/across.mjs`, `/api/across/*`) and own store. Facilitator guide, architecture, tests and the delete procedure are in `tools/across-legal-engagement/README.md`. No new environment variables: the admin page uses the same `POLL_ADMIN_KEY` as the PPI poll and the moderator page uses `POLL_MOD_KEY`.
+
+### People proposition (15 Dec 2026)
+
+The homepage team section and `/partners` carry the "People who make leaders want to call" copy. Every person has an anchor on `/partners` (for example `#luisa-abalo-perez`) and the homepage cards link to them. Portraits live in `assets/team/`; Luisa's is `assets/team/luisa-abalo-perez.jpg` (supplied as `Luisa.jpeg`). The homepage and bench show portraits in grayscale through CSS, so originals stay in colour. The optional people filter on `/partners` is not built yet.
