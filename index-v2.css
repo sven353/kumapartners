@@ -557,3 +557,7 @@ a,.tlink,.lp-link,.consent a{text-decoration-thickness:1px;text-underline-offset
 .lp-dlg .form-card .fnote a{color:#17677B}
 .lp-dlg .field :is(input,select,textarea):focus{box-shadow:none;border-color:#17677B;background-color:#fff}
 @media (min-resolution:2dppx){.lp-dlg .field :is(input,select,textarea):focus,.field :is(input,select,textarea):focus{border-color:transparent;box-shadow:0 0 0 .5px #17677B}}
+/* People brief iteration 02.1: subject scale for three thumbnails, frame size unchanged */
+.lp-pr .ph img[src$="/isabelle-engeler.jpg"]{transform:scale(1.35);transform-origin:77% 18.7%}
+.lp-pr .ph img[src$="/luisa-abalo-perez.jpg"]{transform:scale(1.35);transform-origin:46% 0%}
+.lp-pr .ph img[src$="/colleen-connors.jpg"]{transform:scale(1.65);transform-origin:36% 12.6%}

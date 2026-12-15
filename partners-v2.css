@@ -51,3 +51,10 @@
 @media (max-width:960px){#advisors .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){#advisors .bgrid{grid-template-columns:1fr}}
 #advisors .bcard,#partners .pcard{scroll-margin-top:96px}
+
+/* People brief iteration 02.1 (15 Dec 2026): LinkedIn footer for cards without a languages line, portrait framing */
+.bcard .pexp+.plinks{margin-top:auto;padding-top:12px}
+/* Subject scale inside the unchanged square frame (clipped by .ph, the card is not scaled) */
+#isabelle-engeler .ph img{transform:scale(1.35);transform-origin:77% 18.7%}
+#luisa-abalo-perez .ph img{transform:scale(1.35);transform-origin:46% 0%}
+#colleen-connors .ph img{transform:scale(1.65);transform-origin:36% 12.6%}

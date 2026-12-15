@@ -1,5 +1,12 @@
 # Changelog
 
+## 15 Dec 2026 (People, iteration 02.1: experience facts, LinkedIn links, portrait framing)
+
+- Bryan Kramer: "Former CEO" added to the homepage experience line; new biography on `/partners`. Ann Reily: "Former Senior Director at Yahoo!" on the homepage line; biography on `/partners` now starts with the same fact.
+- LinkedIn links added on `/partners` for Daniel Pascual, Marc Cortés, Prof. Dr. Nicolas T. Deuschel and Gerald Heydenreich (same footer style as the other cards, `rel="noopener"`, accessible name with the person's name) and the same URLs added to their Person `sameAs` in the JSON-LD. No new LinkedIn links on the homepage cards.
+- Portrait framing for Isabelle Engeler, Luisa Abalo Pérez and Colleen Connors: the subject is scaled inside the unchanged square frame (CSS only, original image files untouched, grayscale and radius unchanged) on `/partners` and on the three small homepage thumbnails. Values: Isabelle 1.35x, Luisa 1.35x, Colleen 1.65x.
+- Open from the previous entry: Luisa's role label, biography, languages, "20+ years" line and portrait permission are still to be confirmed.
+
 ## 15 Dec 2026 (People: "People who make leaders want to call")
 
 - Homepage team section (`index-v2.html`, `index-v2.css`; landing page task, design lock updated): new hero headline and body, founding partner heading, supporting sentence and taglines, "Let's talk about your business" button (same `#contact` destination and tracking), "Different challenges need different minds." heading and body, new strength line on every practitioner card, Luisa Abalo Pérez as the 15th card (row 5, column 3), and a bottom link "Meet our people. Discover their experience and superpowers". Each card name links to its profile anchor on `/partners` (one link per card, stretched over the card, visible focus). Layout, hero image, palette, portrait size and grid unchanged.
