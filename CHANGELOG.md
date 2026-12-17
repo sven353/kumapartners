@@ -3,6 +3,7 @@
 ## 17 Dec 2026 (Across Legal workshop page: recap, experiment, QR)
 
 - `/w/across-legal-bs495w/` content from the Across Legal implementation brief: Pau Garcia-Milà added to the facilitators, thank-you note under the event line, new download copy and button labels ("Descargar presentación (PDF)", "Descargar cuaderno (PDF)"), five-chapter recap "Lo que exploramos juntos", "Tu experimento de siete días", "Sigue explorando tu mente" with links to neurodisruptors.com and myspikyprofile.com, and "¿Seguimos conversando?" with a link to www.kuma.partners. Address, PDFs, covers, logos, footer and noindex unchanged.
+- "Comparte esta página" section at the end of the page: the QR shown on the page with "Descargar QR (PNG)" and "Descargar QR (SVG)" links (config key `share_qr`).
 - Mobile: compact download cards below 700 px (small cover beside the title, full-width button), tighter hero spacing.
 - QR code committed as `w/across-legal-bs495w/QR_Across.png` and `QR_Across.svg` (black on white, four-module quiet zone, viewBox so the SVG scales).
 - `tools/workshop-pages/build.py`: optional `thanks`, `recap`, `experiment`, `explore`, `next.secondary`, per-file `button`, `qr_name` and `slide` (renders a 16:9 closing slide with the QR, PNG and PDF, kept outside the repo).

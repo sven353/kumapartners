@@ -7,7 +7,12 @@
   "lede": "Comprende tu mente. Protege tu energía. Construye desde la complementariedad.",
   "meta": "17 de diciembre de 2026 · Barcelona · Con Dr. Sven Mulfinger y Pau Garcia-Milà",
   "thanks": "Gracias por acompañarnos. Esta página reúne los materiales de la sesión y algunas ideas para seguir explorando cómo funciona tu mente y cómo podemos trabajar mejor juntos.",
-  "client_logo": {"from": "logo.png", "name": "across-logo.png", "alt": "Across", "height": 40},
+  "client_logo": {
+    "from": "logo.png",
+    "name": "across-logo.png",
+    "alt": "Across",
+    "height": 40
+  },
   "intro": "Descarga la presentación y el cuaderno de ejercicios para volver a las ideas, completar tus reflexiones y ponerlas en práctica.",
   "files": [
     {
@@ -30,11 +35,26 @@
     "title": "Lo que exploramos juntos",
     "intro": "No todas las mentes procesan la información de la misma manera. Durante la sesión exploramos cómo nuestras diferencias cognitivas, el entorno y la gestión de la energía influyen en nuestra forma de trabajar, liderar y crecer.",
     "items": [
-      {"title": "Normalizar nuestras diferencias", "text": "Exploramos distintas formas de pensar y de procesar la información, incluyendo experiencias relacionadas con el TDAH, la dislexia, el autismo y las altas capacidades. No se trata de encajar en una etiqueta, sino de comprender nuestras diferencias."},
-      {"title": "Comprender nuestra mente", "text": "Con el Spiky Profile reflexionamos sobre actividades que nos resultan fáciles y otras que requieren más esfuerzo. Compartir perspectivas nos ayuda a descubrir cómo podemos complementarnos."},
-      {"title": "Entorno, masking y energía", "text": "Reflexionamos sobre el esfuerzo invisible de adaptarnos a las expectativas de los demás, los entornos que nos recargan o nos desgastan y el valor de encontrar personas con experiencias afines."},
-      {"title": "Diseñar nuestra forma de trabajar", "text": "Identificamos nuestros ritmos de energía y exploramos cómo comunicar al equipo qué aportamos, qué necesitamos y a qué nos comprometemos."},
-      {"title": "Liderar desde la complementariedad", "text": "Analizamos cómo las distintas capacidades pueden aportar valor a lo largo del crecimiento de una empresa y cómo crear equipos que aprovechen sus diferencias sin encasillar a nadie."}
+      {
+        "title": "Normalizar nuestras diferencias",
+        "text": "Exploramos distintas formas de pensar y de procesar la información, incluyendo experiencias relacionadas con el TDAH, la dislexia, el autismo y las altas capacidades. No se trata de encajar en una etiqueta, sino de comprender nuestras diferencias."
+      },
+      {
+        "title": "Comprender nuestra mente",
+        "text": "Con el Spiky Profile reflexionamos sobre actividades que nos resultan fáciles y otras que requieren más esfuerzo. Compartir perspectivas nos ayuda a descubrir cómo podemos complementarnos."
+      },
+      {
+        "title": "Entorno, masking y energía",
+        "text": "Reflexionamos sobre el esfuerzo invisible de adaptarnos a las expectativas de los demás, los entornos que nos recargan o nos desgastan y el valor de encontrar personas con experiencias afines."
+      },
+      {
+        "title": "Diseñar nuestra forma de trabajar",
+        "text": "Identificamos nuestros ritmos de energía y exploramos cómo comunicar al equipo qué aportamos, qué necesitamos y a qué nos comprometemos."
+      },
+      {
+        "title": "Liderar desde la complementariedad",
+        "text": "Analizamos cómo las distintas capacidades pueden aportar valor a lo largo del crecimiento de una empresa y cómo crear equipos que aprovechen sus diferencias sin encasillar a nadie."
+      }
     ]
   },
   "experiment": {
@@ -45,8 +65,14 @@
     "title": "Sigue explorando tu mente",
     "text": "Si quieres profundizar en las diferencias cognitivas y en tu forma de funcionar, descubre Neurodisruptors y My Spiky Profile.",
     "links": [
-      {"label": "Explorar Neurodisruptors", "href": "https://neurodisruptors.com/"},
-      {"label": "Descubrir My Spiky Profile", "href": "https://myspikyprofile.com/"}
+      {
+        "label": "Explorar Neurodisruptors",
+        "href": "https://neurodisruptors.com/"
+      },
+      {
+        "label": "Descubrir My Spiky Profile",
+        "href": "https://myspikyprofile.com/"
+      }
     ]
   },
   "next": {
@@ -55,9 +81,22 @@
     "email": "sven@kuma.partners",
     "subject": "Jungle Sessions · Across Legal",
     "button": "Escribir a Sven",
-    "secondary": {"label": "Conoce Kuma Partners", "href": "https://www.kuma.partners/"}
+    "secondary": {
+      "label": "Conoce Kuma Partners",
+      "href": "https://www.kuma.partners/"
+    }
   },
   "qr_name": "QR_Across",
-  "slide": {"title": "Llévate los materiales de la sesión", "subtitle": "Escanea el código QR"},
-  "rights": "Material para uso personal de las personas asistentes. © 2026 Dr. Sven Mulfinger · Kuma Partners."
+  "slide": {
+    "title": "Llévate los materiales de la sesión",
+    "subtitle": "Escanea el código QR"
+  },
+  "rights": "Material para uso personal de las personas asistentes. © 2026 Dr. Sven Mulfinger · Kuma Partners.",
+  "share_qr": {
+    "title": "Comparte esta página",
+    "text": "Escanea o descarga el código QR para compartir los materiales con tu equipo.",
+    "alt": "Código QR que abre esta página de materiales",
+    "png": "Descargar QR (PNG)",
+    "svg": "Descargar QR (SVG)"
+  }
 }

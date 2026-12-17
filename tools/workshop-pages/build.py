@@ -145,6 +145,21 @@ def main():
     <a class="btn ghost" href="{esc(mail)}">{esc(nx["button"])}</a>{sec_html}
   </section>
 '''
+    sq = c.get('share_qr')
+    if sq:
+        qn = c.get('qr_name', f'qr-{slug}')
+        extra += f'''  <section class="ws-sec ws-qr" aria-labelledby="ws-qr-h">
+    <img src="/w/{slug}/{qn}.svg" width="160" height="160" alt="{esc(sq["alt"])}" loading="lazy">
+    <div>
+      <h2 id="ws-qr-h">{esc(sq["title"])}</h2>
+      <p>{esc(sq["text"])}</p>
+      <ul class="ws-links">
+        <li><a class="ws-link" href="/w/{slug}/{qn}.png" download="{qn}.png">{esc(sq["png"])}<span aria-hidden="true">↓</span></a></li>
+        <li><a class="ws-link" href="/w/{slug}/{qn}.svg" download="{qn}.svg">{esc(sq["svg"])}<span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </div>
+  </section>
+'''
     next_html = extra
     thanks_html = f'\n    <p class="ws-thanks">{esc(c["thanks"])}</p>' if c.get('thanks') else ''
 
