@@ -5,30 +5,59 @@
   "eyebrow": "Jungle Sessions · Across Legal",
   "title": "Neurodivergencia, liderazgo y crecimiento",
   "lede": "Comprende tu mente. Protege tu energía. Construye desde la complementariedad.",
-  "meta": "17 de diciembre de 2026 · Barcelona · Con Dr. Sven Mulfinger, Kuma Partners",
+  "meta": "17 de diciembre de 2026 · Barcelona · Con Dr. Sven Mulfinger y Pau Garcia-Milà",
+  "thanks": "Gracias por acompañarnos. Esta página reúne los materiales de la sesión y algunas ideas para seguir explorando cómo funciona tu mente y cómo podemos trabajar mejor juntos.",
   "client_logo": {"from": "logo.png", "name": "across-logo.png", "alt": "Across", "height": 40},
-  "intro": "Aquí tienes los materiales de la sesión para descargar y guardar.",
+  "intro": "Descarga la presentación y el cuaderno de ejercicios para volver a las ideas, completar tus reflexiones y ponerlas en práctica.",
   "files": [
     {
       "from": "slides.pdf",
       "name": "jungle-sessions-across-legal-presentacion.pdf",
       "title": "Presentación",
-      "desc": "Las diapositivas de la sesión: neurodivergencia y mentes no lineales, el Spiky Profile y su impacto en la empresa."
+      "desc": "Las ideas y herramientas de la sesión: diversidad cognitiva, entorno, masking, Spiky Profile, energía y complementariedad en los equipos.",
+      "button": "Descargar presentación (PDF)"
     },
     {
       "from": "exercises.pdf",
       "name": "jungle-sessions-across-legal-cuaderno-de-ejercicios.pdf",
       "title": "Cuaderno de ejercicios",
-      "desc": "Tu Spiky Profile (general, TDAH, dislexia, autismo y altas capacidades), tu mapa energético y tu experimento de siete días. Formato A4, listo para imprimir."
+      "desc": "Explora tu perfil cognitivo, identifica qué te da y qué te consume energía y diseña tu propio experimento de siete días. Incluye perfiles de reflexión general y específicos de TDAH, dislexia, autismo y altas capacidades.",
+      "button": "Descargar cuaderno (PDF)"
     }
   ],
-  "note": "Los ejercicios son una herramienta de reflexión voluntaria: no miden capacidad ni diagnostican.",
+  "note": "Los ejercicios son voluntarios y orientativos. No son pruebas diagnósticas ni medidas objetivas de capacidad.",
+  "recap": {
+    "title": "Lo que exploramos juntos",
+    "intro": "No todas las mentes procesan la información de la misma manera. Durante la sesión exploramos cómo nuestras diferencias cognitivas, el entorno y la gestión de la energía influyen en nuestra forma de trabajar, liderar y crecer.",
+    "items": [
+      {"title": "Normalizar nuestras diferencias", "text": "Exploramos distintas formas de pensar y de procesar la información, incluyendo experiencias relacionadas con el TDAH, la dislexia, el autismo y las altas capacidades. No se trata de encajar en una etiqueta, sino de comprender nuestras diferencias."},
+      {"title": "Comprender nuestra mente", "text": "Con el Spiky Profile reflexionamos sobre actividades que nos resultan fáciles y otras que requieren más esfuerzo. Compartir perspectivas nos ayuda a descubrir cómo podemos complementarnos."},
+      {"title": "Entorno, masking y energía", "text": "Reflexionamos sobre el esfuerzo invisible de adaptarnos a las expectativas de los demás, los entornos que nos recargan o nos desgastan y el valor de encontrar personas con experiencias afines."},
+      {"title": "Diseñar nuestra forma de trabajar", "text": "Identificamos nuestros ritmos de energía y exploramos cómo comunicar al equipo qué aportamos, qué necesitamos y a qué nos comprometemos."},
+      {"title": "Liderar desde la complementariedad", "text": "Analizamos cómo las distintas capacidades pueden aportar valor a lo largo del crecimiento de una empresa y cómo crear equipos que aprovechen sus diferencias sin encasillar a nadie."}
+    ]
+  },
+  "experiment": {
+    "title": "Tu experimento de siete días",
+    "text": "Durante una semana, observa qué actividades te dan energía y cuáles te la consumen. Identifica un cambio pequeño que puedas introducir en tu agenda y comprueba qué efecto tiene. Comparte con alguien de tu equipo una condición que te ayude a dar lo mejor de ti."
+  },
+  "explore": {
+    "title": "Sigue explorando tu mente",
+    "text": "Si quieres profundizar en las diferencias cognitivas y en tu forma de funcionar, descubre Neurodisruptors y My Spiky Profile.",
+    "links": [
+      {"label": "Explorar Neurodisruptors", "href": "https://neurodisruptors.com/"},
+      {"label": "Descubrir My Spiky Profile", "href": "https://myspikyprofile.com/"}
+    ]
+  },
   "next": {
     "title": "¿Seguimos conversando?",
-    "text": "Si haces el experimento de siete días o quieres llevar estas ideas a tu equipo, escríbenos.",
+    "text": "Si quieres compartir lo que has descubierto, explorar cómo trabajar mejor con tu equipo o conocer otras experiencias, estaré encantado de conversar contigo.",
     "email": "sven@kuma.partners",
     "subject": "Jungle Sessions · Across Legal",
-    "button": "Escribir a Sven"
+    "button": "Escribir a Sven",
+    "secondary": {"label": "Conoce Kuma Partners", "href": "https://www.kuma.partners/"}
   },
+  "qr_name": "QR_Across",
+  "slide": {"title": "Llévate los materiales de la sesión", "subtitle": "Escanea el código QR"},
   "rights": "Material para uso personal de las personas asistentes. © 2026 Dr. Sven Mulfinger · Kuma Partners."
 }

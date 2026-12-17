@@ -91,26 +91,62 @@ def main():
         tw, th = thumb(dst, os.path.join(out, tname))
         meta = f'PDF · {n} {L["pages"]} · {size_label(os.path.getsize(dst), c["lang"])}'
         href = f'/w/{slug}/{f["name"]}'
+        btn = f.get('button', L['download'])
         cards.append(f'''    <li class="ws-card">
       <img class="ws-thumb" src="/w/{slug}/{tname}" width="{tw}" height="{th}" alt="" loading="lazy" decoding="async">
       <div class="ws-body">
         <h3>{esc(f["title"])}</h3>
         <p>{esc(f["desc"])}</p>
         <p class="ws-meta">{meta}</p>
-        <a class="btn" href="{href}" download="{esc(f["name"])}" aria-label="{esc(L["download"] + ": " + f["title"] + " (" + meta + ")")}">{L["download"]}<span aria-hidden="true">↓</span></a>
+        <a class="btn" href="{href}" download="{esc(f["name"])}" aria-label="{esc(btn + ", " + meta)}">{esc(btn)}<span aria-hidden="true">↓</span></a>
       </div>
     </li>''')
 
-    nx = c.get('next')
-    next_html = ''
-    if nx:
-        mail = f'mailto:{nx["email"]}?subject={quote(nx["subject"])}'
-        next_html = f'''  <section class="ws-next" aria-labelledby="ws-next-h">
-    <h2 id="ws-next-h">{esc(nx["title"])}</h2>
-    <p>{esc(nx["text"])}</p>
-    <a class="btn ghost" href="{esc(mail)}">{esc(nx["button"])}</a>
+    extra = ''
+    rc = c.get('recap')
+    if rc:
+        rows = '\n'.join(
+            f'      <li><span class="ws-n" aria-hidden="true">{i:02d}</span><div><h3>{esc(it["title"])}</h3><p>{esc(it["text"])}</p></div></li>'
+            for i, it in enumerate(rc['items'], 1))
+        extra += f'''  <section class="ws-sec" aria-labelledby="ws-recap-h">
+    <h2 id="ws-recap-h" class="ws-h">{esc(rc["title"])}</h2>
+    <p class="ws-intro">{esc(rc["intro"])}</p>
+    <ol class="ws-recap">
+{rows}
+    </ol>
   </section>
 '''
+    ex = c.get('experiment')
+    if ex:
+        extra += f'''  <section class="ws-sec ws-exp" aria-labelledby="ws-exp-h">
+    <h2 id="ws-exp-h">{esc(ex["title"])}</h2>
+    <p>{esc(ex["text"])}</p>
+  </section>
+'''
+    xp = c.get('explore')
+    if xp:
+        links = '\n'.join(f'      <li><a class="ws-link" href="{esc(l["href"])}">{esc(l["label"])}<span aria-hidden="true"> →</span></a></li>' for l in xp['links'])
+        extra += f'''  <section class="ws-sec" aria-labelledby="ws-explore-h">
+    <h2 id="ws-explore-h">{esc(xp["title"])}</h2>
+    <p>{esc(xp["text"])}</p>
+    <ul class="ws-links">
+{links}
+    </ul>
+  </section>
+'''
+    nx = c.get('next')
+    if nx:
+        mail = f'mailto:{nx["email"]}?subject={quote(nx["subject"])}'
+        sec = nx.get('secondary')
+        sec_html = f'\n    <p><a class="ws-link" href="{esc(sec["href"])}">{esc(sec["label"])}<span aria-hidden="true"> →</span></a></p>' if sec else ''
+        extra += f'''  <section class="ws-sec ws-next" aria-labelledby="ws-next-h">
+    <h2 id="ws-next-h">{esc(nx["title"])}</h2>
+    <p>{esc(nx["text"])}</p>
+    <a class="btn ghost" href="{esc(mail)}">{esc(nx["button"])}</a>{sec_html}
+  </section>
+'''
+    next_html = extra
+    thanks_html = f'\n    <p class="ws-thanks">{esc(c["thanks"])}</p>' if c.get('thanks') else ''
 
     page = f'''<!doctype html>
 <html lang="{c["lang"]}">
@@ -136,7 +172,7 @@ def main():
     <p class="ws-eyebrow">{esc(c["eyebrow"])}</p>
     <h1>{esc(c["title"])}</h1>
     <p class="ws-lede">{esc(c["lede"])}</p>
-    <p class="ws-when">{esc(c["meta"])}</p>
+    <p class="ws-when">{esc(c["meta"])}</p>{thanks_html}
   </div>
 </header>
 <main class="ws-sheet">
@@ -159,9 +195,43 @@ def main():
     import segno
     os.makedirs(a.qr_out, exist_ok=True)
     q = segno.make(url, error='m')
-    base = os.path.join(a.qr_out, f'INFO-ONLY__qr-{slug}')
-    q.save(base + '.png', scale=40, border=4)
-    q.save(base + '.svg', scale=10, border=4)
+    qn = c.get('qr_name', f'qr-{slug}')
+    # Black modules on white with the four-module quiet zone; never inverted, no logo inside.
+    q.save(os.path.join(out, qn + '.png'), scale=40, border=4)
+    q.save(os.path.join(out, qn + '.svg'), scale=10, border=4, dark='#000', light='#fff', title=f'QR: {url}')
+    sp = os.path.join(out, qn + '.svg')
+    n = q.symbol_size(scale=10, border=4)[0]
+    sv = open(sp, encoding='utf-8').read().replace(f'width="{n}" height="{n}"', f'width="{n}" height="{n}" viewBox="0 0 {n} {n}"', 1)
+    open(sp, 'w', encoding='utf-8').write(sv)
+    shutil.copyfile(os.path.join(out, qn + '.png'), os.path.join(a.qr_out, f'INFO-ONLY__{qn}.png'))
+    shutil.copyfile(os.path.join(out, qn + '.svg'), os.path.join(a.qr_out, f'INFO-ONLY__{qn}.svg'))
+    sl = c.get('slide')
+    if sl:
+        svg = q.svg_inline(scale=10, border=4, dark='#000', light='#fff', omitsize=True)
+        shown = url.replace('https://', '')
+        slide = f'''<!doctype html><html lang="{c["lang"]}"><meta charset="utf-8"><style>
+@font-face{{font-family:"Inter Tight";src:url("file://{REPO}/assets/offsite-v2/fonts/inter-tight-latin.woff2") format("woff2");font-weight:100 900}}
+@font-face{{font-family:"Inter";src:url("file://{REPO}/assets/offsite-v2/fonts/inter-latin.woff2") format("woff2");font-weight:100 900}}
+html,body{{margin:0;width:1920px;height:1080px;background:#000;color:#F8F9FA;overflow:hidden}}
+.s{{display:grid;grid-template-columns:1fr 600px;align-items:center;gap:120px;height:100%;padding:0 150px;box-sizing:border-box}}
+.e{{font:600 26px/1 "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#74BCCD;margin:0 0 36px}}
+h1{{font:700 92px/1.02 "Inter Tight",sans-serif;letter-spacing:-.026em;margin:0}}
+.sub{{font:500 44px/1.2 "Inter",sans-serif;color:#E2E8F0;margin:40px 0 0}}
+.u{{font:500 30px/1.3 "Inter",sans-serif;color:#E2E8F0;margin:64px 0 0;word-break:break-all}}
+.q{{background:#fff;border-radius:28px;padding:20px;width:600px;height:600px;box-sizing:border-box}}
+.q svg{{width:100%;height:100%;display:block}}
+</style><body><div class="s"><div><p class="e">{esc(c["eyebrow"])}</p><h1>{esc(sl["title"])}</h1><p class="sub">{esc(sl["subtitle"])}</p><p class="u">{esc(shown)}</p></div><div class="q">{svg}</div></div></body></html>'''
+        sh = os.path.join(a.qr_out, f'INFO-ONLY__{qn}_slide.html')
+        open(sh, 'w', encoding='utf-8').write(slide)
+        js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
+              "const p=await b.newPage({viewport:{width:1920,height:1080}});await p.goto('file://'+process.argv[1]);"
+              "await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:process.argv[2]});"
+              "await p.pdf({path:process.argv[3],width:'1920px',height:'1080px',printBackground:true});await b.close()})()")
+        base = os.path.join(a.qr_out, f'INFO-ONLY__{qn}_slide_16x9')
+        r = subprocess.run(['node', '-e', js, sh, base + '.png', base + '.pdf'], capture_output=True, text=True)
+        if r.returncode:
+            print('slide not rendered (needs node and playwright):', r.stderr[-300:], file=sys.stderr)
+        os.remove(sh)
     print(url)
 
 
