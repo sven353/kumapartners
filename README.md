@@ -221,3 +221,15 @@ Unlisted Spanish poll for the Jungle Session on 17 Dec 2026, a second event on t
 ### People proposition (15 Dec 2026)
 
 The homepage team section and `/partners` carry the "People who make leaders want to call" copy. Every person has an anchor on `/partners` (for example `#luisa-abalo-perez`) and the homepage cards link to them. Portraits live in `assets/team/`; Luisa's is `assets/team/luisa-abalo-perez.jpg` (supplied as `Luisa.jpeg`). The homepage and bench show portraits in grayscale through CSS, so originals stay in colour. The optional people filter on `/partners` is not built yet.
+
+## Workshop download pages (`/w/<client>-<token>/`)
+
+One unlisted page per client workshop, so participants can download the slides and exercises from a QR code on the last slide. The random token in the address keeps it unguessable; the page is `noindex,nofollow` (meta tag and `X-Robots-Tag` for `/w/*` in `_headers`), not in `sitemap.xml`, IndexNow or the navigation, and has no script, forms or cookies. It is not access-controlled.
+
+To add one: copy a config in `tools/workshop-pages/workshops/`, give it a new slug (client name plus six random characters), the texts and the file list, then run
+
+    python3 -I tools/workshop-pages/build.py tools/workshop-pages/workshops/<name>.json --src <folder with the PDFs> --qr-out <folder outside the repo>
+
+Rerunning keeps the address. Shared CSS is `w/workshop.css`. To take a page down, delete its folder under `w/`.
+
+Pages so far: `/w/across-legal-bs495w/` (Jungle Sessions, Across Legal, 17 Dec 2026).

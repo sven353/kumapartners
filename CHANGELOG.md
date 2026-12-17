@@ -1,5 +1,13 @@
 # Changelog
 
+## 17 Dec 2026 (Unlisted workshop download pages, first one: Across Legal)
+
+- New page type at `/w/<client>-<token>/`: a short static page where workshop participants download the slides and exercises. Reached by QR code only: not in the navigation, `sitemap.xml` or IndexNow, `noindex,nofollow` meta tag plus `X-Robots-Tag` for `/w/*` in `_headers`. Not access-controlled: anyone with the link can open it.
+- Shared stylesheet `w/workshop.css` (same tokens and hero as the Jungle Sessions poll). No script, forms, cookies or analytics.
+- Generator `tools/workshop-pages/build.py` with one JSON config per workshop in `tools/workshop-pages/workshops/`. It copies the PDFs unchanged, makes cover thumbnails, writes the page and the QR code (QR kept outside the repo).
+- First page: `/w/across-legal-bs495w/` for Jungle Sessions at Across Legal, 17 Dec 2026 (presentation 74 pages, exercise book 8 pages).
+- `_redirects`: one generic 301 from `/w/<slug>/index.html` to `/w/<slug>/`.
+
 ## 15 Dec 2026 (People, iteration 02.1: experience facts, LinkedIn links, portrait framing)
 
 - Bryan Kramer: "Former CEO" added to the homepage experience line; new biography on `/partners`. Ann Reily: "Former Senior Director at Yahoo!" on the homepage line; biography on `/partners` now starts with the same fact.

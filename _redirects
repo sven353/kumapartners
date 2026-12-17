@@ -183,3 +183,6 @@ http://www.kumapartners.eu/*     https://www.kuma.partners/:splat    301!
 /resources/five-levels-of-delegation/index.html  /resources/five-levels-of-delegation/  301!
 # Annual review and planning resource (12 Dec 2026): permanent address without a year, served from a folder, indexable, in the sitemap.
 /resources/annual-review-and-planning/index.html  /resources/annual-review-and-planning/  301!
+
+# Unlisted workshop download pages (17 Dec 2026): served from folders, so only the index.html form needs a 301.
+/w/:slug/index.html  /w/:slug/  301!

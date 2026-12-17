@@ -1,0 +1,34 @@
+{
+  "slug": "across-legal-bs495w",
+  "lang": "es",
+  "page_title": "Materiales de la sesión · Jungle Sessions · Across Legal",
+  "eyebrow": "Jungle Sessions · Across Legal",
+  "title": "Neurodivergencia, liderazgo y crecimiento",
+  "lede": "Comprende tu mente. Protege tu energía. Construye desde la complementariedad.",
+  "meta": "17 de diciembre de 2026 · Barcelona · Con Dr. Sven Mulfinger, Kuma Partners",
+  "client_logo": {"from": "logo.png", "name": "across-logo.png", "alt": "Across", "height": 40},
+  "intro": "Aquí tienes los materiales de la sesión para descargar y guardar.",
+  "files": [
+    {
+      "from": "slides.pdf",
+      "name": "jungle-sessions-across-legal-presentacion.pdf",
+      "title": "Presentación",
+      "desc": "Las diapositivas de la sesión: neurodivergencia y mentes no lineales, el Spiky Profile y su impacto en la empresa."
+    },
+    {
+      "from": "exercises.pdf",
+      "name": "jungle-sessions-across-legal-cuaderno-de-ejercicios.pdf",
+      "title": "Cuaderno de ejercicios",
+      "desc": "Tu Spiky Profile (general, TDAH, dislexia, autismo y altas capacidades), tu mapa energético y tu experimento de siete días. Formato A4, listo para imprimir."
+    }
+  ],
+  "note": "Los ejercicios son una herramienta de reflexión voluntaria: no miden capacidad ni diagnostican.",
+  "next": {
+    "title": "¿Seguimos conversando?",
+    "text": "Si haces el experimento de siete días o quieres llevar estas ideas a tu equipo, escríbenos.",
+    "email": "sven@kuma.partners",
+    "subject": "Jungle Sessions · Across Legal",
+    "button": "Escribir a Sven"
+  },
+  "rights": "Material para uso personal de las personas asistentes. © 2026 Dr. Sven Mulfinger · Kuma Partners."
+}
