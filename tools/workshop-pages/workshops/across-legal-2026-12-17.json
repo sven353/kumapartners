@@ -98,5 +98,11 @@
     "alt": "Código QR que abre esta página de materiales",
     "png": "Descargar QR (PNG)",
     "svg": "Descargar QR (SVG)"
+  },
+  "host": {
+    "title": "Sobre Across Legal",
+    "text": "Across Legal asesora a empresas de base tecnológica en rondas de inversión, acuerdos de joint venture, procesos de salida, propiedad intelectual e industrial, tecnología y privacidad, M&A y expansión internacional. Gracias por acogernos en esta Jungle Session.",
+    "label": "Visitar Across Legal",
+    "href": "https://acrosslegal.com/en/"
   }
 }

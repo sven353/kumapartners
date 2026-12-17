@@ -160,6 +160,14 @@ def main():
     </div>
   </section>
 '''
+    ho = c.get('host')
+    if ho:
+        extra += f'''  <section class="ws-sec" aria-labelledby="ws-host-h">
+    <h2 id="ws-host-h">{esc(ho["title"])}</h2>
+    <p>{esc(ho["text"])}</p>
+    <p><a class="ws-link" href="{esc(ho["href"])}" rel="noopener">{esc(ho["label"])}<span aria-hidden="true"> →</span></a></p>
+  </section>
+'''
     next_html = extra
     thanks_html = f'\n    <p class="ws-thanks">{esc(c["thanks"])}</p>' if c.get('thanks') else ''
 

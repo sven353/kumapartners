@@ -232,6 +232,6 @@ To add one: copy a config in `tools/workshop-pages/workshops/`, give it a new sl
 
 Rerunning keeps the address. Shared CSS is `w/workshop.css`. To take a page down, delete its folder under `w/`.
 
-Optional config keys: `thanks` (line under the event metadata), `recap` (title, intro, numbered items), `experiment`, `explore` (text links), `next.secondary` (text link under the email button), per-file `button` label, `share_qr` (QR shown on the page with PNG and SVG download links), `qr_name` (QR PNG and SVG saved in the page folder and copied as INFO-ONLY files) and `slide` (title and subtitle for a 16:9 black closing slide with the QR, rendered to PNG and PDF in the `--qr-out` folder; needs node and playwright).
+Optional config keys: `thanks` (line under the event metadata), `recap` (title, intro, numbered items), `experiment`, `explore` (text links), `next.secondary` (text link under the email button), per-file `button` label, `share_qr` (QR shown on the page with PNG and SVG download links), `host` (short paragraph and link about the client, placed last), `qr_name` (QR PNG and SVG saved in the page folder and copied as INFO-ONLY files) and `slide` (title and subtitle for a 16:9 black closing slide with the QR, rendered to PNG and PDF in the `--qr-out` folder; needs node and playwright).
 
 Pages so far: `/w/across-legal-bs495w/` (Jungle Sessions, Across Legal, 17 Dec 2026).

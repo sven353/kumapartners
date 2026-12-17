@@ -4,6 +4,7 @@
 
 - `/w/across-legal-bs495w/` content from the Across Legal implementation brief: Pau Garcia-Milà added to the facilitators, thank-you note under the event line, new download copy and button labels ("Descargar presentación (PDF)", "Descargar cuaderno (PDF)"), five-chapter recap "Lo que exploramos juntos", "Tu experimento de siete días", "Sigue explorando tu mente" with links to neurodisruptors.com and myspikyprofile.com, and "¿Seguimos conversando?" with a link to www.kuma.partners. Address, PDFs, covers, logos, footer and noindex unchanged.
 - Presentation replaced with the latest deck supplied by Sven on 17 Dec 2026 (75 pages, 13.3 MB; same file name and address). Compared with the first upload: new slide 7, redesigned slides 19 to 26, 31 to 34, 50, 68, 73 and 75, and the Q&A slide now carries the QR code to this page.
+- "Sobre Across Legal" section before the footer: one paragraph on Across Legal (from Sven's wording) and a link to https://acrosslegal.com/en/ (config key `host`).
 - "Comparte esta página" section at the end of the page: the QR shown on the page with "Descargar QR (PNG)" and "Descargar QR (SVG)" links (config key `share_qr`).
 - Mobile: compact download cards below 700 px (small cover beside the title, full-width button), tighter hero spacing.
 - QR code committed as `w/across-legal-bs495w/QR_Across.png` and `QR_Across.svg` (black on white, four-module quiet zone, viewBox so the SVG scales).
