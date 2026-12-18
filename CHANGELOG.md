@@ -8,6 +8,7 @@
 - `llms.txt`: The Round line updated.
 - `index-v2.html` (landing page, shipped in its own zip with `design-lock.json`): The Round block wording.
 - Same day, Sven's follow-up: hero headline back to "Built for those who carry the ultimate call." (also the landing page block), with "executive decision forum" moved into the lede; cohort size now 10 to 12 founders, CEOs and unconventional builders on `/round/`, the city partner page, the landing page and `llms.txt`.
+- Then: hero pill "By invitation only"; "Seats are reserved for" now reads "International founders, CEOs and unconventional builders who:"; city partner card 01 now says the cohort is "international founders, CEOs and unconventional builders".
 
 ## 17 Dec 2026 (Across Legal workshop page: recap, experiment, QR)
 
