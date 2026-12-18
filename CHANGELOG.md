@@ -1,5 +1,13 @@
 # Changelog
 
+## 18 Dec 2026 (The Round: executive decision forum positioning)
+
+- `round/index.html`: repositioned from "confidential CEO peer board" to an invite-only, English-language executive decision forum for international founders and CEOs. New title and meta description, hero ("Request an introduction", "See how The Round works"), at-a-glance cards, five connected touchpoints (monthly half-day forum 09:00 to 14:00 with networking lunch and August off, The Ledger, AI Frontline and applied labs, 1:1 executive sparring, two annual immersions: a 24-hour reset and a 2.5-day offsite, each replacing that month's forum), The Ledger block (P&L impact, cost of inaction, sparring partner, review date and status, Asks & Opportunities, InfoVault), session rhythm and four operating principles (replacing the protocol steps), "Who it is for" criteria with no revenue threshold, terms, FAQ (visible and JSON-LD, one deliberate "CEO peer group" mention for search), apply section, footer and Charter dialog wording. Sven is "Lead facilitator"; "Founding Members" and "The Round Membership Agreement" keep their names. Form name and fields unchanged. Live edits merged first: mulfinger.com Person `@id`, job titles, about link and the `offsite-v2.webp` image.
+- `round/round.css`: styles for the Ledger list.
+- `round/city-partner.html`: positioning lines only (forum, immersions, The Ledger, cohort sign in); partner terms unchanged. Address stays `/round/city-partner`.
+- `llms.txt`: The Round line updated.
+- `index-v2.html` (landing page, shipped in its own zip with `design-lock.json`): The Round block wording.
+
 ## 17 Dec 2026 (Across Legal workshop page: recap, experiment, QR)
 
 - `/w/across-legal-bs495w/` content from the Across Legal implementation brief: Pau Garcia-Milà added to the facilitators, thank-you note under the event line, new download copy and button labels ("Descargar presentación (PDF)", "Descargar cuaderno (PDF)"), five-chapter recap "Lo que exploramos juntos", "Tu experimento de siete días", "Sigue explorando tu mente" with links to neurodisruptors.com and myspikyprofile.com, and "¿Seguimos conversando?" with a link to www.kuma.partners. Address, PDFs, covers, logos, footer and noindex unchanged.

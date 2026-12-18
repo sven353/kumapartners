@@ -447,6 +447,11 @@ body.menu-open{overflow:hidden}
 .lquote{margin:6px 0 0;padding:18px 0 0;border-top:1px solid var(--line-d);display:grid;gap:10px}
 .lquote p{font-family:var(--font-display);font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-0.016em}
 .lquote cite{font-style:normal;font-size:14px;color:var(--muted-d)}
+.lpts{list-style:none;margin:-6px 0 0;padding:0;display:grid;max-width:30em;width:100%}
+.lpts li{position:relative;padding:9px 0 9px 22px;border-top:1px solid var(--line-d);color:color-mix(in srgb,var(--paper) 86%,var(--ink))}
+.lpts li:last-child{border-bottom:1px solid var(--line-d)}
+.lpts li::before{content:"";position:absolute;left:2px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--lav)}
+.tsub+.tsub{margin-top:-4px}
 .lacts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:6px}
 .lterm{align-self:center;display:grid;gap:12px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line-d)}
 .thead{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--muted-d)}
@@ -703,3 +708,10 @@ a,.tlink,.consent a{text-decoration-thickness:1px;text-underline-offset:4px}
 .overlay{height:100vh;height:100dvh;place-items:start center;overflow-y:auto;overscroll-behavior:contain;padding:clamp(96px,16vh,168px) 0 48px}
 .overlay .ov-box{margin:0 auto}
 @media (max-width:480px){.nav-opt{display:none}}
+
+/* Nav button label: full on wide screens, short on phones (18 Dec 2026) */
+.nav .nl-s{display:none}
+@media (max-width:560px){.nav .nl-l{display:none}.nav .nl-s{display:inline}}
+@media (max-width:380px){.nav .btn-white{padding-left:14px}}
+.nav .nl-xs{display:none}
+@media (max-width:370px){.nav .nl-s{display:none}.nav .nl-xs{display:inline}}

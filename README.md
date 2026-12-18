@@ -143,9 +143,11 @@ The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30
 
 - Folder `round/`: `index.html`, `city-partner.html`, `round.css`, `round.js` and `assets/` (fonts, hero photos `hero-v3.webp` and `hero-m-v3.webp`, card photos, icons, share images in `assets/images/`). Every path is absolute (`/round/...`). Upload Round changes into this folder, never to the top level of the repo.
 - Share image: `round/assets/images/og-share-v9.jpg` (6 Nov 2026), a 1200 x 630 render of the hero with its text. Give a new image a new file name so LinkedIn does not show a cached copy.
-- Forms on this site: `the-round-apply-v2` (candidate review) and `city-partner-conversation`.
+- Forms on this site: `the-round-apply` (request an introduction; the name live in the page, corrected here on 18 Dec 2026) and `city-partner-conversation`.
 - Member sign in links go to `https://ledger.kuma.partners/`, a separate Netlify project (Identity, Blobs and the ledger function) whose code stays in the private repo `sven353/theround`. Never copy ledger code, functions or ledger data into this public repo.
 - 6 Nov 2026: hero without the four fact boxes (they repeated the "at a glance" cards), new hero photo, soft left blur, phone menu bar fixed. Stray copies uploaded to the top level by mistake (`index.html`, `round.css`, `city-partner.html`, `assets/hero-*-v3.webp`, `assets/images/`) and the old `the-round/` folder were removed. This README was restored after the ledger README had overwritten it on 28 Oct.
+
+- 18 Dec 2026: positioned as an invite-only, English-language executive decision forum for international founders and CEOs (no revenue threshold). Vocabulary: forum (not board), seat in the cohort (the contract keeps the name The Round Membership Agreement, and Founding Members keep that name), lead facilitator (not chair), immersions (a 24-hour reset and a 2.5-day offsite, each replacing that month's forum), The Ledger, cohort sign in. One FAQ answer keeps "CEO peer group" and "peer advisory board" on purpose for search. Do not describe the Hard Call protocol step by step or publish a minute-by-minute agenda.
 
 ## Founders offsite page (`/offsite/norrsken-community`)
 
