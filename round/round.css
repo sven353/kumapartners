@@ -715,3 +715,14 @@ a,.tlink,.consent a{text-decoration-thickness:1px;text-underline-offset:4px}
 @media (max-width:380px){.nav .btn-white{padding-left:14px}}
 .nav .nl-xs{display:none}
 @media (max-width:370px){.nav .nl-s{display:none}.nav .nl-xs{display:inline}}
+
+/* 18 Dec 2026: hero expectation line, investment line, host block, footer end spacing */
+.hero-note{margin-top:18px;font-size:14.5px;color:color-mix(in srgb,var(--paper) 80%,transparent);max-width:34em}
+.inote{margin-top:6px;font-weight:600;color:var(--ink)}
+.host{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 28px;align-items:start;margin:24px 0 32px;padding:26px 0;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
+.host .h3{margin-bottom:8px}
+.host p:not(.chip){color:var(--muted-l);max-width:46em}
+.host .tlink{margin-left:4px;white-space:nowrap}
+.foot .wordmark{margin-bottom:40px}
+@media (max-width:720px){.host{grid-template-columns:1fr}.foot .wordmark{margin-bottom:28px}}
+.host .chip{justify-self:start}

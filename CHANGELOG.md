@@ -9,6 +9,7 @@
 - `index-v2.html` (landing page, shipped in its own zip with `design-lock.json`): The Round block wording.
 - Same day, Sven's follow-up: hero headline back to "Built for those who carry the ultimate call." (also the landing page block), with "executive decision forum" moved into the lede; cohort size now 10 to 12 founders, CEOs and unconventional builders on `/round/`, the city partner page, the landing page and `llms.txt`.
 - Then: hero pill "By invitation only"; "Seats are reserved for" now reads "International founders, CEOs and unconventional builders who:"; city partner card 01 now says the cohort is "international founders, CEOs and unconventional builders".
+- Then: cohort size 10 to 15 everywhere (`/round/`, city partner page, landing page, `llms.txt`); meta description and FAQ audience now "founders, CEOs and unconventional builders"; at-a-glance labels "01. Cohort" to "06. Accountability"; principle cards numbered 01 to 04 only; "Who it is for" pill removed; session rhythm note "No slides. The room goes straight to the decision."; logistics line kept only in at a glance, session rhythm and the FAQ; offsite card back to `offsite.webp` (no readable Spanish text); hero line "A 15-minute call to check fit, non-compete alignment and seat availability."; "Annual investment shared on the intro call." in the seat block; "Hosted by Dr. Sven Mulfinger" block above The Ledger; Nonameyet mark removed from the footer of both Round pages.
 
 ## 17 Dec 2026 (Across Legal workshop page: recap, experiment, QR)
 
