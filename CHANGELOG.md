@@ -7,6 +7,7 @@
 - `round/city-partner.html`: positioning lines only (forum, immersions, The Ledger, cohort sign in); partner terms unchanged. Address stays `/round/city-partner`.
 - `llms.txt`: The Round line updated.
 - `index-v2.html` (landing page, shipped in its own zip with `design-lock.json`): The Round block wording.
+- Same day, Sven's follow-up: hero headline back to "Built for those who carry the ultimate call." (also the landing page block), with "executive decision forum" moved into the lede; cohort size now 10 to 12 founders, CEOs and unconventional builders on `/round/`, the city partner page, the landing page and `llms.txt`.
 
 ## 17 Dec 2026 (Across Legal workshop page: recap, experiment, QR)
 
