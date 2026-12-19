@@ -150,6 +150,10 @@ The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30
 - Cohort size (18 Dec 2026): 10 to 15 founders, CEOs and unconventional builders. The Nonameyet mark is not used on Round pages. Hero headline: "Built for those who carry the ultimate call."
 - 18 Dec 2026: positioned as an invite-only, English-language executive decision forum for international founders and CEOs (no revenue threshold). Vocabulary: forum (not board), seat in the cohort (the contract keeps the name The Round Membership Agreement, and Founding Members keep that name), lead facilitator (not chair), immersions (a 24-hour reset and a 2.5-day offsite, each replacing that month's forum), The Ledger, cohort sign in. One FAQ answer keeps "CEO peer group" and "peer advisory board" on purpose for search. Do not describe the Hard Call protocol step by step or publish a minute-by-minute agenda.
 
+## The Round year-end workbook (`/round/2026-2027/`)
+
+Download page for The Round 2026 Review and 2027 Plan workbook (19 Dec 2026). Everything is in `round/2026-2027/`: `index.html`, `workbook.css` (after `/round/round.css`), the PDF, page previews, logo and QR codes. `noindex, follow` plus an `X-Robots-Tag` rule in `_headers`; not in the sitemap, `llms.txt` or the navigation; not access-controlled. `_redirects` only sends the `index.html` form to the folder address. To replace the workbook, keep the PDF file name and regenerate the five previews (480 and 1100 px wide webp) from the new PDF. Next year, make a new folder (for example `/round/2027-2028/`) and leave this one in place.
+
 ## Founders offsite page (`/offsite/norrsken-community`)
 
 Unlisted page (noindex) for the Norrsken Barcelona founders offsite at L'Avenc de Tavertet, rebuilt on 7 Dec 2026 from the implementation brief.

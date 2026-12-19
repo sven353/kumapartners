@@ -1,5 +1,11 @@
 # Changelog
 
+## 19 Dec 2026 (The Round: 2026 Review and 2027 Plan workbook page)
+
+- New page `/round/2026-2027/` (`round/2026-2027/index.html` with `workbook.css`, loads after `round/round.css`): download page for The Round year-end workbook, modelled on the Karisma page. Hero with The Round logo and the workbook download, four steps with page previews, "Bring your first commitment to the January Round", download card and QR share. Kuma Partners appears only in small type in the footer. No script, forms, cookies or analytics.
+- Files in the same folder: the workbook PDF (`the-round-2026-review-2027-plan-workbook.pdf`, A4, 5 pages, unchanged from Sven's export of the Google Doc), page previews `workbook-page-1..5-480.webp` and `-1100.webp`, `the-round-logo.png`, QR codes `the-round-2026-2027-qr-code.png` and `.svg` (black on white, four-module quiet zone, decoded and checked).
+- `noindex, follow`, not in `sitemap.xml`, `llms.txt` or the navigation. `_headers`: `X-Robots-Tag: noindex` for `/round/2026-2027/*`. `_redirects`: 301 from the `index.html` form to the folder address.
+
 ## 18 Dec 2026 (The Round: executive decision forum positioning)
 
 - `round/index.html`: repositioned from "confidential CEO peer board" to an invite-only, English-language executive decision forum for international founders and CEOs. New title and meta description, hero ("Request an introduction", "See how The Round works"), at-a-glance cards, five connected touchpoints (monthly half-day forum 09:00 to 14:00 with networking lunch and August off, The Ledger, AI Frontline and applied labs, 1:1 executive sparring, two annual immersions: a 24-hour reset and a 2.5-day offsite, each replacing that month's forum), The Ledger block (P&L impact, cost of inaction, sparring partner, review date and status, Asks & Opportunities, InfoVault), session rhythm and four operating principles (replacing the protocol steps), "Who it is for" criteria with no revenue threshold, terms, FAQ (visible and JSON-LD, one deliberate "CEO peer group" mention for search), apply section, footer and Charter dialog wording. Sven is "Lead facilitator"; "Founding Members" and "The Round Membership Agreement" keep their names. Form name and fields unchanged. Live edits merged first: mulfinger.com Person `@id`, job titles, about link and the `offsite-v2.webp` image.
