@@ -149,6 +149,7 @@ The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30
 
 - Cohort size (18 Dec 2026): 10 to 15 founders, CEOs and unconventional builders. The Nonameyet mark is not used on Round pages. Hero headline: "Built for those who carry the ultimate call."
 - 18 Dec 2026: positioned as an invite-only, English-language executive decision forum for international founders and CEOs (no revenue threshold). Vocabulary: forum (not board), seat in the cohort (the contract keeps the name The Round Membership Agreement, and Founding Members keep that name), lead facilitator (not chair), immersions (a 24-hour reset and a 2.5-day offsite, each replacing that month's forum), The Ledger, cohort sign in. One FAQ answer keeps "CEO peer group" and "peer advisory board" on purpose for search. Do not describe the Hard Call protocol step by step or publish a minute-by-minute agenda.
+- 20 Dec 2026: hero note under the buttons reads "A 30-minute call to check fit, industry overlap and seat availability." Say "industry overlap" there. Since 20 Dec 2026 neither Round page uses "non-compete" or "non-competing": the rule is written as "one seat per industry" (city partner page: "from different industries").
 
 ## The Round year-end workbook (`/round/2026-2027/`)
 

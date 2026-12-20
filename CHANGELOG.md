@@ -1,5 +1,10 @@
 # Changelog
 
+## 20 Dec 2026 (The Round: hero note wording)
+
+- `round/index.html`: the line under the hero buttons now reads "A 30-minute call to check fit, industry overlap and seat availability." (was "A 15-minute call to check fit, non-compete alignment and seat availability."). The rule is unchanged: no two members from the same industry in one cohort. No other text, layout or metadata changed.
+- Then: "non-compete" wording removed from both Round pages, same rule (no two members from the same industry). `round/index.html`: seat-cost FAQ now "once fit and industry overlap are confirmed" (visible FAQ and JSON-LD); "Who is The Round for?" FAQ now "There is one seat per industry and the cohort is capped at 10 to 15." (visible FAQ and JSON-LD); cohort card "One seat per industry, by invitation."; forum card tag "Chatham House Rule · One seat per industry"; "By invitation" block "One seat per industry. Admission is by direct review...". `round/city-partner.html`: cohort card "Founders, CEOs and Managing Directors from different industries, admitted with the consent of sitting members." No layout or other text changed.
+
 ## 19 Dec 2026 (The Round: 2026 Review and 2027 Plan workbook page)
 
 - New page `/round/2026-2027/` (`round/2026-2027/index.html` with `workbook.css`, loads after `round/round.css`): download page for The Round year-end workbook, modelled on the Karisma page. Hero with The Round logo and the workbook download, four steps with page previews, "Bring your first commitment to the January Round", download card and QR share. Kuma Partners appears only in small type in the footer. No script, forms, cookies or analytics.
