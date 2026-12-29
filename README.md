@@ -153,7 +153,13 @@ The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30
 
 ## Social sharing images
 
-Every served page sets `og:image` and `twitter:image` to an existing 1200 x 630 JPG with `og:image:width` and `og:image:height`. The homepage and the branded fallback use `images/og/kuma-partners-social-v1.jpg` (29 Dec 2026). When an image changes, give it a new file name (`-v2`, `-v3`) so LinkedIn does not keep a cached copy, update every page that uses the old one, never delete an image a page still points to, and re-scrape the address in the LinkedIn Post Inspector after the deploy.
+Every served page sets `og:image` and `twitter:image` (large-image card) to an existing JPG with matching `og:image:width`, `og:image:height` and alt text. Since 29 Dec 2026 the cards share one design (Sven's homepage card): ink background, wordmark, coral kicker, Source Serif 4 headline with a petrol italic line and teal waves. They are rendered from real fonts at 2400 x 1260 (1200 x 630 at 2x) and saved as JPG quality 90 with 4:4:4 chroma, so LinkedIn's recompression keeps the text sharp. Keep text large: no line under about 22 px at 1200 wide.
+
+- Generator: `tools/og-images/render.cjs` with the card list in `tools/og-images/cards.json` (output path, kicker, headline, italic line, `"brand":"round"` for The Round logo). Fonts and the light Round logo are in the same folder (Source Serif 4 under the SIL Open Font License).
+- Homepage and branded fallback: `images/og/kuma-partners-social-v2.jpg` (tool pages, legal, privacy, resources index, client debriefs, Web Summit, AI or Human, Execution Diagnostic).
+- Page cards: partners, alignment sprint, friction scan, offsite, offsite partners, insights index and the eight insights (`assets/og-*-v2.jpg`, offsite `-v5`), The Round (`round/assets/images/og-share-v10.jpg`), City Partner (`og-city-partner-v1.jpg`) and the year-end workbook (`round/2026-2027/og-share-2026-2027.jpg`).
+- Kept on purpose: the resource infographics (annual review, five levels of delegation, necessary endings) and the two Norrsken campaign images.
+- When a card changes, give it a new file name so LinkedIn does not keep a cached copy, update every page that uses it, never delete an image a page still points to, and re-scrape the address in the LinkedIn Post Inspector after the deploy.
 
 ## The Round year-end workbook (`/round/2026-2027/`)
 

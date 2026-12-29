@@ -1,5 +1,13 @@
 # Changelog
 
+## 29 Dec 2026 (Social sharing: sharp cards in one design for every page)
+
+- LinkedIn showed the first homepage card soft and blurred: the supplied artwork had soft lettering and a small tracked tagline, which LinkedIn's recompression smeared. The design was rebuilt as a real render (Source Serif 4, Inter, the site wordmark, vector waves) at 2400 x 1260 and saved as JPG quality 90 with 4:4:4 chroma. New file names so LinkedIn fetches them fresh.
+- New generator `tools/og-images/` (`render.cjs`, `cards.json`, fonts, light Round logo).
+- 18 cards in the same design: homepage and fallback `images/og/kuma-partners-social-v2.jpg`; partners, alignment sprint, friction scan, offsite (`-v5`), offsite partners, insights index and eight insight articles; The Round (`og-share-v10.jpg`, replacing v9 which still said "confidential CEO peer board"), City Partner (`og-city-partner-v1.jpg`, replacing the old purple v4) and the 2026 to 2027 workbook page.
+- 31 pages point to the new cards with `og:image:width` 2400, `og:image:height` 1260 and matching alt text (head only; JSON-LD image on `/round/` updated too). AI or Human and Execution Diagnostic no longer use the old beige logo card. `index-v2.html` head only, `design-lock.json` updated.
+- Unchanged on purpose: resource infographics and the Norrsken campaign images. `kuma-partners-social-v1.jpg` stays in place (no page uses it).
+
 ## 29 Dec 2026 (Social sharing preview: homepage image and fallbacks)
 
 - Cause: the homepage `og:image` and `twitter:image` pointed to `assets/og-home-v5.jpg`, which is not in the repo and returned 404 on production, so LinkedIn fell back to a cropped page image. The same missing file was used by eight more pages, and `og-constellr-review-v3.jpg` and `og-websummit-v4.jpg` were missing too.
