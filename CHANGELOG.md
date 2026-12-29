@@ -1,5 +1,14 @@
 # Changelog
 
+## 29 Dec 2026 (Social sharing preview: homepage image and fallbacks)
+
+- Cause: the homepage `og:image` and `twitter:image` pointed to `assets/og-home-v5.jpg`, which is not in the repo and returned 404 on production, so LinkedIn fell back to a cropped page image. The same missing file was used by eight more pages, and `og-constellr-review-v3.jpg` and `og-websummit-v4.jpg` were missing too.
+- New share image `images/og/kuma-partners-social-v1.jpg` (1200 x 630, JPG, 79 KB), supplied by Sven: Kuma Partners wordmark on ink, "Leadership friction advisory for scale-ups" and "Turning executive friction into execution velocity." over petrol waves (resized from his 1721 x 914 original, 6 px trimmed top and bottom).
+- `index-v2.html` (head only, landing page, shipped with `design-lock.json`): new `og:description`, `og:image` with secure URL, type, size and alt, Twitter/X large-image card with the same image and alt. Title, canonical, visible content and layout unchanged. No duplicate Open Graph tags; all tags are in the static HTML.
+- Branded fallback: `KOS-v2.html`, `cofounder-alignment-v2.html`, `coordination-tax-v2.html`, `leadership-friction-scan-v2.html`, `impact-pulse-v2.html`, `legal-v2.html`, `privacy-v2.html`, `resources/index.html`, `constellr-review-v2.html` and `websummit-2026-v2.html` now use the new image instead of a missing file.
+- `offsite/configurator.html`: share image was a 640 x 480 photo; now `assets/og-offsite-v4.jpg` (1200 x 630) with its size tags.
+- `round/2026-2027/index.html`: share image `og-share-v9.jpg` and a large-image card added (the page stays noindex).
+
 ## 20 Dec 2026 (The Round: hero note wording)
 
 - `round/index.html`: the line under the hero buttons now reads "A 30-minute call to check fit, industry overlap and seat availability." (was "A 15-minute call to check fit, non-compete alignment and seat availability."). The rule is unchanged: no two members from the same industry in one cohort. No other text, layout or metadata changed.
